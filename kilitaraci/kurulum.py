@@ -10,6 +10,7 @@ from .dil import cevir, isaret
 from .ingilizce import METINLER
 from .hatalar import KilitHatasi
 from .kasa import UZANTI
+from .kullanim import _Com as Com
 from .kabuk import CALISTIR, SINIFLAR, AcilisHatirlatmasi, SagTikMenusu, _yaz, anahtar_sil
 from .yasaklar import uygulama_klasoru
 
@@ -22,8 +23,9 @@ _KALDIRMA = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\KilitAraci"
 _MASAUSTU = 0x10
 _KALDIR_ADI = isaret("KilitAraci'yı kaldır")
 _PENCERESIZ = 0x08000000
-_KISAYOL = ("$k = (New-Object -ComObject WScript.Shell).CreateShortcut($env:KA_KISAYOL); $k.TargetPath = $env:KA_HEDEF; $k.Arguments = $env:KA_KOMUT; "
-            "$k.WorkingDirectory = $env:USERPROFILE; $k.Save()")
+_SHELL_LINK = "00021401-0000-0000-C000-000000000046"
+_I_SHELL_LINK_W = "000214F9-0000-0000-C000-000000000046"
+_I_PERSIST_FILE = "0000010B-0000-0000-C000-000000000046"
 
 
 def paket_klasoru():
@@ -119,10 +121,24 @@ class Kurulum:
         return lambda dizin, adlar: {_PAKET} if os.path.normcase(dizin) == os.path.normcase(os.path.dirname(paket)) else set()
 
     def _kisayol(self, yol, komut=""):
-        sonuc = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", _KISAYOL],
-                               env={**os.environ, "KA_KISAYOL": yol, "KA_HEDEF": self.exe, "KA_KOMUT": komut}, creationflags=_PENCERESIZ,
-                               stdin=subprocess.DEVNULL, capture_output=True)
-        if sonuc.returncode or not os.path.exists(yol):
+        """WScript.Shell sistemin kod sayfasında olmayan harfli yolu kaydedemez; bu yüzden IShellLinkW kullanılır."""
+        ole = ctypes.WinDLL("ole32")
+        baslatildi = ole.CoInitializeEx(None, 0x2) in (0, 1)
+        baglanti, dosya, metin = ctypes.c_void_p(), ctypes.c_void_p(), ctypes.c_wchar_p
+        surec_ici, ikon_koy, kaydet = 0x1, 17, 6
+        try:
+            tamam = ole.CoCreateInstance(Com.kimlik(_SHELL_LINK), None, surec_ici, Com.kimlik(_I_SHELL_LINK_W), ctypes.byref(baglanti)) == 0
+            for sira, *degerler in ((20, metin(self.exe)), (11, metin(komut)), (9, metin(os.path.expanduser("~"))),
+                                    (ikon_koy, metin(self.exe), ctypes.c_int(0))):
+                tamam = tamam and Com.cagir(baglanti, sira, *degerler) == 0
+            tamam = tamam and Com.cagir(baglanti, 0, Com.kimlik(_I_PERSIST_FILE), ctypes.pointer(dosya)) == 0
+            tamam = tamam and Com.cagir(dosya, kaydet, metin(yol), ctypes.c_int(1)) == 0
+        finally:
+            for nesne in (dosya, baglanti):
+                Com.birak(nesne)
+            if baslatildi:
+                ole.CoUninitialize()
+        if not tamam or not os.path.exists(yol):
             raise KilitHatasi("Kısayol oluşturulamadı:\n{yol}", yol=yol)
 
     def calistir(self):

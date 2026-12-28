@@ -55,6 +55,7 @@ def tarih_ver(yol, yil):
 
 class GeciciOrtam(unittest.TestCase):
     def setUp(self):
+        dil.sec("tr")
         self.tmp = tempfile.mkdtemp(prefix="kilit_test_")
         self.addCleanup(self._temizle)
         self._scrypt = [mock.patch("kilitaraci.sifreleme.SCRYPT", HIZLI), mock.patch("kilitaraci.hesap.SORU_SCRYPT", HIZLI)]

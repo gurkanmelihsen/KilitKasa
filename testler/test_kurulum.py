@@ -19,7 +19,7 @@ class KurulumTestleri(ArayuzOrtami):
         yama = mock.patch.object(kabuk, "_oku", okuyucu)
         yama.start()
         self.addCleanup(yama.stop)
-        ortam = mock.patch.dict(os.environ, KILITARACI_KURULUM=os.path.join(self.tmp, "kurulum yeri ğ"))
+        ortam = mock.patch.dict(os.environ, KILITARACI_KURULUM=os.path.join(self.tmp, "kurulum yeri ğ日"))
         ortam.start()
         self.addCleanup(ortam.stop)
         self.addCleanup(kabuk.anahtar_sil, KOK)
