@@ -6,7 +6,7 @@ import customtkinter as ctk
 from .. import SURUM
 from ..dil import cevir
 from ..depo import Ayarlar
-from ..kurulum import KasaTaramasi, Kurulum, acik_oge_uyarisi
+from ..kurulum import KasaTaramasi, Kurulum, acik_oge_uyarisi, kapaninca_kutuya_tasi, kurulum_dosyasi
 from ..surum_denetimi import SurumDenetimi
 from . import tema as t
 from .islem import IslemPenceresi, hata_metni
@@ -22,6 +22,7 @@ class KurulumPenceresi(IslemPenceresi):
         self.paket, self.kurulum = paket, Kurulum()
         self.surum_denetimi = SurumDenetimi(Ayarlar())
         self.masaustu, self.hatirlat, self.denetle = True, True, self.surum_denetimi.onerilen()
+        self.dosyayi_at, self._atilacak = True, None
         self.guncelleme = self.kurulum.kurulu_mu()
         self.title(cevir("KilitAraci kurulumu"))
         self._secenekler()
@@ -88,9 +89,23 @@ class KurulumPenceresi(IslemPenceresi):
 
     def _kuruldu(self, _):
         self._calisiyor = False
-        govde = self._yeni_gorunum(cevir("KilitAraci hazır"), cevir("Programı şimdi aç. İndirdiğin kurulum dosyasına artık gerek yok, silebilirsin."))
+        self._atilacak = kurulum_dosyasi()
+        govde = self._yeni_gorunum(cevir("KilitAraci hazır"), cevir("Kurulum bitti, programı şimdi açabilirsin."))
+        if self._atilacak:
+            kutu = t.kart(govde)
+            kutu.pack(fill="x", pady=(18, 0))
+            t.saydam(kutu, pady=(6, 0)).configure(height=1)
+            self._anahtarli_satir(kutu, "dosyayi_at", cevir("Kurulum dosyasını Geri Dönüşüm Kutusu'na taşı"))
+            self.metin(kutu, cevir("Artık gerekmiyor. Bu pencere kapanınca “{ad}” kutuya taşınır; istemezsen anahtarı kapat.",
+                                   ad=os.path.basename(self._atilacak)), self.yazi.kucuk, t.SOLUK, padx=16, pady=(0, 12))
         self._dugmeler(govde, (cevir("KilitAraci'yı aç"), self._ac), (cevir("Kapat"), self.destroy))
         self.geometry(f"{_GENISLIK}x{self._boy()}")
+
+    def destroy(self):
+        if self._atilacak and self.dosyayi_at:
+            kapaninca_kutuya_tasi(self._atilacak)
+        self._atilacak = None
+        super().destroy()
 
     def _ac(self):
         self.kurulum.calistir()

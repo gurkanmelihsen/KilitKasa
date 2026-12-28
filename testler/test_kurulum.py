@@ -99,6 +99,27 @@ class KurulumTestleri(ArayuzOrtami):
         self.gorunur("KilitAraci'yı güncelle")
         self.assertFalse(self.pencere.denetle)
 
+    def test_kurulum_dosyasi_kapaninca_kutuya_gider(self):
+        dosya = os.path.join(self.tmp, "KilitAraci-Kur.exe")
+        for istenen in (True, False):
+            with self.subTest(istenen), mock.patch.object(kurucu, "kurulum_dosyasi", return_value=dosya), \
+                    mock.patch.object(kurucu, "kapaninca_kutuya_tasi") as tasi:
+                self.pencere = kurucu.KurulumPenceresi(self.paket)
+                self.bas("Güncelle" if self.pencere.guncelleme else "Kur")
+                self.dondur()
+                self.gorunur("KilitAraci-Kur.exe")
+                tasi.assert_not_called()
+                self.pencere.dosyayi_at = istenen
+                self.bas("Kapat")
+                self.assertEqual(tasi.call_args_list, [mock.call(dosya)] if istenen else [])
+
+    def test_vazgecilen_kurulumda_dosya_kalir(self):
+        with mock.patch.object(kurucu, "kapaninca_kutuya_tasi") as tasi:
+            self.pencere = kurucu.KurulumPenceresi(self.paket)
+            self.bas("Vazgeç")
+        tasi.assert_not_called()
+        self.assertIsNone(kr.kurulum_dosyasi())
+
     def _kaldir_dugmesi(self):
         return next((w for w in self._hepsi() if isinstance(w, t.ctk.CTkButton) and w.cget("text") == "Kaldır"), None)
 

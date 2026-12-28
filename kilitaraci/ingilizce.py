@@ -596,8 +596,10 @@ _KURULUM = {
     "Kuruluyor…": "Installing…",
     "Birkaç saniye sürer.": "This takes a few seconds.",
     "KilitAraci hazır": "KilitAraci is ready",
-    "Programı şimdi aç. İndirdiğin kurulum dosyasına artık gerek yok, silebilirsin.":
-        "Open the app now. You no longer need the setup file you downloaded and can delete it.",
+    "Kurulum bitti, programı şimdi açabilirsin.": "Setup is complete. You can open the app now.",
+    "Kurulum dosyasını Geri Dönüşüm Kutusu'na taşı": "Move the setup file to the Recycle Bin",
+    "Artık gerekmiyor. Bu pencere kapanınca “{ad}” kutuya taşınır; istemezsen anahtarı kapat.":
+        "It is no longer needed. “{ad}” moves to the bin when this window closes; turn the switch off to keep it.",
     "Yeni sürümleri otomatik denetle (günde bir, internetten)": "Check for new versions automatically (daily, online)",
     "KilitAraci'yı kaldır": "Uninstall KilitAraci",
     "Kilitli dosyaların aranıyor": "Looking for your locked files",

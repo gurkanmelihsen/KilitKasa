@@ -23,6 +23,7 @@ _KALDIRMA = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\KilitAraci"
 _MASAUSTU = 0x10
 _KALDIR_ADI = isaret("KilitAraci'yı kaldır")
 _PENCERESIZ = 0x08000000
+_SABIT_DISK = 3
 _SHELL_LINK = "00021401-0000-0000-C000-000000000046"
 _I_SHELL_LINK_W = "000214F9-0000-0000-C000-000000000046"
 _I_PERSIST_FILE = "0000010B-0000-0000-C000-000000000046"
@@ -32,6 +33,29 @@ def paket_klasoru():
     """Tek dosyalık kurulum programının içindeki paket; normal programda None."""
     yol = os.path.join(getattr(sys, "_MEIPASS", ""), _PAKET)
     return yol if getattr(sys, "frozen", False) and os.path.isdir(yol) else None
+
+
+def kurulum_dosyasi():
+    """Çalışan kurulum programının kendi dosyası. Geri Dönüşüm Kutusu olmayan USB ve ağ yollarında None."""
+    if not paket_klasoru():
+        return None
+    yol = os.path.abspath(sys.executable)
+    return yol if ctypes.windll.kernel32.GetDriveTypeW(os.path.splitdrive(yol)[0] + "\\") == _SABIT_DISK else None
+
+
+def kapaninca_kutuya_tasi(yol):
+    """Kurulum programı çalışırken kendi dosyasını taşıyamaz; kapanıp dosyayı bırakmasını bekleyen bir komut taşır."""
+    komut = ("Add-Type -AssemblyName Microsoft.VisualBasic; foreach ($n in 1..60) { try { "
+             "[IO.File]::Open($env:KA_DOSYA, 'Open', 'ReadWrite', 'None').Close(); "
+             "[Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($env:KA_DOSYA, 'OnlyErrorDialogs', 'SendToRecycleBin'); break "
+             "} catch { Start-Sleep -Milliseconds 500 } }")
+    _arkada_calistir(komut, KA_DOSYA=yol)
+
+
+def _arkada_calistir(komut, **ortam):
+    subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", komut], env={**os.environ, **ortam},
+                     cwd=os.environ["SystemRoot"], creationflags=_PENCERESIZ, stdin=subprocess.DEVNULL,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def _masaustu():
@@ -161,10 +185,7 @@ class Kurulum:
                  "foreach ($ad in $env:KA_PARCALAR -split '\\|') { "
                  "Remove-Item -LiteralPath (Join-Path $env:KA_KLASOR $ad) -Recurse -Force -ErrorAction SilentlyContinue }; "
                  "if (-not (Get-ChildItem -LiteralPath $env:KA_KLASOR -Force)) { Remove-Item -LiteralPath $env:KA_KLASOR }")
-        subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", komut],
-                         env={**os.environ, "KA_SUREC": str(os.getpid()), "KA_PARCALAR": "|".join(_PARCALAR), "KA_KLASOR": self.hedef},
-                         cwd=os.environ["SystemRoot"], creationflags=_PENCERESIZ, stdin=subprocess.DEVNULL,
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        _arkada_calistir(komut, KA_SUREC=str(os.getpid()), KA_PARCALAR="|".join(_PARCALAR), KA_KLASOR=self.hedef)
 
 
 class KasaTaramasi:
@@ -172,7 +193,7 @@ class KasaTaramasi:
 
     _ATLANAN = {"windows", "program files", "program files (x86)", "programdata", "appdata", "$recycle.bin",
                 "system volume information"}
-    _TAKILAN, _SABIT = 2, 3
+    _TAKILAN = 2
 
     def __init__(self):
         self.klasor_sayisi, self.iptal = 0, False
@@ -184,7 +205,7 @@ class KasaTaramasi:
             return [os.path.dirname(deneme)]
         harfler = ctypes.windll.kernel32.GetLogicalDrives()
         diskler = [f"{chr(65 + n)}:\\" for n in range(26) if harfler >> n & 1]
-        return [d for d in diskler if ctypes.windll.kernel32.GetDriveTypeW(d) in (cls._TAKILAN, cls._SABIT)]
+        return [d for d in diskler if ctypes.windll.kernel32.GetDriveTypeW(d) in (cls._TAKILAN, _SABIT_DISK)]
 
     def tara(self):
         bulunan = []

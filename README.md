@@ -20,7 +20,7 @@ Windows'ta dosya ve klasörleri sağ tıkla şifreleyen, çevrimdışı çalış
 
 1. Sürümler (Releases) sayfasından `KilitAraci-Kur.exe` dosyasını indir ve çift tıkla. Başka bir şey indirmen gerekmez.
 2. **Kur**'a bas. Program Başlat menüsüne, sağ tık menüsüne ve istersen masaüstüne eklenir. Yalnızca senin hesabına kurulur, yönetici izni istemez.
-3. **KilitAraci'yı aç**'a bas. Önce kullanım kılavuzu gelir; güvenli kullanımı, yanlış kullanımı ve riskleri de anlatır. Ardından ana şifreni ve kurtarma anahtarını kurarsın. Kılavuzu sonra pencerenin üstündeki **Kılavuz** düğmesinden yeniden açabilirsin.
+3. **KilitAraci'yı aç**'a bas. Önce kullanım kılavuzu gelir; güvenli kullanımı, yanlış kullanımı ve riskleri de anlatır. Ardından ana şifreni ve kurtarma anahtarını kurarsın. Kurulum dosyası pencere kapanınca Geri Dönüşüm Kutusu'na taşınır; istemezsen son ekrandaki anahtarı kapat. Kılavuzu sonra pencerenin üstündeki **Kılavuz** düğmesinden yeniden açabilirsin.
 
 Program dijital olarak imzalı değildir, bu yüzden Windows SmartScreen "Windows kişisel bilgisayarınızı korudu" uyarısı gösterebilir. Dosyayı bu deponun Sürümler sayfasından indirdiysen **Ek bilgi** → **Yine de çalıştır** ile devam edersin.
 
