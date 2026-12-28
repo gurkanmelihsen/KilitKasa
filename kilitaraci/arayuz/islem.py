@@ -24,7 +24,7 @@ SURELER = {isaret("Kapalı"): 0, isaret("15 dk"): 15, isaret("30 dk"): 30, isare
 YANLIS_SIFRE = isaret("Şifre yanlış. Büyük harf ve klavye dilini kontrol et.")
 CALISTIRILABILIR = {u.lower() for u in os.environ.get("PATHEXT", "").split(";")} | set(
     ".exe .com .bat .cmd .lnk .ps1 .url .scr .pyw .msix .msixbundle .appinstaller .application .settingcontent-ms .search-ms "
-    ".searchconnector-ms .wsb".split())
+    ".searchconnector-ms .wsb .jar .iso".split())
 EXPLORER = os.path.join(os.environ["SystemRoot"], "explorer.exe")
 _CAPS_LOCK = 0x14
 
