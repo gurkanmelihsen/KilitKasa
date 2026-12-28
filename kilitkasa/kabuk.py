@@ -4,12 +4,12 @@ import subprocess
 import sys
 import winreg
 
-from . import windows as win
+from . import ESKI_AD, windows as win
 from .dil import cevir
 from .kasa import SIMGE
 from .yasaklar import uygulama_klasoru
 
-PROGID = "KilitAraci.Kasa"
+PROGID = "KilitKasa.Kasa"
 SINIFLAR = r"Software\Classes"
 CALISTIR = r"Software\Microsoft\Windows\CurrentVersion\Run"
 MASAUSTU = r"Control Panel\Desktop"
@@ -64,8 +64,9 @@ def kapanis_siniri():
 class SagTikMenusu:
     def __init__(self, kok=SINIFLAR, exe=None):
         self._exe = exe
-        self._dosya = kok + r"\*\shell\KilitAraci"
-        self._klasor = kok + r"\Directory\shell\KilitAraci"
+        self._eskiler = [kok + yol for yol in (rf"\*\shell\{ESKI_AD}", rf"\Directory\shell\{ESKI_AD}", rf"\{ESKI_AD}.Kasa")]
+        self._dosya = kok + r"\*\shell\KilitKasa"
+        self._klasor = kok + r"\Directory\shell\KilitKasa"
         self._tur = f"{kok}\\{PROGID}"
         self._uzanti = kok + r"\.kilit"
 
@@ -84,11 +85,13 @@ class SagTikMenusu:
         self._oge(self._dosya, cevir("Şifrele"), "dosya")
         self._oge(self._klasor, cevir("Kilitle / Kilidi aç"), "klasor")
         _yaz(self._uzanti, {"": PROGID})
-        _yaz(self._tur, {"": cevir("Kilitli öğe (KilitAraci)"), "FriendlyTypeName": cevir("Kilitli öğe")})
+        _yaz(self._tur, {"": cevir("Kilitli öğe (KilitKasa)"), "FriendlyTypeName": cevir("Kilitli öğe")})
         _yaz(self._tur + r"\DefaultIcon", {"": SIMGE})
         _yaz(self._tur + r"\shell", {"": "open"})
         self._oge(self._tur + r"\shell\open", cevir("Aç"), "ac")
-        self._oge(self._tur + r"\shell\KilitAraciKaldir", cevir("Kilidi kaldır"), "kaldir")
+        self._oge(self._tur + r"\shell\KilitKasaKaldir", cevir("Kilidi kaldır"), "kaldir")
+        for yol in self._eskiler:
+            anahtar_sil(yol)
         win.kabuga_bildir()
 
     def kaldir(self):
@@ -106,14 +109,18 @@ class AcilisHatirlatmasi:
         self._yol, self._exe = yol, exe
 
     def acik_mi(self):
-        return _oku(self._yol, "KilitAraci") is not None
+        return _oku(self._yol, "KilitKasa") is not None
 
     def ayarla(self, acik):
+        self._sil(ESKI_AD)
         if acik:
-            _yaz(self._yol, {"KilitAraci": subprocess.list2cmdline(baslatma_komutu("hatirlat", exe=self._exe))})
-            return
+            _yaz(self._yol, {"KilitKasa": subprocess.list2cmdline(baslatma_komutu("hatirlat", exe=self._exe))})
+        else:
+            self._sil("KilitKasa")
+
+    def _sil(self, ad):
         try:
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER, self._yol, 0, winreg.KEY_SET_VALUE) as k:
-                winreg.DeleteValue(k, "KilitAraci")
+                winreg.DeleteValue(k, ad)
         except FileNotFoundError:
             pass

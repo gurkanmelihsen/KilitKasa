@@ -6,8 +6,8 @@ import time
 
 from . import SURUM
 
-SAYFA = "https://github.com/gurkanmelihsen/KilitAraci/releases/latest"
-_ADRES = "https://api.github.com/repos/gurkanmelihsen/KilitAraci/releases/latest"
+SAYFA = "https://github.com/gurkanmelihsen/KilitKasa/releases/latest"
+_ADRES = "https://api.github.com/repos/gurkanmelihsen/KilitKasa/releases/latest"
 _GUN = 86400
 _ZAMAN_ASIMI = 8
 _EN_FAZLA_BAYT = 1 << 20
@@ -23,7 +23,7 @@ def _sayilar(surum):
 def _yayindaki_surum():
     # Ağ modülleri ancak denetim gerçekten yapılınca yüklenir.
     import urllib.request
-    istek = urllib.request.Request(_ADRES, headers={"User-Agent": "KilitAraci", "Accept": "application/vnd.github+json"})
+    istek = urllib.request.Request(_ADRES, headers={"User-Agent": "KilitKasa", "Accept": "application/vnd.github+json"})
     with urllib.request.urlopen(istek, timeout=_ZAMAN_ASIMI) as yanit:
         veri = json.loads(yanit.read(_EN_FAZLA_BAYT))
     return veri.get("tag_name") if isinstance(veri, dict) else None

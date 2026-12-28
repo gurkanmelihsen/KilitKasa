@@ -18,6 +18,7 @@ EN_AZ_SIFRE = 10
 SORU_SAYISI = 3
 EN_AZ_CEVAP = 3
 SORU_SCRYPT = (18, 8, 1)
+# Bu dosyadaki ve sifreleme.py içindeki eski ad anahtar hesabına girer; değişirse var olan şifre ve kasalar açılmaz.
 _SORU_EKI = b"KilitAraci guvenlik sorulari"
 
 

@@ -7,13 +7,13 @@ import subprocess
 import sys
 from unittest import mock
 
-from kilitaraci import kasa, uygulama, windows as win, yedek
-from kilitaraci.arayuz import islem
-from kilitaraci.depo import Ayarlar, KasaKaydi
-from kilitaraci.hatalar import Degisti, KilitHatasi, Kullanimda
-from kilitaraci.hesap import Hesap, KurtarmaDeneyici, SifreDeneyici
-from kilitaraci.kilitleme import Kilitleyici
-from kilitaraci.sifreleme import AnaAnahtar, Yuvalar
+from kilitkasa import kasa, uygulama, windows as win, yedek
+from kilitkasa.arayuz import islem
+from kilitkasa.depo import Ayarlar, KasaKaydi
+from kilitkasa.hatalar import Degisti, KilitHatasi, Kullanimda
+from kilitkasa.hesap import Hesap, KurtarmaDeneyici, SifreDeneyici
+from kilitkasa.kilitleme import Kilitleyici
+from kilitkasa.sifreleme import AnaAnahtar, Yuvalar
 
 from .ortak import SIFRE, GeciciOrtam, icerik, oku, yaz
 
@@ -81,8 +81,8 @@ class YabanciKasaTestleri(GeciciOrtam):
         self.assertTrue(os.path.isabs(program) and os.path.exists(program))
 
     def test_program_dosyanin_klasorunde_beklemez(self):
-        kod = ("import os, sys; from unittest import mock; from kilitaraci import uygulama; "
-               "from kilitaraci.arayuz import merkez; merkez.Merkez = mock.Mock(); "
+        kod = ("import os, sys; from unittest import mock; from kilitkasa import uygulama; "
+               "from kilitkasa.arayuz import merkez; merkez.Merkez = mock.Mock(); "
                "uygulama._arayuzu_calistir(None, []); print(os.getcwd() == os.path.expanduser('~'))")
         kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         cikti = subprocess.run([sys.executable, "-B", "-c", kod], cwd=self.tmp, env=dict(os.environ, PYTHONPATH=kok),

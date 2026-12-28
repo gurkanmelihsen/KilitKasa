@@ -44,7 +44,7 @@ def gun_metni(zaman):
 
 class AnaPencere(t.Pencere):
     def __init__(self, merkez):
-        super().__init__("KilitAraci")
+        super().__init__("KilitKasa")
         self.merkez = merkez
         self.minsize(700, 520)
         self._govde, self._sayfa = None, None
@@ -105,9 +105,9 @@ class AnaPencere(t.Pencere):
     def basligi_yaz(self):
         """Başlık hangi sayfada olunduğunu söyler; tanıtım ve kurulumda programın kendi düğmeleri görünmez."""
         baslik = {"kilavuz": cevir("Kullanım kılavuzu"), "karsilama": cevir("Kurulum"),
-                  "ayarlar": cevir("Ayarlar")}.get(self._sayfa, "KilitAraci")
+                  "ayarlar": cevir("Ayarlar")}.get(self._sayfa, "KilitKasa")
         self._baslik.configure(text=baslik)
-        self.title("KilitAraci" if baslik == "KilitAraci" else f"{baslik} - KilitAraci")
+        self.title("KilitKasa" if baslik == "KilitKasa" else f"{baslik} - KilitKasa")
         self._ayar_dugmesi.configure(text=cevir("Geri") if self._sayfa == "ayarlar" else cevir("Ayarlar"))
         self._kilavuz_dugmesi.configure(text=cevir("Kılavuz"))
         self._ayar_dugmesi.pack_forget()

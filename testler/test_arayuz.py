@@ -11,16 +11,16 @@ from unittest import mock
 
 from PIL import Image
 
-from kilitaraci import dil, kabuk, kasa, nobetci as nb
-from kilitaraci.arayuz import ana as ana_modulu, islem, merkez as mk, sifre as sifre_modulu, surukle, tema as t
-from kilitaraci.arayuz.kilavuz import KILAVUZ_SURUMU
-from kilitaraci.arayuz.merkez import Merkez
-from kilitaraci.arayuz.sifre_gucu import sifre_gucu
-from kilitaraci.gunluk import hata_kaydet
-from kilitaraci.hatalar import YanlisSifre
-from kilitaraci.hesap import SifreDeneyici
-from kilitaraci.ingilizce import METINLER
-from kilitaraci.kullanim import Kullanim
+from kilitkasa import dil, kabuk, kasa, nobetci as nb
+from kilitkasa.arayuz import ana as ana_modulu, islem, merkez as mk, sifre as sifre_modulu, surukle, tema as t
+from kilitkasa.arayuz.kilavuz import KILAVUZ_SURUMU
+from kilitkasa.arayuz.merkez import Merkez
+from kilitkasa.arayuz.sifre_gucu import sifre_gucu
+from kilitkasa.gunluk import hata_kaydet
+from kilitkasa.hatalar import YanlisSifre
+from kilitkasa.hesap import SifreDeneyici
+from kilitkasa.ingilizce import METINLER
+from kilitkasa.kullanim import Kullanim
 
 from .ortak import GeciciOrtam, icerik, oku, ornek, yaz
 
@@ -496,7 +496,7 @@ class AnaPencereTestleri(ArayuzOrtami):
     def test_ilk_acilista_kilavuz_gelir_ve_kuruluma_gecer(self):
         self._kilavuzu_sifirla()
         self.gorunur("burası kullanım kılavuzu")
-        self.assertEqual(self.pencere.title(), "Kullanım kılavuzu - KilitAraci")
+        self.assertEqual(self.pencere.title(), "Kullanım kılavuzu - KilitKasa")
         self.gorunur("1 / 9")
         self.bas("İleri")
         self.bas("Geri")
@@ -884,7 +884,7 @@ class KlavyeTesti(ArayuzOrtami):
 
 
 class YardimciTestler(GeciciOrtam):
-    KOK = r"Software\KilitAraciTest"
+    KOK = r"Software\KilitKasaTest"
 
     def test_sag_tik_menusu(self):
         self.addCleanup(kabuk.anahtar_sil, self.KOK)
@@ -892,7 +892,7 @@ class YardimciTestler(GeciciOrtam):
         self.assertFalse(menu.kurulu_mu())
         menu.kur()
         self.assertTrue(menu.kurulu_mu())
-        self.assertIn(' dosya "%1"', kabuk._oku(self.KOK + r"\*\shell\KilitAraci\command"))
+        self.assertIn(' dosya "%1"', kabuk._oku(self.KOK + r"\*\shell\KilitKasa\command"))
         menu.kaldir()
         self.assertFalse(menu.kurulu_mu())
         self.assertIsNone(kabuk._oku(self.KOK + r"\.kilit"))
@@ -906,7 +906,7 @@ class YardimciTestler(GeciciOrtam):
         self.assertFalse(kayit.acik_mi())
 
     def test_kuyruk_her_yolu_tek_surece_verir(self):
-        kod = "import sys;from kilitaraci.kuyruk import SecimKuyrugu;print('|'.join(SecimKuyrugu('dosya').topla(sys.argv[1])))"
+        kod = "import sys;from kilitkasa.kuyruk import SecimKuyrugu;print('|'.join(SecimKuyrugu('dosya').topla(sys.argv[1])))"
         surecler = [subprocess.Popen([sys.executable, "-B", "-c", kod, f"yol{i}"], stdout=subprocess.PIPE, text=True)
                     for i in range(8)]
         ciktilar = [s.communicate(timeout=30)[0].strip() for s in surecler]

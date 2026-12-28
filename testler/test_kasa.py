@@ -4,9 +4,9 @@ import tarfile
 import unittest
 from unittest import mock
 
-from kilitaraci import kasa, windows as win
-from kilitaraci.hatalar import Degisti, Iptal, KilitHatasi, Kullanimda, YanlisSifre
-from kilitaraci.sifreleme import BASLIK_BOY, PARCA, AnaAnahtar
+from kilitkasa import kasa, windows as win
+from kilitkasa.hatalar import Degisti, Iptal, KilitHatasi, Kullanimda, YanlisSifre
+from kilitkasa.sifreleme import BASLIK_BOY, PARCA, AnaAnahtar
 
 from .ortak import SIFRE, GeciciOrtam, agac, icerik, oku, ornek, tarih_ver, yaz
 
@@ -230,7 +230,7 @@ class KesintiTestleri(GeciciOrtam):
         x = os.path.join(self.tmp, "x")
         yaz(os.path.join(x, ".kilit-ac-0a1b2c3d", "icerik", "a.txt"), b"tek kopya")
         kasa.kurtar(x)
-        self.assertEqual(oku(os.path.join(x, "KilitAraci kurtarılan", "icerik", "a.txt")), b"tek kopya")
+        self.assertEqual(oku(os.path.join(x, "KilitKasa kurtarılan", "icerik", "a.txt")), b"tek kopya")
 
 
     def _ac_ve_degistir(self, sira, degisiklik):

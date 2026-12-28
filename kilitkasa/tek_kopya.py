@@ -17,7 +17,7 @@ class TekKopya:
     def __init__(self):
         kim = f"{os.environ.get('USERDOMAIN')}\\{os.environ.get('USERNAME')}|{os.path.normcase(veri_klasoru())}"
         self._ad = "kopya-" + hashlib.sha256(kim.encode("utf-8")).hexdigest()[:24]
-        self._adres = r"\\.\pipe\KilitAraci-" + self._ad
+        self._adres = r"\\.\pipe\KilitKasa-" + self._ad
         self._dinleyici = None
 
     def ilet_ya_da_ustlen(self, istek, isle):

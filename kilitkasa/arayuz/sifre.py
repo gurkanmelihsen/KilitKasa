@@ -15,7 +15,7 @@ from .islem import YANLIS_SIFRE, hata_metni
 ORNEK_SORULAR = (isaret("İlk evcil hayvanının adı?"), isaret("İlkokul öğretmeninin adı soyadı?"),
                  isaret("Çocukken oturduğun sokak?"), isaret("İlk telefonunun modeli?"),
                  isaret("En yakın çocukluk arkadaşının adı?"), isaret("Annenin doğduğu ilçe?"))
-KURTARMA_DOSYASI = isaret("KilitAraci kurtarma anahtarı.txt")
+KURTARMA_DOSYASI = isaret("KilitKasa kurtarma anahtarı.txt")
 
 
 class _Akis:
@@ -90,7 +90,7 @@ class KurtarmaGorunumu(_Akis):
             return
         try:
             with open(yol, "w", encoding="utf-8-sig") as f:
-                f.write(cevir("KilitAraci kurtarma anahtarı\n\n{anahtar}\n\nAna şifreni unutursan “Şifremi unuttum” ile bunu gir.\n"
+                f.write(cevir("KilitKasa kurtarma anahtarı\n\n{anahtar}\n\nAna şifreni unutursan “Şifremi unuttum” ile bunu gir.\n"
                               "Bu anahtarı ele geçiren kasalarını açabilir; kasalarla aynı yerde tutma.\n", anahtar=metin))
             self._durum.configure(text=cevir("Kaydedildi: {ad}", ad=os.path.basename(yol)), text_color=t.KILITLI)
         except OSError:

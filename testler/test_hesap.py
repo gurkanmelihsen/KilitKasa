@@ -2,10 +2,10 @@ import json
 import os
 from unittest import mock
 
-from kilitaraci import hesap as hs, kasa
-from kilitaraci.hatalar import KilitHatasi, YanlisSifre
-from kilitaraci.hesap import AnahtarDeneyici, Hesap, KurtarmaDeneyici, SifreDeneyici
-from kilitaraci.sifreleme import SCRYPT, AnaAnahtar, EskiBaslik, kurtarma_coz, kurtarma_metni, scrypt_turet
+from kilitkasa import hesap as hs, kasa
+from kilitkasa.hatalar import KilitHatasi, YanlisSifre
+from kilitkasa.hesap import AnahtarDeneyici, Hesap, KurtarmaDeneyici, SifreDeneyici
+from kilitkasa.sifreleme import SCRYPT, AnaAnahtar, EskiBaslik, kurtarma_coz, kurtarma_metni, scrypt_turet
 
 from .ortak import SIFRE, GeciciOrtam, oku, ornek, yaz
 
@@ -33,7 +33,7 @@ class HesapTestleri(GeciciOrtam):
         return yol + kasa.UZANTI
 
     def baska_bilgisayar(self):
-        return mock.patch.dict(os.environ, KILITARACI_VERI=os.path.join(self.tmp, "_baska"))
+        return mock.patch.dict(os.environ, KILITKASA_VERI=os.path.join(self.tmp, "_baska"))
 
     def test_kurma_ve_acma(self):
         self.assertFalse(self.hesap.var_mi())

@@ -24,7 +24,7 @@ class KurulumPenceresi(IslemPenceresi):
         self.masaustu, self.hatirlat, self.denetle = True, True, self.surum_denetimi.onerilen()
         self.dosyayi_at, self._atilacak = True, None
         self.guncelleme = self.kurulum.kurulu_mu()
-        self.title(cevir("KilitAraci kurulumu"))
+        self.title(cevir("KilitKasa kurulumu"))
         self._secenekler()
         self.ortala(_GENISLIK, self._boy())
 
@@ -34,7 +34,7 @@ class KurulumPenceresi(IslemPenceresi):
 
     def _secenekler(self, hata=""):
         govde = self._yeni_gorunum(
-            cevir("KilitAraci'yı güncelle") if self.guncelleme else cevir("KilitAraci'yı kur"),
+            cevir("KilitKasa'yı güncelle") if self.guncelleme else cevir("KilitKasa'yı kur"),
             cevir("Sürüm {surum}. Yalnızca senin hesabına kurulur; yönetici izni ve internet istemez.", surum=SURUM))
         kutu = t.kart(govde)
         kutu.pack(fill="x", pady=(18, 0))
@@ -90,7 +90,7 @@ class KurulumPenceresi(IslemPenceresi):
     def _kuruldu(self, _):
         self._calisiyor = False
         self._atilacak = kurulum_dosyasi()
-        govde = self._yeni_gorunum(cevir("KilitAraci hazır"), cevir("Kurulum bitti, programı şimdi açabilirsin."))
+        govde = self._yeni_gorunum(cevir("KilitKasa hazır"), cevir("Kurulum bitti, programı şimdi açabilirsin."))
         if self._atilacak:
             kutu = t.kart(govde)
             kutu.pack(fill="x", pady=(18, 0))
@@ -98,7 +98,7 @@ class KurulumPenceresi(IslemPenceresi):
             self._anahtarli_satir(kutu, "dosyayi_at", cevir("Kurulum dosyasını Geri Dönüşüm Kutusu'na taşı"))
             self.metin(kutu, cevir("Artık gerekmiyor. Bu pencere kapanınca “{ad}” kutuya taşınır; istemezsen anahtarı kapat.",
                                    ad=os.path.basename(self._atilacak)), self.yazi.kucuk, t.SOLUK, padx=16, pady=(0, 12))
-        self._dugmeler(govde, (cevir("KilitAraci'yı aç"), self._ac), (cevir("Kapat"), self.destroy))
+        self._dugmeler(govde, (cevir("KilitKasa'yı aç"), self._ac), (cevir("Kapat"), self.destroy))
         self.geometry(f"{_GENISLIK}x{self._boy()}")
 
     def destroy(self):
@@ -134,7 +134,7 @@ class KaldirmaPenceresi(IslemPenceresi):
     def _acik_varsa_dur(self):
         uyari = acik_oge_uyarisi(len(self.merkez.kayit.mevcut()[1]))
         if uyari:
-            govde = self._yeni_gorunum(cevir("KilitAraci'yı kaldır"), uyari, acik=True)
+            govde = self._yeni_gorunum(cevir("KilitKasa'yı kaldır"), uyari, acik=True)
             t.dugme(t.saydam(govde, side="bottom"), cevir("Kapat"), self.destroy, "ikincil", self.yazi.govde).pack(side="right")
         return bool(uyari)
 
@@ -179,7 +179,7 @@ class KaldirmaPenceresi(IslemPenceresi):
             if len(kasalar) > self._GORUNEN:
                 self.metin(liste.ic, cevir("\nve {sayi} tane daha", sayi=len(kasalar) - self._GORUNEN).strip(), padx=10, pady=8)
         else:
-            govde, liste = self._yeni_gorunum(cevir("Kilitli dosya bulunamadı"), cevir("KilitAraci'yı kaldırabilirsin.")), None
+            govde, liste = self._yeni_gorunum(cevir("Kilitli dosya bulunamadı"), cevir("KilitKasa'yı kaldırabilirsin.")), None
         alt = t.saydam(govde, side="bottom", pady=(14, 0))
         onay = ctk.BooleanVar(value=False)
         self.metin(govde, hata or cevir("Şifre bilgilerin ve ayarların silinmez; programı yeniden kurarsan kasaların açılır. Takılı olmayan "
@@ -205,7 +205,7 @@ class KaldirmaPenceresi(IslemPenceresi):
         for pencere in t.kok().pencereler():
             if pencere is not self:
                 pencere.destroy()
-        govde = self._yeni_gorunum(cevir("KilitAraci kaldırıldı"), cevir("Kalan program dosyaları bu pencere kapanınca silinir."))
+        govde = self._yeni_gorunum(cevir("KilitKasa kaldırıldı"), cevir("Kalan program dosyaları bu pencere kapanınca silinir."))
         t.dugme(t.saydam(govde, side="bottom"), cevir("Kapat"), self.destroy, "birincil", self.yazi.kalin).pack(side="right")
         self.bind("<Return>", lambda _: self.destroy())
 

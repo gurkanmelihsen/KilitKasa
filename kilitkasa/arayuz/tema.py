@@ -350,7 +350,7 @@ class Kok(ctk.CTk):
     @staticmethod
     def hata_goster(hata):
         hata_kaydet(hata)
-        messagebox.showerror("KilitAraci", cevir("Beklenmedik hata:\n{hata}", hata=hata))
+        messagebox.showerror("KilitKasa", cevir("Beklenmedik hata:\n{hata}", hata=hata))
 
     def focus(self):
         """CustomTkinter odağı gecikmeli olarak buraya geri verir; görünmeyen kök odak almamalı."""

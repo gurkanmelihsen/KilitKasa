@@ -202,7 +202,7 @@ ADIMLAR = (
          isaret("Şifren, dosyaların ve kasa adların gönderilmez. GitHub, her internet sitesi gibi, yalnızca IP adresini görür.")),
         (isaret("Kendin bakmak istersen"), isaret("Ayarlar'da “Sayfayı aç”a bas; indirme sayfası tarayıcında açılır.")),
         (isaret("Nasıl güncellenir?"),
-         isaret("Açık öğelerini kilitle, programı kapat ve yeni KilitAraci-Kur.exe dosyasını çalıştır. Şifren, ayarların ve kasaların kalır.")))),
+         isaret("Açık öğelerini kilitle, programı kapat ve yeni KilitKasa-Kur.exe dosyasını çalıştır. Şifren, ayarların ve kasaların kalır.")))),
     (isaret("Güvenli kullanım"), (t.Simge.TAMAM, t.KILITLI, t.KILITLI_ZEMIN), (
         (isaret("Önce önemsiz bir dosyayla dene"), isaret("Kilitle, aç, içeriğine bak. Alışmadan önemli dosyalara geçme.")),
         (isaret("Ayrı bir yedek tut"),

@@ -5,8 +5,8 @@ import sys
 import time
 from unittest import mock
 
-from kilitaraci import kullanim
-from kilitaraci.kullanim import Kullanim, KullanimIzleyici, baslikta_mi, explorer_yollari
+from kilitkasa import kullanim
+from kilitkasa.kullanim import Kullanim, KullanimIzleyici, baslikta_mi, explorer_yollari
 
 from .ortak import GeciciOrtam, yaz
 

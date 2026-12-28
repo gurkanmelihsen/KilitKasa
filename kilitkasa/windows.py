@@ -252,7 +252,7 @@ class AdliKilit:
     """Süreçler arası kilit (Windows mutex)."""
 
     def __init__(self, ad):
-        self.ad = "Local\\KilitAraci-" + ad
+        self.ad = "Local\\KilitKasa-" + ad
         self._tutamac = None
 
     @classmethod

@@ -6,11 +6,11 @@ import time
 from ctypes import wintypes
 from unittest import mock
 
-from kilitaraci import kasa
-from kilitaraci.arayuz import tepsi as tp
-from kilitaraci.depo import Ayarlar, KasaKaydi
-from kilitaraci.hesap import Hesap
-from kilitaraci.nobetci import Nobetci
+from kilitkasa import kasa
+from kilitkasa.arayuz import tepsi as tp
+from kilitkasa.depo import Ayarlar, KasaKaydi
+from kilitkasa.hesap import Hesap
+from kilitkasa.nobetci import Nobetci
 
 from .ortak import SIFRE, GeciciOrtam, yaz
 

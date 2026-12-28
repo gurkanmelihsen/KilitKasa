@@ -6,7 +6,7 @@ import queue
 import sys
 
 from . import SURUM, dil, windows as win
-from .depo import Ayarlar, KasaKaydi
+from .depo import Ayarlar, KasaKaydi, eski_veriyi_tasi
 from .dil import cevir, isaret
 from .gunluk import hata_kaydet
 from .hesap import Hesap
@@ -22,7 +22,7 @@ YOL_KOMUTLARI = {"dosya": isaret("Dosyaları şifreler"), "klasor": isaret("Klas
 
 
 def _ayristirici():
-    a = argparse.ArgumentParser(prog="KilitAraci", description=cevir("Dosya ve klasörleri şifreyle kilitler."))
+    a = argparse.ArgumentParser(prog="KilitKasa", description=cevir("Dosya ve klasörleri şifreyle kilitler."))
     a.add_argument("--version", action="version", version=SURUM)
     komutlar = a.add_subparsers(dest="komut")
     for ad, yardim in YOL_KOMUTLARI.items():
@@ -33,7 +33,7 @@ def _ayristirici():
     komutlar.add_parser("hatirlat", help=cevir("Açık kalan öğe varsa pencereyi gösterir"))
     komutlar.add_parser("kur", help=cevir("Sağ tık menüsünü ekler"))
     komutlar.add_parser("kurulumu-kaldir", help=cevir("Sağ tık menüsünü kaldırır; kilitli öğeler şifreli kalır"))
-    komutlar.add_parser("programi-kaldir", help=cevir("Kurulum programıyla kurulan KilitAraci'yı kaldırır"))
+    komutlar.add_parser("programi-kaldir", help=cevir("Kurulum programıyla kurulan KilitKasa'yı kaldırır"))
     return a
 
 
@@ -81,6 +81,9 @@ def _arayuzu_calistir(komut, yollar):
 
 
 def main(argv):
+    # Kurulum yarıda bırakılabilir; o zaman eski program verisini yerinde bulmalıdır.
+    if not paket_klasoru():
+        eski_veriyi_tasi()
     dil.sec(Ayarlar().oku()["dil"])
     secenek = _ayristirici().parse_args(argv)
     try:
@@ -88,6 +91,6 @@ def main(argv):
         return 0
     except Exception as hata:
         hata_kaydet(hata)
-        ctypes.windll.user32.MessageBoxW(None, cevir("KilitAraci beklenmedik bir hatayla durdu:\n{hata}", hata=hata),
-                                         "KilitAraci", 0x10)
+        ctypes.windll.user32.MessageBoxW(None, cevir("KilitKasa beklenmedik bir hatayla durdu:\n{hata}", hata=hata),
+                                         "KilitKasa", 0x10)
         return 1

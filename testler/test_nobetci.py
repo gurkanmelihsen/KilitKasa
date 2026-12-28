@@ -4,12 +4,12 @@ import sys
 import time
 from unittest import mock
 
-from kilitaraci import kasa, nobetci as nb, yedek
-from kilitaraci.depo import Ayarlar, KasaKaydi
-from kilitaraci.hatalar import KilitHatasi
-from kilitaraci.hesap import Hesap, SifreDeneyici
-from kilitaraci.kullanim import Kullanim
-from kilitaraci.nobetci import Nobetci
+from kilitkasa import kasa, nobetci as nb, yedek
+from kilitkasa.depo import Ayarlar, KasaKaydi
+from kilitkasa.hatalar import KilitHatasi
+from kilitkasa.hesap import Hesap, SifreDeneyici
+from kilitkasa.kullanim import Kullanim
+from kilitkasa.nobetci import Nobetci
 
 from .ortak import SIFRE, GeciciOrtam, icerik, yaz
 
@@ -218,7 +218,7 @@ class NobetciTestleri(GeciciOrtam):
 class TekKopyaTestleri(GeciciOrtam):
     KOD = """
 import sys, time
-from kilitaraci.tek_kopya import TekKopya
+from kilitkasa.tek_kopya import TekKopya
 gelen = []
 kopya = TekKopya()
 if kopya.ilet_ya_da_ustlen({"komut": "ac", "yollar": [sys.argv[1]]}, lambda k, y: gelen.append(y[0])):

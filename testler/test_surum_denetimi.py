@@ -5,8 +5,8 @@ import time
 import urllib.error
 from unittest import mock
 
-from kilitaraci import SURUM, surum_denetimi as sd
-from kilitaraci.arayuz import ana, ayarlar
+from kilitkasa import SURUM, surum_denetimi as sd
+from kilitkasa.arayuz import ana, ayarlar
 
 from .test_arayuz import ArayuzOrtami
 
@@ -46,7 +46,7 @@ class SurumDenetimiTestleri(ArayuzOrtami):
             self.denetim.denetle()
             self.assertEqual(ag.call_count, 2)
         istek = ag.call_args.args[0]
-        self.assertEqual((istek.full_url, istek.data, istek.get_header("User-agent")), (sd._ADRES, None, "KilitAraci"))
+        self.assertEqual((istek.full_url, istek.data, istek.get_header("User-agent")), (sd._ADRES, None, "KilitKasa"))
         self.denetim.ayarla(False)
         self.assertEqual(self.denetim.yeni_surum(), "")
 

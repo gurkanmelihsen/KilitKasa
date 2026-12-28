@@ -6,8 +6,8 @@ import time
 import unittest
 from unittest import mock
 
-from kilitaraci import dil, kasa, windows as win
-from kilitaraci.sifreleme import AnaAnahtar
+from kilitkasa import dil, kasa, windows as win
+from kilitkasa.sifreleme import AnaAnahtar
 
 HIZLI = (10, 8, 1)
 SIFRE = "deneme-sifre"
@@ -58,8 +58,8 @@ class GeciciOrtam(unittest.TestCase):
         dil.sec("tr")
         self.tmp = tempfile.mkdtemp(prefix="kilit_test_")
         self.addCleanup(self._temizle)
-        self._scrypt = [mock.patch("kilitaraci.sifreleme.SCRYPT", HIZLI), mock.patch("kilitaraci.hesap.SORU_SCRYPT", HIZLI)]
-        for yama in (mock.patch.dict(os.environ, KILITARACI_VERI=os.path.join(self.tmp, "_veri")),
+        self._scrypt = [mock.patch("kilitkasa.sifreleme.SCRYPT", HIZLI), mock.patch("kilitkasa.hesap.SORU_SCRYPT", HIZLI)]
+        for yama in (mock.patch.dict(os.environ, KILITKASA_VERI=os.path.join(self.tmp, "_veri")),
                      mock.patch.object(kasa, "yasak_mi", lambda yol: None), *self._scrypt):
             yama.start()
             self.addCleanup(yama.stop)

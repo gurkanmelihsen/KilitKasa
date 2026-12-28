@@ -1,9 +1,11 @@
 import os
+from unittest import mock
 
-from kilitaraci.depo import Ayarlar, KasaKaydi
-from kilitaraci.yasaklar import uygulama_klasoru, yasak_mi
+from kilitkasa import depo
+from kilitkasa.depo import Ayarlar, KasaKaydi
+from kilitkasa.yasaklar import uygulama_klasoru, yasak_mi
 
-from .ortak import GeciciOrtam, yaz
+from .ortak import GeciciOrtam, oku, yaz
 
 
 class DepoTestleri(GeciciOrtam):
@@ -14,6 +16,24 @@ class DepoTestleri(GeciciOrtam):
             self.assertEqual(ayarlar.oku(), Ayarlar.varsayilan)
         ayarlar.yaz("otomatik_dk", 15)
         self.assertEqual(ayarlar.oku()["otomatik_dk"], 15)
+
+    def test_eski_addaki_veri_yeni_ada_tasinir(self):
+        eski, yeni = (os.path.join(self.tmp, ad) for ad in ("KilitAraci", "KilitKasa"))
+        with mock.patch.dict(os.environ, APPDATA=self.tmp):
+            depo.eski_veriyi_tasi()
+            del os.environ["KILITKASA_VERI"]
+            self.assertEqual(depo.veri_klasoru(), yeni)
+            yaz(os.path.join(eski, "ana_sifre.json"), b"sifre")
+            self.assertEqual(depo.veri_klasoru(), eski)
+            with mock.patch.object(depo.win, "sabirla", side_effect=PermissionError):
+                depo.eski_veriyi_tasi()
+            self.assertEqual(depo.veri_klasoru(), eski)
+            depo.eski_veriyi_tasi()
+            self.assertEqual((depo.veri_klasoru(), os.path.exists(eski)), (yeni, False))
+            yaz(os.path.join(eski, "ana_sifre.json"), b"baska")
+            depo.eski_veriyi_tasi()
+            self.assertEqual(oku(os.path.join(yeni, "ana_sifre.json")), b"sifre")
+            self.assertTrue(os.path.exists(eski))
 
     def test_kasa_kaydi_dongusu(self):
         kayit = KasaKaydi()

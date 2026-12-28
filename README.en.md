@@ -1,6 +1,6 @@
 [Türkçe](README.md)
 
-# KilitAraci
+# KilitKasa
 
 A small offline tool that encrypts files and folders from the Windows right-click menu.
 
@@ -18,17 +18,17 @@ A small offline tool that encrypts files and folders from the Windows right-clic
 
 ### Ready-made program
 
-1. Download `KilitAraci-Kur.exe` from the Releases page and double-click it. You do not need to download anything else.
+1. Download `KilitKasa-Kur.exe` from the Releases page and double-click it. You do not need to download anything else.
 2. Press **Install**. The app is added to the Start menu, the right-click menu and, if you want, the desktop. It installs for your account only and needs no administrator rights.
-3. Press **Open KilitAraci**. The user guide comes first; it also covers safe use, common mistakes and risks. Then you set your master password and recovery key. The setup file moves to the Recycle Bin when the window closes; turn off the switch on the last screen to keep it. You can open the guide again later with the **Guide** button at the top of the window.
+3. Press **Open KilitKasa**. The user guide comes first; it also covers safe use, common mistakes and risks. Then you set your master password and recovery key. The setup file moves to the Recycle Bin when the window closes; turn off the switch on the last screen to keep it. You can open the guide again later with the **Guide** button at the top of the window.
 
 The program is not digitally signed, so Windows SmartScreen may show "Windows protected your PC". If you downloaded the file from the Releases page of this repository, continue with **More info** → **Run anyway**.
 
 **Settings → Updates** has two options: **Open page** opens the download page in your browser, and **Check for new versions automatically** asks GitHub for the latest version number at most once a day and tells you in the main window. Your password, files and vault names are not sent; GitHub only sees your IP address. The setup window asks for this choice too. When the switch is off, the program never connects to the internet.
 
-To update, just run the new `KilitAraci-Kur.exe`; your password, settings and vaults are kept. To uninstall, use **Settings → Uninstall the app** in the program, **Uninstall KilitAraci** in the Start menu or the apps list in Windows; before deleting anything it searches your drives, lists your locked files and asks for confirmation. Vaults stay encrypted, so remove their locks first. If you delete the program folder by hand, this warning does not appear.
+To update, just run the new `KilitKasa-Kur.exe`; your password, settings and vaults are kept. To uninstall, use **Settings → Uninstall the app** in the program, **Uninstall KilitKasa** in the Start menu or the apps list in Windows; before deleting anything it searches your drives, lists your locked files and asks for confirmation. Vaults stay encrypted, so remove their locks first. If you delete the program folder by hand, this warning does not appear.
 
-To use it without installing, extract `KilitAraci.zip` to a permanent folder and run `KilitAraci.exe`. If you move the folder, turn the right-click menu on again.
+To use it without installing, extract `KilitKasa.zip` to a permanent folder and run `KilitKasa.exe`. If you move the folder, turn the right-click menu on again.
 
 ### From source
 
@@ -64,7 +64,7 @@ On Windows 11 the menu is under **Show more options** (Shift+F10). While an item
 - While an item is unlocked, its files are unencrypted on disk.
 - On an SSD, there is no guarantee that every trace of the deleted originals is gone. Use BitLocker to protect the whole disk.
 - Sync tools such as OneDrive may keep the old version of the original in their online recycle bin or version history.
-- Windows may keep small previews of pictures, and programs such as Word may keep auto-recovery copies, in their own folders. KilitAraci does not delete these.
+- Windows may keep small previews of pictures, and programs such as Word may keep auto-recovery copies, in their own folders. KilitKasa does not delete these.
 - If the same file has a hard link in another folder, the content stays unencrypted there; you get a warning when you lock it.
 - Locking and unlocking need free disk space equal to the size of the content. While an item is open, its encrypted copy also stays next to it, hidden.
 - Open items are locked while the computer shuts down, but large items can take a while. If you shut down without waiting on the Windows screen, the power goes out, or a program still holds the file open, the item stays unencrypted. If Windows is set to end programs without waiting (`AutoEndTasks`), there are only a few seconds; small items are locked first and Settings shows this limit. Unfinished work is rolled back the next time the program starts and no content is lost. The **Remind me of open items** setting shows what stayed unencrypted when you sign in.
@@ -82,7 +82,7 @@ chunk                    length 4 | AES-GCM(tar stream) | associated data = fixe
 
 Version 1 and 2.0.0 vaults can be opened and move to this format when they are locked again. Older versions cannot open this format.
 
-The master password, the recovery key and the answers themselves are never saved. `%APPDATA%\KilitAraci` holds the wrapped master key, the settings and the paths of the vaults. The slot for the security questions is not written into vaults; it is stored only here, tied to the Windows account (DPAPI).
+The master password, the recovery key and the answers themselves are never saved. `%APPDATA%\KilitKasa` holds the wrapped master key, the settings and the paths of the vaults. The slot for the security questions is not written into vaults; it is stored only here, tied to the Windows account (DPAPI).
 
 Locking steps: write to a temporary vault → read it back from disk and verify → move the originals aside → check that they have not changed → put the vault in place → delete the originals. If temporarily opened content has not changed at all, the encrypted copy kept aside is verified and put back instead of encrypting again. This needs a disk that stamps every change reliably; on FAT, exFAT and network drives the content is encrypted again every time. If the work is interrupted at any step, the next start finishes it or undoes it; the tests try an interruption at every move and delete.
 
@@ -102,27 +102,27 @@ python -X utf8 -m unittest discover -s testler -t . -v
 .\derle.ps1
 ```
 
-The tests work only in temporary folders; the interface tests open windows on the screen for a short time. `derle.ps1` also needs `pip install pyinstaller`. When a tag that matches the program's version (for example `v2.9.0`) is pushed, GitHub Actions builds and publishes the package.
+The tests work only in temporary folders; the interface tests open windows on the screen for a short time. `derle.ps1` also needs `pip install pyinstaller`. When a tag that matches the program's version (for example `v2.10.0`) is pushed, GitHub Actions builds and publishes the package.
 
 | File | Purpose |
 |---|---|
-| `kilitaraci/sifreleme.py` | Master key, slots, vault header, encrypted stream |
-| `kilitaraci/hesap.py` | Master password, recovery key, security questions |
-| `kilitaraci/kasa.py` | Locking, unlocking, verifying, recovering interrupted work |
-| `kilitaraci/kullanim.py` | Detecting that a file was closed |
-| `kilitaraci/kilitleme.py` | All steps of locking: vault, name hiding, list, backup |
-| `kilitaraci/nobetci.py` | Watching open items and locking them |
-| `kilitaraci/yedek.py` | Second encrypted copy of a vault |
-| `kilitaraci/tek_kopya.py` | Running as a single process |
-| `kilitaraci/depo.py` | Settings and vault list |
-| `kilitaraci/kabuk.py` | Explorer menu |
-| `kilitaraci/surum_denetimi.py` | Checking for a new version; the only part that goes online |
-| `kilitaraci/kurulum.py`, `arayuz/kurucu.py` | Installing, updating and uninstalling |
-| `kilitaraci/dil.py`, `ingilizce.py` | Language choice and the English texts |
-| `kilitaraci/arayuz/merkez.py` | Hub that passes requests to windows |
-| `kilitaraci/arayuz/kilavuz.py` | Guide shown on the first start |
-| `kilitaraci/arayuz/tepsi.py` | Icon next to the clock, screen lock and shutdown notifications |
-| `kilitaraci/arayuz/` | Windows, settings, drag and drop |
+| `kilitkasa/sifreleme.py` | Master key, slots, vault header, encrypted stream |
+| `kilitkasa/hesap.py` | Master password, recovery key, security questions |
+| `kilitkasa/kasa.py` | Locking, unlocking, verifying, recovering interrupted work |
+| `kilitkasa/kullanim.py` | Detecting that a file was closed |
+| `kilitkasa/kilitleme.py` | All steps of locking: vault, name hiding, list, backup |
+| `kilitkasa/nobetci.py` | Watching open items and locking them |
+| `kilitkasa/yedek.py` | Second encrypted copy of a vault |
+| `kilitkasa/tek_kopya.py` | Running as a single process |
+| `kilitkasa/depo.py` | Settings and vault list |
+| `kilitkasa/kabuk.py` | Explorer menu |
+| `kilitkasa/surum_denetimi.py` | Checking for a new version; the only part that goes online |
+| `kilitkasa/kurulum.py`, `arayuz/kurucu.py` | Installing, updating and uninstalling |
+| `kilitkasa/dil.py`, `ingilizce.py` | Language choice and the English texts |
+| `kilitkasa/arayuz/merkez.py` | Hub that passes requests to windows |
+| `kilitkasa/arayuz/kilavuz.py` | Guide shown on the first start |
+| `kilitkasa/arayuz/tepsi.py` | Icon next to the clock, screen lock and shutdown notifications |
+| `kilitkasa/arayuz/` | Windows, settings, drag and drop |
 | `testler/test_guvenlik.py` | Security holes and data-loss paths that were found and closed |
 
 ## License

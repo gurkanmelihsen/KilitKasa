@@ -5,19 +5,19 @@ import string
 import unittest
 from unittest import mock
 
-import kilitaraci
-from kilitaraci import dil, kabuk, uygulama
-from kilitaraci.depo import Ayarlar
-from kilitaraci.hatalar import KilitHatasi
-from kilitaraci.ingilizce import METINLER
+import kilitkasa
+from kilitkasa import dil, kabuk, uygulama
+from kilitkasa.depo import Ayarlar
+from kilitkasa.hatalar import KilitHatasi
+from kilitkasa.ingilizce import METINLER
 
 from .ortak import GeciciOrtam
 
-KAYNAK = os.path.dirname(kilitaraci.__file__)
+KAYNAK = os.path.dirname(kilitkasa.__file__)
 CEVIRENLER = {"cevir", "isaret", "KilitHatasi", "YanlisSifre", "Kullanimda", "Degisti", "Iptal"}
 TURKCE_HARFLER = set("çğıöşüÇĞİÖŞÜ")
 # Diskteki ad, dilin kendi adı ve şifre tahmininde kullanılan kalıplar çevrilmez.
-CEVRILMEYENLER = {"KİLİTLİ.kilit", "Türkçe", "şifre", "[a-zçğıöşü]", "[A-ZÇĞİÖŞÜ]", "İ", "ı", "*●• "}
+CEVRILMEYENLER = {"'yı kaldır", "KİLİTLİ.kilit", "Türkçe", "şifre", "[a-zçğıöşü]", "[A-ZÇĞİÖŞÜ]", "İ", "ı", "*●• "}
 
 
 def _moduller():

@@ -137,10 +137,10 @@ class Merkez:
             menu.append(("hepsini", cevir("Hepsini kilitle")))
         if ogeler:
             menu.append(None)
-        menu.append(("tikla", cevir("KilitAraci'yı aç")))
+        menu.append(("tikla", cevir("KilitKasa'yı aç")))
         if oturum:
             menu.append(("unut", cevir("Şifreyi unut")))
-        ipucu = cevir("KilitAraci: {adet} öğe açık", adet=len(ogeler)) if ogeler else cevir("KilitAraci: şifre hatırlanıyor")
+        ipucu = cevir("KilitKasa: {adet} öğe açık", adet=len(ogeler)) if ogeler else cevir("KilitKasa: şifre hatırlanıyor")
         self._tepsi.goster(ipucu, menu)
 
     def _tepsi_olayi(self, ad):

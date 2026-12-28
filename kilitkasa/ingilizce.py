@@ -334,11 +334,11 @@ _ISLEMLER = {
 }
 
 _SIMGE = {
-    "KilitAraci: {adet} öğe açık": ("KilitAraci: {adet} item open", "KilitAraci: {adet} items open"),
-    "KilitAraci: şifre hatırlanıyor": "KilitAraci: remembering the password",
+    "KilitKasa: {adet} öğe açık": ("KilitKasa: {adet} item open", "KilitKasa: {adet} items open"),
+    "KilitKasa: şifre hatırlanıyor": "KilitKasa: remembering the password",
     "{adet} açık öğe kilitleniyor.": ("Locking {adet} open item.", "Locking {adet} open items."),
     "“{ad}” öğesini kilitle": "Lock “{ad}”",
-    "KilitAraci'yı aç": "Open KilitAraci",
+    "KilitKasa'yı aç": "Open KilitKasa",
     "Hepsini kilitle": "Lock all",
     "Şifreyi unut": "Forget the password",
     "{ad} kilitlenemedi": "{ad} could not be locked",
@@ -373,10 +373,10 @@ _SIFRE = {
     "Güvenli bir yere kaydettim": "I saved it somewhere safe",
     "Önce kaydettiğini işaretle.": "First tick that you saved it.",
     "Kurtarma anahtarını kaydet": "Save the recovery key",
-    "KilitAraci kurtarma anahtarı.txt": "KilitAraci recovery key.txt",
-    "KilitAraci kurtarma anahtarı\n\n{anahtar}\n\nAna şifreni unutursan “Şifremi unuttum” ile bunu gir.\n"
+    "KilitKasa kurtarma anahtarı.txt": "KilitKasa recovery key.txt",
+    "KilitKasa kurtarma anahtarı\n\n{anahtar}\n\nAna şifreni unutursan “Şifremi unuttum” ile bunu gir.\n"
     "Bu anahtarı ele geçiren kasalarını açabilir; kasalarla aynı yerde tutma.\n":
-        "KilitAraci recovery key\n\n{anahtar}\n\nIf you forget your master password, enter this under “I forgot my password”.\n"
+        "KilitKasa recovery key\n\n{anahtar}\n\nIf you forget your master password, enter this under “I forgot my password”.\n"
         "Anyone who gets this key can open your vaults; do not keep it next to them.\n",
     "Kaydedildi: {ad}": "Saved: {ad}",
     "Buraya kaydedilemedi, başka yer seç.": "Could not save here, choose another place.",
@@ -479,7 +479,7 @@ _HATALAR = {
     "Anahtar kaydı bozuk.": "The key record is damaged.",
     "Kasa başlığı bozuk.": "The vault header is damaged.",
     "Kasanın anahtar kaydı bozuk.": "The key record of the vault is damaged.",
-    "Bu bir KilitAraci kasası değil ya da bozulmuş.": "This is not a KilitAraci vault, or it is damaged.",
+    "Bu bir KilitKasa kasası değil ya da bozulmuş.": "This is not a KilitKasa vault, or it is damaged.",
     "Kasa eksik: dosyanın sonu kesilmiş.": "The vault is incomplete: the end of the file is cut off.",
     "Kasa eksik: bilgi kaydı yok.": "The vault is incomplete: its info record is missing.",
     "Kasa bozuk.": "The vault is damaged.",
@@ -511,11 +511,11 @@ _HATALAR = {
     "Bir dosya başka bir programda açık. Kapatıp tekrar dene. Hiçbir şey silinmedi.":
         "A file is open in another program. Close it and try again. Nothing was deleted.",
     "{ad} (başka bir klasördeki eşi; yeri bulunamadı)": "{ad} (its twin in another folder; location not found)",
-    "KilitAraci kurtarılan": "KilitAraci recovered",
+    "KilitKasa kurtarılan": "KilitKasa recovered",
     "Yedek klasörüne yazılamadı:\n{klasor}": "Could not write to the backup folder:\n{klasor}",
     "Bir sürücünün tamamı kilitlenemez.": "A whole drive cannot be locked.",
     "Sistem ve program klasörleri kilitlenemez.": "System and program folders cannot be locked.",
-    "KilitAraci'nın bulunduğu klasör kilitlenemez.": "The folder KilitAraci runs from cannot be locked.",
+    "KilitKasa'nın bulunduğu klasör kilitlenemez.": "The folder KilitKasa runs from cannot be locked.",
     "Masaüstü ve Belgeler gibi ana klasörlerin tamamı kilitlenemez. İçindeki bir alt klasörü seç.":
         "Main folders such as Desktop and Documents cannot be locked as a whole. Choose a folder inside.",
 }
@@ -524,8 +524,8 @@ _EXPLORER_VE_KOMUTLAR = {
     "Şifrele": "Encrypt",
     "Kilitle / Kilidi aç": "Lock / Unlock",
     "Kilitli öğe": "Locked item",
-    "Kilitli öğe (KilitAraci)": "Locked item (KilitAraci)",
-    "Kilitli (KilitAraci)": "Locked (KilitAraci)",
+    "Kilitli öğe (KilitKasa)": "Locked item (KilitKasa)",
+    "Kilitli (KilitKasa)": "Locked (KilitKasa)",
     "Dosya ve klasörleri şifreyle kilitler.": "Locks files and folders with a password.",
     "Dosyaları şifreler": "Encrypts files",
     "Klasörleri kilitler ya da açar": "Locks or unlocks folders",
@@ -541,7 +541,7 @@ _EXPLORER_VE_KOMUTLAR = {
     "Sağ tık menüsü eklendi.": "Right-click menu added.",
     "Sağ tık menüsü kaldırıldı. Kilitli öğeler şifreli kaldı.":
         "Right-click menu removed. Locked items stay encrypted.",
-    "KilitAraci beklenmedik bir hatayla durdu:\n{hata}": "KilitAraci stopped with an unexpected error:\n{hata}",
+    "KilitKasa beklenmedik bir hatayla durdu:\n{hata}": "KilitKasa stopped with an unexpected error:\n{hata}",
 }
 
 _GUNCELLEME = {
@@ -570,8 +570,8 @@ _GUNCELLEME = {
     "Kendin bakmak istersen": "To look yourself",
     "Ayarlar'da “Sayfayı aç”a bas; indirme sayfası tarayıcında açılır.": "Press “Open page” in Settings; the download page opens in your browser.",
     "Nasıl güncellenir?": "How do I update?",
-    "Açık öğelerini kilitle, programı kapat ve yeni KilitAraci-Kur.exe dosyasını çalıştır. Şifren, ayarların ve kasaların kalır.":
-        "Lock your open items, close the app and run the new KilitAraci-Kur.exe. Your password, settings and vaults are kept.",
+    "Açık öğelerini kilitle, programı kapat ve yeni KilitKasa-Kur.exe dosyasını çalıştır. Şifren, ayarların ve kasaların kalır.":
+        "Lock your open items, close the app and run the new KilitKasa-Kur.exe. Your password, settings and vaults are kept.",
 }
 
 _KURULUM = {
@@ -579,11 +579,11 @@ _KURULUM = {
     "Programı, kısayollarını ve sağ tık menüsünü siler. Kasalar şifreli kalır.":
         "Deletes the app, its shortcuts and the right-click menu. Vaults stay encrypted.",
     "Kaldır…": "Uninstall…",
-    "KilitAraci kaldırıldı": "KilitAraci was removed",
+    "KilitKasa kaldırıldı": "KilitKasa was removed",
     "Kalan program dosyaları bu pencere kapanınca silinir.": "The remaining app files are deleted when this window closes.",
-    "KilitAraci kurulumu": "KilitAraci setup",
-    "KilitAraci'yı kur": "Install KilitAraci",
-    "KilitAraci'yı güncelle": "Update KilitAraci",
+    "KilitKasa kurulumu": "KilitKasa setup",
+    "KilitKasa'yı kur": "Install KilitKasa",
+    "KilitKasa'yı güncelle": "Update KilitKasa",
     "Sürüm {surum}. Yalnızca senin hesabına kurulur; yönetici izni ve internet istemez.":
         "Version {surum}. Installs for your account only; needs no administrator rights and no internet.",
     "Başlat menüsüne eklenir": "Added to the Start menu",
@@ -595,13 +595,13 @@ _KURULUM = {
     "Güncelle": "Update",
     "Kuruluyor…": "Installing…",
     "Birkaç saniye sürer.": "This takes a few seconds.",
-    "KilitAraci hazır": "KilitAraci is ready",
+    "KilitKasa hazır": "KilitKasa is ready",
     "Kurulum bitti, programı şimdi açabilirsin.": "Setup is complete. You can open the app now.",
     "Kurulum dosyasını Geri Dönüşüm Kutusu'na taşı": "Move the setup file to the Recycle Bin",
     "Artık gerekmiyor. Bu pencere kapanınca “{ad}” kutuya taşınır; istemezsen anahtarı kapat.":
         "It is no longer needed. “{ad}” moves to the bin when this window closes; turn the switch off to keep it.",
     "Yeni sürümleri otomatik denetle (günde bir, internetten)": "Check for new versions automatically (daily, online)",
-    "KilitAraci'yı kaldır": "Uninstall KilitAraci",
+    "KilitKasa'yı kaldır": "Uninstall KilitKasa",
     "Kilitli dosyaların aranıyor": "Looking for your locked files",
     "Program silinmeden önce diskler taranıyor. Henüz hiçbir şey silinmedi.":
         "Your drives are being searched before the app is removed. Nothing has been deleted yet.",
@@ -610,17 +610,19 @@ _KURULUM = {
     "Program silinince bunlar şifreli kalır ve açılmaz. Önce Vazgeç'e basıp kilitlerini kaldırman önerilir.":
         "Without the app these stay encrypted and cannot be opened. We suggest you press Cancel and remove their locks first.",
     "Kilitli dosya bulunamadı": "No locked files found",
-    "KilitAraci'yı kaldırabilirsin.": "You can uninstall KilitAraci.",
+    "KilitKasa'yı kaldırabilirsin.": "You can uninstall KilitKasa.",
     "Şifre bilgilerin ve ayarların silinmez; programı yeniden kurarsan kasaların açılır. Takılı olmayan USB ve diskler taranamaz.":
         "Your password data and settings are kept; if you install the app again, your vaults open. Drives that are not connected cannot be searched.",
     "Anladım: kilitli dosyalarım bu program olmadan açılmaz.": "I understand: my locked files cannot be opened without this app.",
     "{adet} öğe şu an açık ve şifresiz. Önce onları kilitle.":
         ("{adet} item is open and not encrypted. Lock it first.", "{adet} items are open and not encrypted. Lock them first."),
     "Kurulum klasörüne yazılamadı:\n{yol}": "Could not write to the install folder:\n{yol}",
-    "KilitAraci şu an açık. Açık öğelerini kilitle, penceresini kapat ve yeniden dene.":
-        "KilitAraci is running. Lock your open items, close its window and try again.",
+    "Programın eski sürümü (KilitAraci) şu an açık. Açık öğelerini kilitle, penceresini kapat ve yeniden dene.":
+        "The old version of the app (KilitAraci) is running. Lock your open items, close its window and try again.",
+    "KilitKasa şu an açık. Açık öğelerini kilitle, penceresini kapat ve yeniden dene.":
+        "KilitKasa is running. Lock your open items, close its window and try again.",
     "Kısayol oluşturulamadı:\n{yol}": "Could not create the shortcut:\n{yol}",
-    "Kurulum programıyla kurulan KilitAraci'yı kaldırır": "Uninstalls the KilitAraci installed by the setup program",
+    "Kurulum programıyla kurulan KilitKasa'yı kaldırır": "Uninstalls the KilitKasa installed by the setup program",
 }
 
 METINLER = {**_GUNCELLEME, **_KURULUM, **_ANA_PENCERE, **_KILAVUZ, **_AYARLAR, **_ISLEMLER, **_SIMGE, **_SIFRE, **_HATALAR, **_EXPLORER_VE_KOMUTLAR}

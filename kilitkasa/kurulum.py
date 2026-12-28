@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import sys
 
-from . import SURUM, windows as win
+from . import ESKI_AD, SURUM, windows as win
 from .dil import cevir, isaret
 from .ingilizce import METINLER
 from .hatalar import KilitHatasi
@@ -14,14 +14,15 @@ from .kullanim import _Com as Com
 from .kabuk import CALISTIR, SINIFLAR, AcilisHatirlatmasi, SagTikMenusu, _yaz, anahtar_sil
 from .yasaklar import uygulama_klasoru
 
-EXE = "KilitAraci.exe"
+EXE = "KilitKasa.exe"
 _IC = "_internal"
 _BELGELER = ("LICENSE", "README.md", "README.en.md")
 _PARCALAR = (_IC, EXE, *_BELGELER)
 _PAKET = "kurulum"
-_KALDIRMA = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\KilitAraci"
+_KALDIRMA_KOKU = r"Software\Microsoft\Windows\CurrentVersion\Uninstall"
+_KALDIRMA = _KALDIRMA_KOKU + r"\KilitKasa"
 _MASAUSTU = 0x10
-_KALDIR_ADI = isaret("KilitAraci'yı kaldır")
+_KALDIR_ADI = isaret("KilitKasa'yı kaldır")
 _PENCERESIZ = 0x08000000
 _SABIT_DISK = 3
 _SHELL_LINK = "00021401-0000-0000-C000-000000000046"
@@ -64,22 +65,56 @@ def _masaustu():
     return tampon.value
 
 
+class _EskiKurulum:
+    """Programın eski adıyla kurulmuş kopyası. Yenisi yerine geçince kaldırılır; yalnızca kurulan dosyalara dokunulur."""
+
+    def __init__(self, hedef, masaustu, menu, kok):
+        self._hedef, self._kayit = hedef, f"{kok}{_KALDIRMA_KOKU}\\{ESKI_AD}"
+        self._ic, self._ayrilan = os.path.join(hedef, _IC), os.path.join(hedef, _IC + ".eski")
+        self._kisayollar = [os.path.join(masaustu, ESKI_AD + ".lnk")] + [
+            os.path.join(menu, ad + ".lnk") for ad in (ESKI_AD, f"{ESKI_AD}'yı kaldır", f"Uninstall {ESKI_AD}")]
+        self._var = os.path.isfile(os.path.join(hedef, ESKI_AD + ".exe"))
+
+    def ayir(self):
+        """Program açıkken _internal klasörü taşınamaz; açık bir programın üzerine kurulmadığı böyle anlaşılır."""
+        if self._var and os.path.isdir(self._ic):
+            try:
+                win.sabirla(os.rename, self._ic, self._ayrilan)
+            except OSError as e:
+                raise KilitHatasi("Programın eski sürümü (KilitAraci) şu an açık. Açık öğelerini kilitle, penceresini kapat ve "
+                                  "yeniden dene.") from e
+
+    def geri_koy(self):
+        if self._var and os.path.isdir(self._ayrilan) and not os.path.exists(self._ic):
+            os.rename(self._ayrilan, self._ic)
+
+    def sil(self):
+        if not self._var:
+            return
+        for yol in (*self._kisayollar, self._ayrilan, *(os.path.join(self._hedef, ad) for ad in (ESKI_AD + ".exe", *_BELGELER))):
+            win.sil(yol)
+        anahtar_sil(self._kayit)
+        if not os.listdir(self._hedef):
+            os.rmdir(self._hedef)
+
+
 class Kurulum:
-    """`KILITARACI_KURULUM` verilirse her şey, kayıt defteri dahil, denemeye ayrılmış yerlere yazılır."""
+    """`KILITKASA_KURULUM` verilirse her şey, kayıt defteri dahil, denemeye ayrılmış yerlere yazılır."""
 
     def __init__(self):
-        deneme = os.environ.get("KILITARACI_KURULUM")
+        deneme = os.environ.get("KILITKASA_KURULUM")
         if deneme:
-            self.hedef, masaustu, menu = (os.path.join(deneme, ad) for ad in ("Program", "Masaustu", "Baslat"))
+            self.hedef, eski, masaustu, menu = (os.path.join(deneme, ad) for ad in ("Program", "Eski", "Masaustu", "Baslat"))
             os.makedirs(masaustu, exist_ok=True)
             os.makedirs(menu, exist_ok=True)
         else:
-            self.hedef = os.path.join(os.environ["LOCALAPPDATA"], "Programs", "KilitAraci")
+            self.hedef, eski = (os.path.join(os.environ["LOCALAPPDATA"], "Programs", ad) for ad in ("KilitKasa", ESKI_AD))
             masaustu = _masaustu()
             menu = os.path.join(os.environ["APPDATA"], "Microsoft", "Windows", "Start Menu", "Programs")
-        self.kok = r"Software\KilitAraciDeneme" + "\\" if deneme else ""
+        self.kok = r"Software\KilitKasaDeneme" + "\\" if deneme else ""
+        self._eski = _EskiKurulum(eski, masaustu, menu, self.kok)
         self.exe = os.path.join(self.hedef, EXE)
-        self.masaustu_kisayolu, self.menu_kisayolu = (os.path.join(k, "KilitAraci.lnk") for k in (masaustu, menu))
+        self.masaustu_kisayolu, self.menu_kisayolu = (os.path.join(k, "KilitKasa.lnk") for k in (masaustu, menu))
         # Dil sonradan değişmiş olabilir; iki dildeki ad da bilinir ki geride kısayol kalmasın.
         self.kaldirma_kisayollari = [os.path.join(menu, ad + ".lnk") for ad in (_KALDIR_ADI, METINLER[_KALDIR_ADI])]
         self.menu = SagTikMenusu(self.kok + SINIFLAR, self.exe)
@@ -96,7 +131,12 @@ class Kurulum:
             return False
 
     def kur(self, paket, masaustu, hatirlat):
-        self._dosyalari_koy(paket)
+        self._eski.ayir()
+        try:
+            self._dosyalari_koy(paket)
+        except Exception:
+            self._eski.geri_koy()
+            raise
         self.menu.kur()
         self.hatirlatma.ayarla(hatirlat)
         self._kisayol(self.menu_kisayolu)
@@ -108,8 +148,9 @@ class Kurulum:
         else:
             win.sil(self.masaustu_kisayolu)
         _yaz(self.kok + _KALDIRMA, {
-            "DisplayName": "KilitAraci", "DisplayVersion": SURUM, "Publisher": "gurkanmelihsen", "DisplayIcon": self.exe,
+            "DisplayName": "KilitKasa", "DisplayVersion": SURUM, "Publisher": "gurkanmelihsen", "DisplayIcon": self.exe,
             "InstallLocation": self.hedef, "UninstallString": subprocess.list2cmdline([self.exe, "programi-kaldir"])})
+        self._eski.sil()
 
     def _dosyalari_koy(self, paket):
         """Yeni dosyalar önce yana yazılır; eski sürüm ancak hepsi hazır olunca yerini bırakır."""
@@ -136,7 +177,7 @@ class Kurulum:
                 os.rename(os.path.join(eski, ad), os.path.join(self.hedef, ad))
             win.sil(yeni)
             win.sil(eski)
-            raise KilitHatasi("KilitAraci şu an açık. Açık öğelerini kilitle, penceresini kapat ve yeniden dene.") from e
+            raise KilitHatasi("KilitKasa şu an açık. Açık öğelerini kilitle, penceresini kapat ve yeniden dene.") from e
         win.sil(yeni)
         win.sil(eski)
 
@@ -200,7 +241,7 @@ class KasaTaramasi:
 
     @classmethod
     def kokler(cls):
-        deneme = os.environ.get("KILITARACI_KURULUM")
+        deneme = os.environ.get("KILITKASA_KURULUM")
         if deneme:
             return [os.path.dirname(deneme)]
         harfler = ctypes.windll.kernel32.GetLogicalDrives()

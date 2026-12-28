@@ -1,6 +1,6 @@
 [English](README.en.md)
 
-# KilitAraci
+# KilitKasa
 
 Windows'ta dosya ve klasörleri sağ tıkla şifreleyen, çevrimdışı çalışan küçük bir araç.
 
@@ -18,17 +18,17 @@ Windows'ta dosya ve klasörleri sağ tıkla şifreleyen, çevrimdışı çalış
 
 ### Hazır program
 
-1. Sürümler (Releases) sayfasından `KilitAraci-Kur.exe` dosyasını indir ve çift tıkla. Başka bir şey indirmen gerekmez.
+1. Sürümler (Releases) sayfasından `KilitKasa-Kur.exe` dosyasını indir ve çift tıkla. Başka bir şey indirmen gerekmez.
 2. **Kur**'a bas. Program Başlat menüsüne, sağ tık menüsüne ve istersen masaüstüne eklenir. Yalnızca senin hesabına kurulur, yönetici izni istemez.
-3. **KilitAraci'yı aç**'a bas. Önce kullanım kılavuzu gelir; güvenli kullanımı, yanlış kullanımı ve riskleri de anlatır. Ardından ana şifreni ve kurtarma anahtarını kurarsın. Kurulum dosyası pencere kapanınca Geri Dönüşüm Kutusu'na taşınır; istemezsen son ekrandaki anahtarı kapat. Kılavuzu sonra pencerenin üstündeki **Kılavuz** düğmesinden yeniden açabilirsin.
+3. **KilitKasa'yı aç**'a bas. Önce kullanım kılavuzu gelir; güvenli kullanımı, yanlış kullanımı ve riskleri de anlatır. Ardından ana şifreni ve kurtarma anahtarını kurarsın. Kurulum dosyası pencere kapanınca Geri Dönüşüm Kutusu'na taşınır; istemezsen son ekrandaki anahtarı kapat. Kılavuzu sonra pencerenin üstündeki **Kılavuz** düğmesinden yeniden açabilirsin.
 
 Program dijital olarak imzalı değildir, bu yüzden Windows SmartScreen "Windows kişisel bilgisayarınızı korudu" uyarısı gösterebilir. Dosyayı bu deponun Sürümler sayfasından indirdiysen **Ek bilgi** → **Yine de çalıştır** ile devam edersin.
 
 **Ayarlar → Güncelleme** altında iki seçenek var: **Sayfayı aç** indirme sayfasını tarayıcıda açar, **Yeni sürümleri otomatik denetle** ise günde en çok bir kez GitHub'a son sürümün numarasını sorar ve yenisi varsa ana pencerede haber verir. Şifren, dosyaların ve kasa adların gönderilmez; GitHub yalnızca IP adresini görür. Bu seçim kurulum penceresinde de sorulur. Anahtar kapalıyken program internete hiç bağlanmaz.
 
-Güncellemek için yeni `KilitAraci-Kur.exe` dosyasını çalıştırman yeter; şifren, ayarların ve kasaların kalır. Kaldırmak için programda **Ayarlar → Programı kaldır**'ı, Başlat menüsündeki **KilitAraci'yı kaldır**'ı ya da Windows'un uygulamalar listesini kullan; program silmeden önce diskleri tarar, kilitli dosyalarını listeler ve onayını ister. Kasalar şifreli kalır, bu yüzden önce kilitlerini kaldır. Program klasörünü elle silersen bu uyarı çıkmaz.
+Güncellemek için yeni `KilitKasa-Kur.exe` dosyasını çalıştırman yeter; şifren, ayarların ve kasaların kalır. Kaldırmak için programda **Ayarlar → Programı kaldır**'ı, Başlat menüsündeki **KilitKasa'yı kaldır**'ı ya da Windows'un uygulamalar listesini kullan; program silmeden önce diskleri tarar, kilitli dosyalarını listeler ve onayını ister. Kasalar şifreli kalır, bu yüzden önce kilitlerini kaldır. Program klasörünü elle silersen bu uyarı çıkmaz.
 
-Kurmadan kullanmak istersen `KilitAraci.zip` paketini kalıcı bir klasöre çıkarıp `KilitAraci.exe` dosyasını çalıştır. Klasörü taşırsan sağ tık menüsünü yeniden aç.
+Kurmadan kullanmak istersen `KilitKasa.zip` paketini kalıcı bir klasöre çıkarıp `KilitKasa.exe` dosyasını çalıştır. Klasörü taşırsan sağ tık menüsünü yeniden aç.
 
 ### Kaynaktan
 
@@ -64,7 +64,7 @@ Windows 11'de menü **Diğer seçenekleri göster** altındadır (Shift+F10). Ö
 - Kilit açıkken dosyalar diskte şifresizdir.
 - SSD'de silinen orijinallerin izinin tamamen yok edildiği garanti edilemez. Tüm diski korumak için BitLocker kullan.
 - OneDrive gibi eşitleme araçları orijinalin eski sürümünü çevrimiçi çöp kutusunda ya da sürüm geçmişinde tutabilir.
-- Windows resimlerin küçük önizlemelerini, Word gibi programlar da otomatik kurtarma kopyalarını kendi klasörlerinde tutabilir. KilitAraci bunları silmez.
+- Windows resimlerin küçük önizlemelerini, Word gibi programlar da otomatik kurtarma kopyalarını kendi klasörlerinde tutabilir. KilitKasa bunları silmez.
 - Aynı dosyanın başka klasörde sabit bağı varsa içerik orada şifresiz kalır; kilitleyince uyarı görürsün.
 - Kilitleme ve açma sırasında içeriğin boyutu kadar boş disk alanı gerekir. Öğe açıkken şifreli kopyası da gizli olarak yanında durur.
 - Bilgisayar kapanırken açık öğeler kilitlenir, ama büyük öğelerde bu sürebilir. Windows'un bekleme ekranında beklemeden kapatırsan, elektrik kesilirse ya da bir program dosyayı hâlâ açık tutuyorsa öğe şifresiz kalır. Windows programları beklemeden sonlandırmaya ayarlıysa (`AutoEndTasks`) yalnızca birkaç saniye vardır; küçük öğeler önce kilitlenir, Ayarlar bu sınırı gösterir. Yarım kalan iş programın sonraki açılışında geri alınır, içerik kaybolmaz. **Açık kalanları hatırlat** ayarı şifresiz kalanı oturum açılışında gösterir.
@@ -82,7 +82,7 @@ parça                   uzunluk 4 | AES-GCM(tar akışı) | ek veri = sabit ba�
 
 Sürüm 1 ve 2.0.0 kasaları açılır ve yeniden kilitlenince bu biçime geçer. Eski sürümler bu biçimi açamaz.
 
-Ana şifrenin, kurtarma anahtarının ve cevapların kendisi kaydedilmez. `%APPDATA%\KilitAraci` altında sarılı ana anahtar, ayarlar ve kasaların yolları durur. Güvenlik sorularının yuvası kasalara yazılmaz; yalnızca burada, Windows hesabına bağlı (DPAPI) saklanır.
+Ana şifrenin, kurtarma anahtarının ve cevapların kendisi kaydedilmez. `%APPDATA%\KilitKasa` altında sarılı ana anahtar, ayarlar ve kasaların yolları durur. Güvenlik sorularının yuvası kasalara yazılmaz; yalnızca burada, Windows hesabına bağlı (DPAPI) saklanır.
 
 Kilitleme adımları: geçici kasaya yaz → diskten okuyup doğrula → orijinalleri kenara al → değişmediklerini denetle → kasayı yerine koy → orijinalleri sil. Geçici açılan içerik hiç değişmediyse yeniden şifrelemek yerine kenarda duran şifreli kopya doğrulanıp geri konur. Bunun için diskin her değişikliği kesin damgalaması gerekir; FAT, exFAT ve ağ disklerinde içerik her seferinde baştan şifrelenir. İşlem herhangi bir adımda kesilirse sonraki açılışta tamamlanır ya da geri alınır; testler her taşıma ve silme adımında kesintiyi dener.
 
@@ -102,27 +102,27 @@ python -X utf8 -m unittest discover -s testler -t . -v
 .\derle.ps1
 ```
 
-Testler yalnızca geçici klasörlerde çalışır; arayüz testleri ekranda kısa süreli pencereler açar. `derle.ps1` için ayrıca `pip install pyinstaller` gerekir. Programın sürümüyle aynı bir etiket (örneğin `v2.9.0`) gönderildiğinde GitHub Actions paketi derleyip yayımlar.
+Testler yalnızca geçici klasörlerde çalışır; arayüz testleri ekranda kısa süreli pencereler açar. `derle.ps1` için ayrıca `pip install pyinstaller` gerekir. Programın sürümüyle aynı bir etiket (örneğin `v2.10.0`) gönderildiğinde GitHub Actions paketi derleyip yayımlar.
 
 | Dosya | Görev |
 |---|---|
-| `kilitaraci/sifreleme.py` | Ana anahtar, yuvalar, kasa başlığı, şifreli akış |
-| `kilitaraci/hesap.py` | Ana şifre, kurtarma anahtarı, güvenlik soruları |
-| `kilitaraci/kasa.py` | Kilitleme, açma, denetleme, yarım kalan işi kurtarma |
-| `kilitaraci/kullanim.py` | Dosyanın kapandığını anlama |
-| `kilitaraci/kilitleme.py` | Kilitlemenin bütün adımları: kasa, ad gizleme, kayıt, yedek |
-| `kilitaraci/nobetci.py` | Açık öğeleri izleyip kilitleme |
-| `kilitaraci/yedek.py` | Kasanın şifreli ikinci kopyası |
-| `kilitaraci/tek_kopya.py` | Programın tek süreçte çalışması |
-| `kilitaraci/depo.py` | Ayarlar ve kasa listesi |
-| `kilitaraci/kabuk.py` | Explorer menüsü |
-| `kilitaraci/surum_denetimi.py` | Yeni sürüm denetimi; internete çıkan tek yer |
-| `kilitaraci/kurulum.py`, `arayuz/kurucu.py` | Kurma, güncelleme ve kaldırma |
-| `kilitaraci/dil.py`, `ingilizce.py` | Dil seçimi ve İngilizce metinler |
-| `kilitaraci/arayuz/merkez.py` | İstekleri pencerelere dağıtan merkez |
-| `kilitaraci/arayuz/kilavuz.py` | İlk açılışta gelen kullanım kılavuzu |
-| `kilitaraci/arayuz/tepsi.py` | Saat yanındaki simge, ekran kilidi ve kapanış bildirimleri |
-| `kilitaraci/arayuz/` | Pencereler, ayarlar, sürükle bırak |
+| `kilitkasa/sifreleme.py` | Ana anahtar, yuvalar, kasa başlığı, şifreli akış |
+| `kilitkasa/hesap.py` | Ana şifre, kurtarma anahtarı, güvenlik soruları |
+| `kilitkasa/kasa.py` | Kilitleme, açma, denetleme, yarım kalan işi kurtarma |
+| `kilitkasa/kullanim.py` | Dosyanın kapandığını anlama |
+| `kilitkasa/kilitleme.py` | Kilitlemenin bütün adımları: kasa, ad gizleme, kayıt, yedek |
+| `kilitkasa/nobetci.py` | Açık öğeleri izleyip kilitleme |
+| `kilitkasa/yedek.py` | Kasanın şifreli ikinci kopyası |
+| `kilitkasa/tek_kopya.py` | Programın tek süreçte çalışması |
+| `kilitkasa/depo.py` | Ayarlar ve kasa listesi |
+| `kilitkasa/kabuk.py` | Explorer menüsü |
+| `kilitkasa/surum_denetimi.py` | Yeni sürüm denetimi; internete çıkan tek yer |
+| `kilitkasa/kurulum.py`, `arayuz/kurucu.py` | Kurma, güncelleme ve kaldırma |
+| `kilitkasa/dil.py`, `ingilizce.py` | Dil seçimi ve İngilizce metinler |
+| `kilitkasa/arayuz/merkez.py` | İstekleri pencerelere dağıtan merkez |
+| `kilitkasa/arayuz/kilavuz.py` | İlk açılışta gelen kullanım kılavuzu |
+| `kilitkasa/arayuz/tepsi.py` | Saat yanındaki simge, ekran kilidi ve kapanış bildirimleri |
+| `kilitkasa/arayuz/` | Pencereler, ayarlar, sürükle bırak |
 | `testler/test_guvenlik.py` | Bulunup kapatılan açıklar ve veri kaybı yolları |
 
 ## Lisans

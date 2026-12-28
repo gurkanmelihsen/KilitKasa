@@ -1,4 +1,6 @@
-"""KilitAraci: Windows için sağ tıkla dosya ve klasör şifreleme."""
+"""KilitKasa: Windows için sağ tıkla dosya ve klasör şifreleme."""
+
+ESKI_AD = "KilitAraci"
 
 
 def uygun_surum(surum):
@@ -13,4 +15,4 @@ def uygun_surum(surum):
         parcalar[artan:] = [parcalar[artan] + 1] + [0] * (len(parcalar) - artan - 1)
 
 
-SURUM = uygun_surum("2.9.0")
+SURUM = uygun_surum("2.10.0")

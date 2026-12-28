@@ -2,14 +2,14 @@
 import os
 from unittest import mock
 
-from kilitaraci import SURUM, dil, kabuk, kurulum as kr
-from kilitaraci.arayuz import kurucu, tema as t
-from kilitaraci.hatalar import KilitHatasi
+from kilitkasa import SURUM, dil, kabuk, kurulum as kr
+from kilitkasa.arayuz import kurucu, tema as t
+from kilitkasa.hatalar import KilitHatasi
 
 from .ortak import oku, yaz
 from .test_arayuz import ArayuzOrtami
 
-KOK = r"Software\KilitAraciDeneme"
+KOK = r"Software\KilitKasaDeneme"
 
 
 class KurulumTestleri(ArayuzOrtami):
@@ -19,7 +19,7 @@ class KurulumTestleri(ArayuzOrtami):
         yama = mock.patch.object(kabuk, "_oku", okuyucu)
         yama.start()
         self.addCleanup(yama.stop)
-        ortam = mock.patch.dict(os.environ, KILITARACI_KURULUM=os.path.join(self.tmp, "kurulum yeri ğ日"))
+        ortam = mock.patch.dict(os.environ, KILITKASA_KURULUM=os.path.join(self.tmp, "kurulum yeri ğ日"))
         ortam.start()
         self.addCleanup(ortam.stop)
         self.addCleanup(kabuk.anahtar_sil, KOK)
@@ -30,7 +30,7 @@ class KurulumTestleri(ArayuzOrtami):
     def _paketi_yaz(self, icerik):
         yaz(os.path.join(self.acilan, "python.dll"), icerik)
         yaz(os.path.join(self.acilan, "varlik", "kilit.ico"), icerik)
-        for ad in ("KilitAraci.exe", "LICENSE", "README.md", "README.en.md"):
+        for ad in ("KilitKasa.exe", "LICENSE", "README.md", "README.en.md"):
             yaz(os.path.join(self.paket, ad), icerik)
 
     def _kayit(self, yol, ad=""):
@@ -40,7 +40,7 @@ class KurulumTestleri(ArayuzOrtami):
         k = kr.Kurulum()
         self.assertFalse(k.kurulu_mu())
         k.kur(self.paket, masaustu=True, hatirlat=True)
-        self.assertEqual(sorted(os.listdir(k.hedef)), ["KilitAraci.exe", "LICENSE", "README.en.md", "README.md", "_internal"])
+        self.assertEqual(sorted(os.listdir(k.hedef)), ["KilitKasa.exe", "LICENSE", "README.en.md", "README.md", "_internal"])
         self.assertEqual(sorted(os.listdir(os.path.join(k.hedef, "_internal"))), ["python.dll", "varlik"])
         self.assertTrue(k.menu.kurulu_mu() and k.hatirlatma.acik_mi() and os.path.exists(k.masaustu_kisayolu))
         self.assertTrue(os.path.exists(k.menu_kisayolu))
@@ -51,7 +51,7 @@ class KurulumTestleri(ArayuzOrtami):
         self.assertEqual([os.path.exists(y) for y in k.kaldirma_kisayollari], [False, True])
         self.assertEqual(self._kayit(kr._KALDIRMA, "DisplayVersion"), SURUM)
         self.assertEqual(self._kayit(kr._KALDIRMA, "UninstallString"), f'"{k.exe}" programi-kaldir')
-        self.assertEqual(self._kayit(kabuk.SINIFLAR + r"\*\shell\KilitAraci\command"), f'"{k.exe}" dosya "%1"')
+        self.assertEqual(self._kayit(kabuk.SINIFLAR + r"\*\shell\KilitKasa\command"), f'"{k.exe}" dosya "%1"')
         benim = yaz(os.path.join(k.hedef, "notum.txt"), b"kullanicinin")
         self._paketi_yaz(b"iki")
         k.kur(self.paket, masaustu=False, hatirlat=False)
@@ -81,33 +81,76 @@ class KurulumTestleri(ArayuzOrtami):
             with self.assertRaisesRegex(KilitHatasi, "şu an açık"):
                 k.kur(self.paket, masaustu=False, hatirlat=False)
         self.assertEqual((oku(k.exe), oku(os.path.join(k.hedef, "_internal", "python.dll"))), (b"bir", b"bir"))
-        self.assertEqual(sorted(os.listdir(k.hedef)), ["KilitAraci.exe", "LICENSE", "README.en.md", "README.md", "_internal"])
+        self.assertEqual(sorted(os.listdir(k.hedef)), ["KilitKasa.exe", "LICENSE", "README.en.md", "README.md", "_internal"])
+
+    def _eski_kurulum(self):
+        k = kr.Kurulum()
+        kok = os.path.dirname(k.hedef)
+        eski = os.path.join(kok, "Eski")
+        for ad in ("KilitAraci.exe", "LICENSE", os.path.join("_internal", "python.dll")):
+            yaz(os.path.join(eski, ad), b"eski")
+        kisayollar = [yaz(os.path.join(kok, *yol)) for yol in (
+            ("Masaustu", "KilitAraci.lnk"), ("Baslat", "KilitAraci.lnk"), ("Baslat", "KilitAraci'yı kaldır.lnk"),
+            ("Baslat", "Uninstall KilitAraci.lnk"))]
+        anahtarlar = [kabuk.SINIFLAR + yol for yol in (r"\*\shell\KilitAraci", r"\Directory\shell\KilitAraci", r"\KilitAraci.Kasa")]
+        anahtarlar.append(r"Software\Microsoft\Windows\CurrentVersion\Uninstall\KilitAraci")
+        for yol in anahtarlar:
+            kabuk._yaz(KOK + "\\" + yol, {"": "eski"})
+        kabuk._yaz(KOK + "\\" + kabuk.CALISTIR, {"KilitAraci": "eski"})
+        return kr.Kurulum(), eski, kisayollar, anahtarlar
+
+    def test_eski_adla_kurulu_programin_yerini_alir(self):
+        k, eski, kisayollar, anahtarlar = self._eski_kurulum()
+        k.kur(self.paket, masaustu=True, hatirlat=False)
+        self.assertFalse(os.path.exists(eski) or any(map(os.path.exists, kisayollar)))
+        self.assertEqual([self._kayit(yol) for yol in anahtarlar], [None] * 4)
+        self.assertIsNone(self._kayit(kabuk.CALISTIR, "KilitAraci"))
+        self.assertTrue(k.menu.kurulu_mu() and os.path.exists(k.masaustu_kisayolu))
+
+    def test_eski_kurulumda_kullanicinin_dosyasi_kalir(self):
+        k, eski, _, _ = self._eski_kurulum()
+        benim = yaz(os.path.join(eski, "notum.txt"))
+        k.kur(self.paket, masaustu=False, hatirlat=False)
+        self.assertEqual(os.listdir(eski), [os.path.basename(benim)])
+
+    def test_eski_program_acikken_ya_da_kurulum_bozulunca_eskisi_kalir(self):
+        k, eski, kisayollar, anahtarlar = self._eski_kurulum()
+        dll = os.path.join(eski, "_internal", "python.dll")
+        with open(dll, "rb"), mock.patch.object(kr.win, "sabirla", lambda f, *a: f(*a)):
+            with self.assertRaisesRegex(KilitHatasi, "KilitAraci"):
+                k.kur(self.paket, masaustu=False, hatirlat=False)
+        with mock.patch.object(k, "_dosyalari_koy", side_effect=OSError), self.assertRaises(OSError):
+            k.kur(self.paket, masaustu=False, hatirlat=False)
+        self.assertFalse(k.kurulu_mu())
+        self.assertEqual(oku(dll), b"eski")
+        self.assertTrue(all(map(os.path.exists, kisayollar)))
+        self.assertEqual([self._kayit(yol) for yol in anahtarlar], ["eski"] * 4)
 
     def test_pencereden_kurulur(self):
         self.pencere = kurucu.KurulumPenceresi(self.paket)
-        self.gorunur("KilitAraci'yı kur")
+        self.gorunur("KilitKasa'yı kur")
         self.pencere.masaustu = False
         self.bas("Kur")
         self.dondur()
-        self.gorunur("KilitAraci hazır")
+        self.gorunur("KilitKasa hazır")
         with mock.patch.object(kr.subprocess, "Popen") as ac:
-            self.bas("KilitAraci'yı aç")
+            self.bas("KilitKasa'yı aç")
         self.assertEqual(ac.call_args.args[0], [self.pencere.kurulum.exe])
         self.assertTrue(self.merkez.surum_denetimi.acik_mi())
         self.merkez.surum_denetimi.ayarla(False)
         self.pencere = kurucu.KurulumPenceresi(self.paket)
-        self.gorunur("KilitAraci'yı güncelle")
+        self.gorunur("KilitKasa'yı güncelle")
         self.assertFalse(self.pencere.denetle)
 
     def test_kurulum_dosyasi_kapaninca_kutuya_gider(self):
-        dosya = os.path.join(self.tmp, "KilitAraci-Kur.exe")
+        dosya = os.path.join(self.tmp, "KilitKasa-Kur.exe")
         for istenen in (True, False):
             with self.subTest(istenen), mock.patch.object(kurucu, "kurulum_dosyasi", return_value=dosya), \
                     mock.patch.object(kurucu, "kapaninca_kutuya_tasi") as tasi:
                 self.pencere = kurucu.KurulumPenceresi(self.paket)
                 self.bas("Güncelle" if self.pencere.guncelleme else "Kur")
                 self.dondur()
-                self.gorunur("KilitAraci-Kur.exe")
+                self.gorunur("KilitKasa-Kur.exe")
                 tasi.assert_not_called()
                 self.pencere.dosyayi_at = istenen
                 self.bas("Kapat")
@@ -166,7 +209,7 @@ class KurulumTestleri(ArayuzOrtami):
             self._onayla()
             self.bas("Kaldır")
             kaldir.assert_called_once()
-        self.gorunur("KilitAraci kaldırıldı")
+        self.gorunur("KilitKasa kaldırıldı")
         self.bas("Kapat")
         self.assertEqual(t.kok().pencereler(), [])
 

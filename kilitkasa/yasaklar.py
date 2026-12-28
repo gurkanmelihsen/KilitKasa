@@ -45,7 +45,7 @@ def yasak_mi(yol):
         return cevir("Sistem ve program klasörleri kilitlenemez.")
     uygulama = _duz(uygulama_klasoru())
     if _icinde(p, uygulama) or _icinde(uygulama, p):
-        return cevir("KilitAraci'nın bulunduğu klasör kilitlenemez.")
+        return cevir("KilitKasa'nın bulunduğu klasör kilitlenemez.")
     if p in _bilinen_klasorler() or (profil and os.path.isdir(p) and os.path.dirname(p) == _duz(profil)):
         return cevir("Masaüstü ve Belgeler gibi ana klasörlerin tamamı kilitlenemez. İçindeki bir alt klasörü seç.")
     return None

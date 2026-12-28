@@ -16,15 +16,15 @@ jobs:
       - run: pip install -r requirements.txt pyinstaller
       - name: Sürümü belirle
         run: |
-          $surum = python -c 'import kilitaraci; print(kilitaraci.SURUM)'
-          $etiket = python -c 'import sys, kilitaraci; print(kilitaraci.uygun_surum(sys.argv[1]))' ($env:GITHUB_REF_NAME.TrimStart('v'))
+          $surum = python -c 'import kilitkasa; print(kilitkasa.SURUM)'
+          $etiket = python -c 'import sys, kilitkasa; print(kilitkasa.uygun_surum(sys.argv[1]))' ($env:GITHUB_REF_NAME.TrimStart('v'))
           if ($etiket -ne $surum) { throw "Etiket ($etiket) programın sürümüyle ($surum) aynı değil." }
           "SURUM=$surum" >> $env:GITHUB_ENV
         shell: pwsh
       - run: python -X utf8 -m unittest discover -s testler -t .
       - run: ./derle.ps1
         shell: pwsh
-      - run: gh release create "v$env:SURUM" dist/KilitAraci-Kur.exe dist/KilitAraci.zip --target $env:GITHUB_SHA --generate-notes
+      - run: gh release create "v$env:SURUM" dist/KilitKasa-Kur.exe dist/KilitKasa.zip --target $env:GITHUB_SHA --generate-notes
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}

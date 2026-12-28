@@ -50,6 +50,7 @@ def scrypt_turet(sifre, tuz, params):
 
 
 def _hkdf(gizli, tuz, amac):
+    # Eski ad anahtar hesabına girer; değişirse var olan kasalar açılmaz.
     return HKDF(algorithm=hashes.SHA256(), length=32, salt=tuz, info=b"KilitAraci " + amac).derive(gizli)
 
 
@@ -248,7 +249,7 @@ class Baslik(_OrtakBaslik):
         bicim = {MAGIC: _BASLIK, MAGIC_ESKI: _ESKI_BASLIK}.get(magic)
         ham = magic + f.read(bicim.size - 8) if bicim else b""
         if not bicim or len(ham) != bicim.size:
-            raise KilitHatasi("Bu bir KilitAraci kasası değil ya da bozulmuş.")
+            raise KilitHatasi("Bu bir KilitKasa kasası değil ya da bozulmuş.")
         baslik = EskiBaslik.coz(ham) if bicim is _ESKI_BASLIK else cls._coz(ham, f.read(YUVA_ALANI))
         if baslik.tur not in (TUR_DOSYA, TUR_KLASOR) or not 0 < baslik.parca <= 64 * PARCA:
             raise KilitHatasi("Kasa başlığı bozuk.")

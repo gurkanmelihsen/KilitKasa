@@ -42,6 +42,7 @@ INDIRILME_ISARETI = "Zone.Identifier"
 _GECICI = re.compile(r"\.kilit-(yaz|ac|sil|sakla)-[0-9a-f]{8}(?:~(.+))?", re.DOTALL)
 
 SIMGE = os.path.expandvars(r"%SystemRoot%\System32\shell32.dll") + ",47"
+# Eski adla kalır; değişirse önceden kilitlenmiş klasörlerin simge dosyası tanınmaz.
 INI_IMZA = "; KilitAraci kilit simgesi"
 
 
@@ -117,7 +118,7 @@ class KlasorSimgesi:
             if not os.path.exists(self.yol):
                 with open(self.yol, "w", encoding="utf-16", newline="") as f:
                     f.write(f"[.ShellClassInfo]\r\nIconResource={SIMGE}\r\n"
-                            f"InfoTip={cevir('Kilitli (KilitAraci)')}\r\n{INI_IMZA}\r\n")
+                            f"InfoTip={cevir('Kilitli (KilitKasa)')}\r\n{INI_IMZA}\r\n")
                 win.ozellik_yaz(self.yol, win.GIZLI | win.SISTEM)
         except OSError:
             pass
@@ -656,7 +657,7 @@ def _acmayi_kurtar(dizin, sahne):
     elif any(ad.lower().endswith(UZANTI) for ad in os.listdir(dizin)):
         win.sil(sahne)
     else:
-        hedef = os.path.join(dizin, _bos_ad(dizin, cevir("KilitAraci kurtarılan")))
+        hedef = os.path.join(dizin, _bos_ad(dizin, cevir("KilitKasa kurtarılan")))
         os.rename(sahne, hedef)
         win.ozellik_yaz(hedef, win.NORMAL)
 

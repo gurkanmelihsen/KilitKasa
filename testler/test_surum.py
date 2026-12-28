@@ -1,7 +1,7 @@
 """Sürüm numarası kuralı."""
 import unittest
 
-from kilitaraci import SURUM, uygun_surum
+from kilitkasa import SURUM, uygun_surum
 
 
 class SurumTestleri(unittest.TestCase):

@@ -94,7 +94,7 @@ class IslemPenceresi(t.Pencere):
     """Görünümleri sırayla aynı çerçevede gösteren küçük pencere."""
 
     def __init__(self, merkez, ust=None):
-        super().__init__("KilitAraci", ust)
+        super().__init__("KilitKasa", ust)
         self.merkez = merkez
         self.resizable(False, False)
         self.protocol("WM_DELETE_WINDOW", self._kapat_istegi)

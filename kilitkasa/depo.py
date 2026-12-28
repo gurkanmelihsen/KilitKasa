@@ -2,12 +2,33 @@
 import json
 import os
 
-from . import windows as win
+from . import ESKI_AD, windows as win
+
+
+def _varsayilan_klasorler():
+    return tuple(os.path.join(os.environ["APPDATA"], ad) for ad in ("KilitKasa", ESKI_AD))
 
 
 def veri_klasoru():
-    ozel = os.environ.get("KILITARACI_VERI")
-    return ozel or os.path.join(os.environ["APPDATA"], "KilitAraci")
+    """Veriler henüz taşınmadıysa eski addaki klasör; yoksa şifre hiç kurulmamış gibi görünürdü."""
+    ozel = os.environ.get("KILITKASA_VERI")
+    if ozel:
+        return ozel
+    yeni, eski = _varsayilan_klasorler()
+    return eski if os.path.isdir(eski) and not os.path.exists(yeni) else yeni
+
+
+def eski_veriyi_tasi():
+    """Programın eski adıyla açılmış veri klasörünü yeni ada geçirir. Olmazsa eski klasör kullanılmaya devam eder."""
+    if os.environ.get("KILITKASA_VERI"):
+        return
+    yeni, eski = _varsayilan_klasorler()
+    with win.AdliKilit("tasima"):
+        if veri_klasoru() == eski:
+            try:
+                win.sabirla(os.rename, eski, yeni)
+            except OSError:
+                pass
 
 
 def atomik_yaz(yol, veri):

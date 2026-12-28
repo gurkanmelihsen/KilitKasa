@@ -66,7 +66,7 @@ class Tepsi:
     def __init__(self, simge_yolu, bildir, kapanis_nedeni=lambda: "", kapaniyor=lambda: None):
         self._simge_yolu, self._bildir = simge_yolu, bildir
         self._kapanis_nedeni, self._kapaniyor = kapanis_nedeni, kapaniyor
-        self._ipucu, self._menu, self._balonlar = "KilitAraci", [], []
+        self._ipucu, self._menu, self._balonlar = "KilitKasa", [], []
         self._gorunur, self._kilit, self._hazir = False, threading.Lock(), threading.Event()
         self.tutamac = None
         threading.Thread(target=self._calis, daemon=True).start()
@@ -102,11 +102,11 @@ class Tepsi:
     def _calis(self):
         ornek = _k32.GetModuleHandleW(None)
         self._yordam_ref = _YORDAM(self._yordam)
-        ad = f"KilitAraciTepsi{id(self)}"
+        ad = f"KilitKasaTepsi{id(self)}"
         sinif = _Sinif(yordam=self._yordam_ref, ornek=ornek, ad=ad)
         _u32.RegisterClassW(ctypes.byref(sinif))
         # Yalnızca ileti alan pencere değil gizli pencere: Explorer yeniden başlayınca gelen yayın ona ulaşmaz.
-        self.tutamac = _u32.CreateWindowExW(0, ad, "KilitAraci", 0, 0, 0, 0, 0, None, None, ornek, None)
+        self.tutamac = _u32.CreateWindowExW(0, ad, "KilitKasa", 0, 0, 0, 0, 0, None, None, ornek, None)
         self._simge = _u32.LoadImageW(None, self._simge_yolu, 1, *map(_u32.GetSystemMetrics, _KUCUK_SIMGE), 0x10)
         self._gorev_cubugu = _u32.RegisterWindowMessageW("TaskbarCreated")
         _wts.WTSRegisterSessionNotification(self.tutamac, 0)
