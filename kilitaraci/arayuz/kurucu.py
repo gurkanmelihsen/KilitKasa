@@ -5,7 +5,9 @@ import customtkinter as ctk
 
 from .. import SURUM
 from ..dil import cevir
+from ..depo import Ayarlar
 from ..kurulum import KasaTaramasi, Kurulum, acik_oge_uyarisi
+from ..surum_denetimi import SurumDenetimi
 from . import tema as t
 from .islem import IslemPenceresi, hata_metni
 
@@ -18,7 +20,8 @@ class KurulumPenceresi(IslemPenceresi):
     def __init__(self, paket):
         super().__init__(None)
         self.paket, self.kurulum = paket, Kurulum()
-        self.masaustu, self.hatirlat = True, True
+        self.surum_denetimi = SurumDenetimi(Ayarlar())
+        self.masaustu, self.hatirlat, self.denetle = True, True, self.surum_denetimi.onerilen()
         self.guncelleme = self.kurulum.kurulu_mu()
         self.title(cevir("KilitAraci kurulumu"))
         self._secenekler()
@@ -41,14 +44,18 @@ class KurulumPenceresi(IslemPenceresi):
             ctk.CTkLabel(satir, text=metin, font=self.yazi.govde, text_color=t.METIN, height=20).pack(side="left", padx=(8, 0))
         t.ayirici(kutu, padx=16, pady=(12, 4))
         for ad, metin in (("masaustu", cevir("Masaüstüne kısayol koy")),
-                          ("hatirlat", cevir("Oturum açınca kilitlenmemiş öğeleri hatırlat"))):
-            satir = t.saydam(kutu, padx=(16, 8), pady=2)
-            t.anahtar(satir, getattr(self, ad), lambda acik, a=ad: setattr(self, a, acik)).pack(side="right")
-            ctk.CTkLabel(satir, text=metin, font=self.yazi.govde, text_color=t.METIN).pack(side="left")
+                          ("hatirlat", cevir("Oturum açınca kilitlenmemiş öğeleri hatırlat")),
+                          ("denetle", cevir("Yeni sürümleri otomatik denetle (günde bir, internetten)"))):
+            self._anahtarli_satir(kutu, ad, metin)
         ctk.CTkFrame(kutu, width=1, height=8, fg_color="transparent").pack(pady=(0, 2))
         if hata:
             self.metin(govde, hata, renk=t.HATA, genislik=_GENISLIK - 48, pady=(12, 0))
         self._dugmeler(govde, (cevir("Güncelle") if self.guncelleme else cevir("Kur"), self.kur), (cevir("Vazgeç"), self.destroy))
+
+    def _anahtarli_satir(self, kutu, ad, metin):
+        satir = t.saydam(kutu, padx=(16, 8), pady=2)
+        t.anahtar(satir, getattr(self, ad), lambda acik: setattr(self, ad, acik)).pack(side="right")
+        ctk.CTkLabel(satir, text=metin, font=self.yazi.govde, text_color=t.METIN).pack(side="left")
 
     def _dugmeler(self, govde, birincil, ikincil):
         alt = t.saydam(govde, pady=(20, 0))
@@ -68,7 +75,11 @@ class KurulumPenceresi(IslemPenceresi):
         cubuk = ctk.CTkProgressBar(govde, mode="indeterminate", height=6, progress_color=t.KILITLI, fg_color=t.CIZGI)
         cubuk.pack(fill="x", pady=(28, 0))
         cubuk.start()
-        self.arkada(lambda: self.kurulum.kur(self.paket, self.masaustu, self.hatirlat), self._kuruldu, self._olmadi)
+        self.arkada(self._kur, self._kuruldu, self._olmadi)
+
+    def _kur(self):
+        self.kurulum.kur(self.paket, self.masaustu, self.hatirlat)
+        self.surum_denetimi.ayarla(self.denetle)
 
     def _olmadi(self, hata):
         self._calisiyor = False
@@ -77,9 +88,7 @@ class KurulumPenceresi(IslemPenceresi):
 
     def _kuruldu(self, _):
         self._calisiyor = False
-        govde = self._yeni_gorunum(
-            cevir("KilitAraci hazır"),
-            cevir("Programı şimdi aç. İndirdiğin kurulum dosyasına artık gerek yok, silebilirsin."))
+        govde = self._yeni_gorunum(cevir("KilitAraci hazır"), cevir("Programı şimdi aç. İndirdiğin kurulum dosyasına artık gerek yok, silebilirsin."))
         self._dugmeler(govde, (cevir("KilitAraci'yı aç"), self._ac), (cevir("Kapat"), self.destroy))
         self.geometry(f"{_GENISLIK}x{self._boy()}")
 

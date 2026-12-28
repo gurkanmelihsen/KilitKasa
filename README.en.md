@@ -11,7 +11,7 @@ A small offline tool that encrypts files and folders from the Windows right-clic
 - **A recovery key in case you forget.** You can also set security questions that work only on this computer.
 - **Nothing is left open by accident.** An item locks itself when you close it, or at the latest when the time you chose runs out.
 - **The original is deleted last.** Nothing is deleted until the encrypted copy has been read back from disk and verified, and the files are known not to have changed meanwhile.
-- **No administrator rights, no internet.** Dates and hidden/read-only attributes come back when you unlock.
+- **No administrator rights, no internet.** It goes online only to look for a new version, and only if you want it to. Dates and hidden/read-only attributes come back when you unlock.
 - **English and Turkish.** Starts in the language of Windows; change it under Settings → **Language (Dil)**, and the right-click menu follows.
 
 ## Installation
@@ -23,6 +23,8 @@ A small offline tool that encrypts files and folders from the Windows right-clic
 3. Press **Open KilitAraci**. The user guide comes first; it also covers safe use, common mistakes and risks. Then you set your master password and recovery key. You can open the guide again later with the **Guide** button at the top of the window.
 
 The program is not digitally signed, so Windows SmartScreen may show "Windows protected your PC". If you downloaded the file from the Releases page of this repository, continue with **More info** → **Run anyway**.
+
+**Settings → Updates** has two options: **Open page** opens the download page in your browser, and **Check for new versions automatically** asks GitHub for the latest version number at most once a day and tells you in the main window. Your password, files and vault names are not sent; GitHub only sees your IP address. The setup window asks for this choice too. When the switch is off, the program never connects to the internet.
 
 To update, just run the new `KilitAraci-Kur.exe`; your password, settings and vaults are kept. To uninstall, use **Settings → Uninstall the app** in the program, **Uninstall KilitAraci** in the Start menu or the apps list in Windows; before deleting anything it searches your drives, lists your locked files and asks for confirmation. Vaults stay encrypted, so remove their locks first. If you delete the program folder by hand, this warning does not appear.
 
@@ -100,7 +102,7 @@ python -X utf8 -m unittest discover -s testler -t . -v
 .\derle.ps1
 ```
 
-The tests work only in temporary folders; the interface tests open windows on the screen for a short time. `derle.ps1` also needs `pip install pyinstaller`. When a tag that matches the program's version (for example `v2.8.1`) is pushed, GitHub Actions builds and publishes the package.
+The tests work only in temporary folders; the interface tests open windows on the screen for a short time. `derle.ps1` also needs `pip install pyinstaller`. When a tag that matches the program's version (for example `v2.9.0`) is pushed, GitHub Actions builds and publishes the package.
 
 | File | Purpose |
 |---|---|
@@ -114,6 +116,7 @@ The tests work only in temporary folders; the interface tests open windows on th
 | `kilitaraci/tek_kopya.py` | Running as a single process |
 | `kilitaraci/depo.py` | Settings and vault list |
 | `kilitaraci/kabuk.py` | Explorer menu |
+| `kilitaraci/surum_denetimi.py` | Checking for a new version; the only part that goes online |
 | `kilitaraci/kurulum.py`, `arayuz/kurucu.py` | Installing, updating and uninstalling |
 | `kilitaraci/dil.py`, `ingilizce.py` | Language choice and the English texts |
 | `kilitaraci/arayuz/merkez.py` | Hub that passes requests to windows |

@@ -49,7 +49,8 @@ class Ayarlar(_JsonDeposu):
     dosya_adi = "ayarlar.json"
     varsayilan = {"tema": "system", "otomatik_dk": 30, "kapaninca_kilitle": True, "ekran_kilidinde_kilitle": True,
                   "kapanista_kilitle": True, "hatirla_dk": 0, "yedek_klasoru": "", "ad_gizle": False, "karsilandi": False,
-                  "kilavuz_surumu": 0, "dil": ""}
+                  "kilavuz_surumu": 0, "dil": "", "surum_denetle": False, "surum_soruldu": False, "son_denetim": 0,
+                  "yeni_surum": ""}
 
     def yaz(self, ad, deger):
         self.guncelle(lambda veri: veri.update({ad: deger}))

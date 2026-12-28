@@ -10,6 +10,7 @@ from ..hatalar import KilitHatasi
 from ..hesap import Hesap
 from ..kilitleme import Kilitleyici
 from ..nobetci import Nobetci
+from ..surum_denetimi import SurumDenetimi
 from . import tema as t
 from .islem import IslemPenceresi, hedefi_goster, islem_penceresi, kasa_gorunen_adi, sifresiz_kalanlar
 from .tepsi import Tepsi
@@ -43,6 +44,7 @@ class Merkez:
         self.kok = t.kok()
         self.hesap, self.kayit, self.ayarlar = Hesap(), KasaKaydi(), Ayarlar()
         self.kilitleyici = Kilitleyici(self.hesap, self.kayit, self.ayarlar)
+        self.surum_denetimi = SurumDenetimi(self.ayarlar)
         self.oturum = Oturum(self.hesap, self.ayarlar)
         self.nobetci = Nobetci(self.hesap, self.kayit, self.ayarlar, lambda *olay: self.kok.arayuzde(self._olay, *olay))
         self.ana_pencere = None

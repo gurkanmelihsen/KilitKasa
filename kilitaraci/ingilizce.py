@@ -544,6 +544,36 @@ _EXPLORER_VE_KOMUTLAR = {
     "KilitAraci beklenmedik bir hatayla durdu:\n{hata}": "KilitAraci stopped with an unexpected error:\n{hata}",
 }
 
+_GUNCELLEME = {
+    "Güncelleme": "Updates",
+    "Yeni sürümleri otomatik denetle": "Check for new versions automatically",
+    "Günde en çok bir kez GitHub'a sorar, yeni sürüm varsa ana pencerede haber verir. Kapalıyken program internete hiç bağlanmaz.":
+        "Asks GitHub at most once a day and tells you in the main window. When off, the app never connects to the internet.",
+    "Yeni sürüm var mı?": "Is there a new version?",
+    "İndirme sayfasını tarayıcında açar. Sendeki sürüm: {surum}.": "Opens the download page in your browser. Your version: {surum}.",
+    "Sayfayı aç": "Open page",
+    "Yeni sürüm hazır: {surum}. Sendeki: {eski}.": "New version available: {surum}. Yours: {eski}.",
+    "İndirme sayfası": "Download page",
+    "Güncelleme ve internet": "Updates and the internet",
+    "Seçim senin": "It is your choice",
+    "Ayarlar'daki “Yeni sürümleri otomatik denetle” anahtarını istediğin an açıp kapatabilirsin.":
+        "Turn “Check for new versions automatically” in Settings on or off at any time.",
+    "Açıkken": "When it is on",
+    "Günde en çok bir kez GitHub'a son sürümün numarasını sorar. Yenisi varsa ana pencerede görürsün, kendiliğinden bir şey inmez.":
+        "It asks GitHub for the latest version number at most once a day. You see new versions in the main window; nothing downloads by itself.",
+    "Kapalıyken": "When it is off",
+    "Program internete hiç bağlanmaz. Kilitlemek ve açmak için internet hiçbir zaman gerekmez.":
+        "The app never connects to the internet. Locking and unlocking never need it.",
+    "Ne gönderilir?": "What is sent?",
+    "Şifren, dosyaların ve kasa adların gönderilmez. GitHub, her internet sitesi gibi, yalnızca IP adresini görür.":
+        "Your password, files and vault names are not sent. GitHub, like any website, only sees your IP address.",
+    "Kendin bakmak istersen": "To look yourself",
+    "Ayarlar'da “Sayfayı aç”a bas; indirme sayfası tarayıcında açılır.": "Press “Open page” in Settings; the download page opens in your browser.",
+    "Nasıl güncellenir?": "How do I update?",
+    "Açık öğelerini kilitle, programı kapat ve yeni KilitAraci-Kur.exe dosyasını çalıştır. Şifren, ayarların ve kasaların kalır.":
+        "Lock your open items, close the app and run the new KilitAraci-Kur.exe. Your password, settings and vaults are kept.",
+}
+
 _KURULUM = {
     "Programı kaldır": "Uninstall the app",
     "Programı, kısayollarını ve sağ tık menüsünü siler. Kasalar şifreli kalır.":
@@ -568,6 +598,7 @@ _KURULUM = {
     "KilitAraci hazır": "KilitAraci is ready",
     "Programı şimdi aç. İndirdiğin kurulum dosyasına artık gerek yok, silebilirsin.":
         "Open the app now. You no longer need the setup file you downloaded and can delete it.",
+    "Yeni sürümleri otomatik denetle (günde bir, internetten)": "Check for new versions automatically (daily, online)",
     "KilitAraci'yı kaldır": "Uninstall KilitAraci",
     "Kilitli dosyaların aranıyor": "Looking for your locked files",
     "Program silinmeden önce diskler taranıyor. Henüz hiçbir şey silinmedi.":
@@ -590,4 +621,4 @@ _KURULUM = {
     "Kurulum programıyla kurulan KilitAraci'yı kaldırır": "Uninstalls the KilitAraci installed by the setup program",
 }
 
-METINLER = {**_KURULUM, **_ANA_PENCERE, **_KILAVUZ, **_AYARLAR, **_ISLEMLER, **_SIMGE, **_SIFRE, **_HATALAR, **_EXPLORER_VE_KOMUTLAR}
+METINLER = {**_GUNCELLEME, **_KURULUM, **_ANA_PENCERE, **_KILAVUZ, **_AYARLAR, **_ISLEMLER, **_SIMGE, **_SIFRE, **_HATALAR, **_EXPLORER_VE_KOMUTLAR}

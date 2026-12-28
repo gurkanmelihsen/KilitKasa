@@ -93,8 +93,11 @@ class KurulumTestleri(ArayuzOrtami):
         with mock.patch.object(kr.subprocess, "Popen") as ac:
             self.bas("KilitAraci'yı aç")
         self.assertEqual(ac.call_args.args[0], [self.pencere.kurulum.exe])
+        self.assertTrue(self.merkez.surum_denetimi.acik_mi())
+        self.merkez.surum_denetimi.ayarla(False)
         self.pencere = kurucu.KurulumPenceresi(self.paket)
         self.gorunur("KilitAraci'yı güncelle")
+        self.assertFalse(self.pencere.denetle)
 
     def _kaldir_dugmesi(self):
         return next((w for w in self._hepsi() if isinstance(w, t.ctk.CTkButton) and w.cget("text") == "Kaldır"), None)

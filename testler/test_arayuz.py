@@ -497,11 +497,11 @@ class AnaPencereTestleri(ArayuzOrtami):
         self._kilavuzu_sifirla()
         self.gorunur("burası kullanım kılavuzu")
         self.assertEqual(self.pencere.title(), "Kullanım kılavuzu - KilitAraci")
-        self.gorunur("1 / 8")
+        self.gorunur("1 / 9")
         self.bas("İleri")
         self.bas("Geri")
-        self.gorunur("1 / 8")
-        for baslik in ("Dosya kasaya girer", "Sürükle bırak", "Çift tıkla", "Ana şifren", "Ayrı bir yedek tut", ".kilit dosyasını silme",
+        self.gorunur("1 / 9")
+        for baslik in ("Dosya kasaya girer", "Sürükle bırak", "Çift tıkla", "Ana şifren", "Seçim senin", "Ayrı bir yedek tut", ".kilit dosyasını silme",
                        "arka kapısı yok"):
             self.bas("İleri")
             self.gorunur(baslik)
@@ -513,7 +513,7 @@ class AnaPencereTestleri(ArayuzOrtami):
     def test_kilavuz_klavyeyle_gezilir_ve_gecilir(self):
         self._kilavuzu_sifirla()
         self.pencere.goster()
-        for tus, sayfa in (("<Left>", "1 / 8"), ("<Right>", "2 / 8"), ("<Right>", "3 / 8"), ("<Down>", "3 / 8"), ("<Left>", "2 / 8")):
+        for tus, sayfa in (("<Left>", "1 / 9"), ("<Right>", "2 / 9"), ("<Right>", "3 / 9"), ("<Down>", "3 / 9"), ("<Left>", "2 / 9")):
             self.pencere.event_generate(tus)
             self.gorunur(sayfa)
         self.pencere.event_generate("<Escape>")
@@ -527,11 +527,11 @@ class AnaPencereTestleri(ArayuzOrtami):
         self.ac(None)
         self.gorunur("buraya bırak")
         self.bas("Kılavuz")
-        self.gorunur("1 / 8")
-        self.bas("8.  Riskler")
-        self.gorunur("8 / 8")
+        self.gorunur("1 / 9")
+        self.bas("9.  Riskler")
+        self.gorunur("9 / 9")
         self.bas("Geri")
-        self.gorunur("7 / 8")
+        self.gorunur("8 / 9")
         self.bas("Kılavuzu geç")
         self.gorunur("buraya bırak")
 
@@ -548,7 +548,7 @@ class AnaPencereTestleri(ArayuzOrtami):
         self.hesap_kur()
         self.merkez.ayarlar.yaz("kilavuz_surumu", KILAVUZ_SURUMU - 1)
         self.ac(None)
-        self.gorunur("1 / 8")
+        self.gorunur("1 / 9")
         self.assertFalse(self.pencere._ayar_dugmesi.winfo_ismapped() or self.pencere._kilavuz_dugmesi.winfo_ismapped())
         self.bas("Kılavuzu geç")
         self.gorunur("buraya bırak")
@@ -789,7 +789,7 @@ class IngilizceTesti(ArayuzOrtami):
         self.ac(None)
         self.pencere.sayfa_ac("kilavuz")
         for baslik in ("this is the user guide", "What does locking do?", "How do I lock something?", "How do I open it?",
-                       "What must you not lose?", "Safe use", "Common mistakes", "Risks"):
+                       "What must you not lose?", "Updates and the internet", "Safe use", "Common mistakes", "Risks"):
             self._hepsi_ingilizce(baslik)
             self.pencere._govde.ileri()
 

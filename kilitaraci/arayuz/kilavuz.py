@@ -7,7 +7,7 @@ from . import tema as t
 
 
 # Kılavuza herkesin görmesi gereken bir bölüm eklenince artırılır; eskisini görmüş olana da bir kez daha gelir.
-KILAVUZ_SURUMU = 2
+KILAVUZ_SURUMU = 3
 
 
 class KilavuzSayfasi(ctk.CTkFrame):
@@ -191,6 +191,18 @@ ADIMLAR = (
         (isaret("Kurtarma anahtarın"),
          isaret("Bir kez gösterilir. Kâğıda yaz ya da USB'ye kaydet, kasalarla aynı yerde tutma.")),
         (isaret("Kasa dosyaları"), isaret("Bir .kilit dosyasını silersen içindekiler de gider. Önemli dosyalarının yedeğini tut.")))),
+    (isaret("Güncelleme ve internet"), (t.Simge.YENILE, t.KILITLI, t.KILITLI_ZEMIN), (
+        (isaret("Seçim senin"),
+         isaret("Ayarlar'daki “Yeni sürümleri otomatik denetle” anahtarını istediğin an açıp kapatabilirsin.")),
+        (isaret("Açıkken"),
+         isaret("Günde en çok bir kez GitHub'a son sürümün numarasını sorar. Yenisi varsa ana pencerede görürsün, kendiliğinden bir şey inmez.")),
+        (isaret("Kapalıyken"),
+         isaret("Program internete hiç bağlanmaz. Kilitlemek ve açmak için internet hiçbir zaman gerekmez.")),
+        (isaret("Ne gönderilir?"),
+         isaret("Şifren, dosyaların ve kasa adların gönderilmez. GitHub, her internet sitesi gibi, yalnızca IP adresini görür.")),
+        (isaret("Kendin bakmak istersen"), isaret("Ayarlar'da “Sayfayı aç”a bas; indirme sayfası tarayıcında açılır.")),
+        (isaret("Nasıl güncellenir?"),
+         isaret("Açık öğelerini kilitle, programı kapat ve yeni KilitAraci-Kur.exe dosyasını çalıştır. Şifren, ayarların ve kasaların kalır.")))),
     (isaret("Güvenli kullanım"), (t.Simge.TAMAM, t.KILITLI, t.KILITLI_ZEMIN), (
         (isaret("Önce önemsiz bir dosyayla dene"), isaret("Kilitle, aç, içeriğine bak. Alışmadan önemli dosyalara geçme.")),
         (isaret("Ayrı bir yedek tut"),

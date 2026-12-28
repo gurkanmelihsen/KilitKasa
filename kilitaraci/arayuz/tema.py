@@ -45,7 +45,7 @@ class Simge:
 
     KLASOR, BELGE, RESIM, VIDEO, SES, PDF = "\uE8B7", "\uE8A5", "\uEB9F", "\uE714", "\uE8D6", "\uEA90"
     USB, AYAR, DAHA, GERI, TAMAM, ANAHTAR, YUKLE = "\uE88E", "\uE713", "\uE712", "\uE72B", "\uE73E", "\uE8D7", "\uE898"
-    ILERI, CARPI, UYARI = "\uE72A", "\uE711", "\uE7BA"
+    ILERI, CARPI, UYARI, YENILE = "\uE72A", "\uE711", "\uE7BA", "\uE72C"
 
     _TURLER = {RESIM: "png jpg jpeg gif bmp webp heic svg tif tiff", VIDEO: "mp4 mkv avi mov webm wmv",
                SES: "mp3 wav flac m4a ogg", PDF: "pdf"}

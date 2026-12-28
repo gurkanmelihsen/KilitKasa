@@ -11,7 +11,7 @@ Windows'ta dosya ve klasörleri sağ tıkla şifreleyen, çevrimdışı çalış
 - **Unutursan kurtarma anahtarı.** İstersen yalnızca bu bilgisayarda çalışan güvenlik soruları da kurarsın.
 - **Açık unutulmaz.** Açtığın dosyayı kapatınca ya da en geç seçtiğin süre sonunda kendiliğinden kilitlenir.
 - **Orijinal en son silinir.** Şifreli kopya diskten okunup doğrulanmadan ve dosyaların bu sırada değişmediği görülmeden hiçbir şey silinmez.
-- **Yönetici izni ve internet istemez.** Tarihler ve gizli/salt okunur özellikleri açınca geri gelir.
+- **Yönetici izni ve internet istemez.** İnternete yalnızca, istersen, yeni sürüm var mı diye bakmak için çıkar. Tarihler ve gizli/salt okunur özellikleri açınca geri gelir.
 - **Türkçe ve İngilizce.** Windows'un diliyle açılır; Ayarlar → **Dil (Language)** ile değişir, sağ tık menüsü de uyar.
 
 ## Kurulum
@@ -23,6 +23,8 @@ Windows'ta dosya ve klasörleri sağ tıkla şifreleyen, çevrimdışı çalış
 3. **KilitAraci'yı aç**'a bas. Önce kullanım kılavuzu gelir; güvenli kullanımı, yanlış kullanımı ve riskleri de anlatır. Ardından ana şifreni ve kurtarma anahtarını kurarsın. Kılavuzu sonra pencerenin üstündeki **Kılavuz** düğmesinden yeniden açabilirsin.
 
 Program dijital olarak imzalı değildir, bu yüzden Windows SmartScreen "Windows kişisel bilgisayarınızı korudu" uyarısı gösterebilir. Dosyayı bu deponun Sürümler sayfasından indirdiysen **Ek bilgi** → **Yine de çalıştır** ile devam edersin.
+
+**Ayarlar → Güncelleme** altında iki seçenek var: **Sayfayı aç** indirme sayfasını tarayıcıda açar, **Yeni sürümleri otomatik denetle** ise günde en çok bir kez GitHub'a son sürümün numarasını sorar ve yenisi varsa ana pencerede haber verir. Şifren, dosyaların ve kasa adların gönderilmez; GitHub yalnızca IP adresini görür. Bu seçim kurulum penceresinde de sorulur. Anahtar kapalıyken program internete hiç bağlanmaz.
 
 Güncellemek için yeni `KilitAraci-Kur.exe` dosyasını çalıştırman yeter; şifren, ayarların ve kasaların kalır. Kaldırmak için programda **Ayarlar → Programı kaldır**'ı, Başlat menüsündeki **KilitAraci'yı kaldır**'ı ya da Windows'un uygulamalar listesini kullan; program silmeden önce diskleri tarar, kilitli dosyalarını listeler ve onayını ister. Kasalar şifreli kalır, bu yüzden önce kilitlerini kaldır. Program klasörünü elle silersen bu uyarı çıkmaz.
 
@@ -100,7 +102,7 @@ python -X utf8 -m unittest discover -s testler -t . -v
 .\derle.ps1
 ```
 
-Testler yalnızca geçici klasörlerde çalışır; arayüz testleri ekranda kısa süreli pencereler açar. `derle.ps1` için ayrıca `pip install pyinstaller` gerekir. Programın sürümüyle aynı bir etiket (örneğin `v2.8.1`) gönderildiğinde GitHub Actions paketi derleyip yayımlar.
+Testler yalnızca geçici klasörlerde çalışır; arayüz testleri ekranda kısa süreli pencereler açar. `derle.ps1` için ayrıca `pip install pyinstaller` gerekir. Programın sürümüyle aynı bir etiket (örneğin `v2.9.0`) gönderildiğinde GitHub Actions paketi derleyip yayımlar.
 
 | Dosya | Görev |
 |---|---|
@@ -114,6 +116,7 @@ Testler yalnızca geçici klasörlerde çalışır; arayüz testleri ekranda kı
 | `kilitaraci/tek_kopya.py` | Programın tek süreçte çalışması |
 | `kilitaraci/depo.py` | Ayarlar ve kasa listesi |
 | `kilitaraci/kabuk.py` | Explorer menüsü |
+| `kilitaraci/surum_denetimi.py` | Yeni sürüm denetimi; internete çıkan tek yer |
 | `kilitaraci/kurulum.py`, `arayuz/kurucu.py` | Kurma, güncelleme ve kaldırma |
 | `kilitaraci/dil.py`, `ingilizce.py` | Dil seçimi ve İngilizce metinler |
 | `kilitaraci/arayuz/merkez.py` | İstekleri pencerelere dağıtan merkez |

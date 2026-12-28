@@ -5,8 +5,10 @@ from tkinter import filedialog
 
 import customtkinter as ctk
 
-from .. import kasa as ks, windows as win
+from .. import SURUM, kasa as ks, windows as win
 from ..dil import cevir, secili
+from ..gunluk import hata_kaydet
+from ..surum_denetimi import sayfayi_ac
 from . import tema as t
 from .ayarlar import AyarlarSayfasi
 from .islem import durum_metni, sure_metni
@@ -46,10 +48,22 @@ class AnaPencere(t.Pencere):
         self.merkez = merkez
         self.minsize(700, 520)
         self._govde, self._sayfa = None, None
+        self.yeni_surum = ""
         self._ust_bolum()
+        self.surumu_denetle()
         self.sayfa_ac(self._acilis_sayfasi())
         self.ortala(760, 640)
         birakmayi_ac(self, t.kok(), self._birakildi)
+
+    def surumu_denetle(self):
+        """Bilinen yeni sürümü hemen gösterir; ayar açıksa ve günü geldiyse arkada yeniden sorar."""
+        denetim = self.merkez.surum_denetimi
+
+        def goster(_=None):
+            self.yeni_surum = denetim.yeni_surum()
+        goster()
+        if denetim.zamani_mi():
+            self.arkada(denetim.denetle, goster, hata_kaydet)
 
     def _yeni_kullanici_mi(self):
         return not self.merkez.ayarlar.oku()["karsilandi"] and not self.merkez.hesap.var_mi()
@@ -193,7 +207,7 @@ class KasalarSayfasi(ctk.CTkFrame):
     def _guncelle(self):
         kilitli, acik = self.m.kayit.mevcut()
         izlenen = {os.path.normcase(o.hedef): o for o in self.m.nobetci.ogeler()}
-        imza = (tuple(acik), tuple(sorted(izlenen)), self.m.hesap.kurtarma_var_mi())
+        imza = (tuple(acik), tuple(sorted(izlenen)), self.m.hesap.kurtarma_var_mi(), self.p.yeni_surum)
         if imza != self._acik_imza:
             self._acik_imza = imza
             self._uyariyi_ciz()
@@ -226,14 +240,18 @@ class KasalarSayfasi(ctk.CTkFrame):
 
     def _uyariyi_ciz(self):
         self._bosalt(self._uyari_yeri)
-        if not self.m.hesap.var_mi() or self.m.hesap.kurtarma_var_mi():
-            return
-        kutu = t.kart(self._uyari_yeri, fg_color=t.ACIK_ZEMIN, border_color=t.ACIK)
+        if self.p.yeni_surum:
+            self._bildirim(cevir("Yeni sürüm hazır: {surum}. Sendeki: {eski}.", surum=self.p.yeni_surum, eski=SURUM),
+                           cevir("İndirme sayfası"), sayfayi_ac, t.KILITLI, t.KILITLI_ZEMIN)
+        if self.m.hesap.var_mi() and not self.m.hesap.kurtarma_var_mi():
+            self._bildirim(cevir("Kurtarma anahtarın yok. Şifreni unutursan hiçbir kasan açılmaz."),
+                           cevir("Oluştur…"), lambda: self.p.islem("kurtarma-yenile"), t.ACIK, t.ACIK_ZEMIN)
+
+    def _bildirim(self, metin, dugme, komut, renk, zemin):
+        kutu = t.kart(self._uyari_yeri, fg_color=zemin, border_color=renk)
         kutu.pack(fill="x", pady=(0, 10))
-        t.dugme(kutu, cevir("Oluştur…"), lambda: self.p.islem("kurtarma-yenile"), "ikincil", self.p.yazi.govde, height=32,
-                border_color=t.ACIK).pack(side="right", padx=12, pady=10)
-        ctk.CTkLabel(kutu, text=cevir("Kurtarma anahtarın yok. Şifreni unutursan hiçbir kasan açılmaz."),
-                     font=self.p.yazi.govde, text_color=t.ACIK).pack(side="left", padx=16)
+        t.dugme(kutu, dugme, komut, "ikincil", self.p.yazi.govde, height=32, border_color=renk).pack(side="right", padx=12, pady=10)
+        ctk.CTkLabel(kutu, text=metin, font=self.p.yazi.govde, text_color=renk).pack(side="left", padx=16)
 
     def _aciklari_ciz(self, acik, izlenen):
         self._bosalt(self._acik_yeri)

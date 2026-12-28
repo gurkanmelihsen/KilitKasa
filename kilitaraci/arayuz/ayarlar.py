@@ -8,6 +8,7 @@ from .. import SURUM, dil
 from ..dil import cevir, isaret
 from ..kurulum import Kurulum
 from ..kabuk import AcilisHatirlatmasi, SagTikMenusu, kapanis_siniri
+from ..surum_denetimi import sayfayi_ac
 from . import tema as t
 from .islem import SURELER
 
@@ -75,6 +76,15 @@ class AyarlarSayfasi(t.Kayan):
             *([(cevir("Programı kaldır"), cevir("Programı, kısayollarını ve sağ tık menüsünü siler. Kasalar şifreli kalır."),
                 self._dugme(cevir("Kaldır…"), "programi-kaldir"))] if Kurulum().bu_kopya_mi() else []),
         ])
+        self._bolum(cevir("Güncelleme"), [
+            (cevir("Yeni sürümleri otomatik denetle"),
+             cevir("Günde en çok bir kez GitHub'a sorar, yeni sürüm varsa ana pencerede haber verir. Kapalıyken program internete "
+                   "hiç bağlanmaz."),
+             self.anahtar(self.m.surum_denetimi.acik_mi(), self._surum_denetimi_degisti)),
+            (cevir("Yeni sürüm var mı?"),
+             cevir("İndirme sayfasını tarayıcında açar. Sendeki sürüm: {surum}.", surum=SURUM),
+             lambda ust: t.dugme(ust, cevir("Sayfayı aç"), sayfayi_ac, "ikincil", self.p.yazi.govde)),
+        ])
         ctk.CTkLabel(self._icerik, text=cevir("Sürüm {surum}. Şifren ve dosyaların bu bilgisayardan çıkmaz.", surum=SURUM),
                      font=self.p.yazi.kucuk, text_color=t.SOLUK).pack(anchor="w", pady=(2, 8))
 
@@ -128,6 +138,10 @@ class AyarlarSayfasi(t.Kayan):
     def _sorulari_kaldir(self):
         self.m.hesap.sorulari_kaldir()
         self.yenile()
+
+    def _surum_denetimi_degisti(self, acik):
+        self.m.surum_denetimi.ayarla(acik)
+        self.p.surumu_denetle()
 
     def _hatirlama_degisti(self, dakika):
         self.m.ayarlar.yaz("hatirla_dk", dakika)
