@@ -171,8 +171,8 @@ _KILAVUZ = {
     "kapat": "close",
     "Neyi kaybetmemelisin?": "What must you not lose?",
     "Ana şifren": "Your master password",
-    "Kimse sıfırlayamaz. Unutursan kurtarma anahtarın ya da güvenlik soruların gerekir.":
-        "Nobody can reset it. If you forget it, you need your recovery key or your security questions.",
+    "İstediğin zaman değiştirebilirsin. Unutursan kimse senin yerine sıfırlayamaz; kurtarma anahtarın ya da güvenlik soruların gerekir.":
+        "You can change it at any time. If you forget it, nobody can reset it for you; you need your recovery key or your security questions.",
     "Bir kez gösterilir. Kâğıda yaz ya da USB'ye kaydet, kasalarla aynı yerde tutma.":
         "It is shown once. Keep it on paper or a USB drive, away from your vaults.",
     "Kasa dosyaları": "Your vault files",

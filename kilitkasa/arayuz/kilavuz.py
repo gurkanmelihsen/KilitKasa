@@ -187,7 +187,8 @@ ADIMLAR = (
         (isaret("Şifreyi tamamen kaldır"),
          isaret("Listede “Kilidi kaldır”a bas. Dosya eski haline döner ve bir daha şifre sormaz.")))),
     (isaret("Neyi kaybetmemelisin?"), KilavuzSayfasi.anahtar_cizimi, (
-        (isaret("Ana şifren"), isaret("Kimse sıfırlayamaz. Unutursan kurtarma anahtarın ya da güvenlik soruların gerekir.")),
+        (isaret("Ana şifren"),
+         isaret("İstediğin zaman değiştirebilirsin. Unutursan kimse senin yerine sıfırlayamaz; kurtarma anahtarın ya da güvenlik soruların gerekir.")),
         (isaret("Kurtarma anahtarın"),
          isaret("Bir kez gösterilir. Kâğıda yaz ya da USB'ye kaydet, kasalarla aynı yerde tutma.")),
         (isaret("Kasa dosyaları"), isaret("Bir .kilit dosyasını silersen içindekiler de gider. Önemli dosyalarının yedeğini tut.")))),
