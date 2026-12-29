@@ -30,6 +30,12 @@ Güncellemek için yeni `KilitKasa-Kur.exe` dosyasını çalıştırman yeter; �
 
 Kurmadan kullanmak istersen `KilitKasa.zip` paketini kalıcı bir klasöre çıkarıp `KilitKasa.exe` dosyasını çalıştır. Klasörü taşırsan sağ tık menüsünü yeniden aç.
 
+**İndirdiğin dosyayı denetlemek istersen** aşağıdaki komutun verdiği özeti, Sürümler sayfasındaki SHA-256 değeriyle karşılaştır. Aynıysa dosya eksiksiz inmiş ve yolda değişmemiştir.
+
+```powershell
+Get-FileHash .\KilitKasa-Kur.exe
+```
+
 ### Kaynaktan
 
 Windows 10/11 ve Python 3.12 ya da üstü gerekir.
@@ -102,7 +108,7 @@ python -X utf8 -m unittest discover -s testler -t . -v
 .\derle.ps1
 ```
 
-Testler yalnızca geçici klasörlerde çalışır; arayüz testleri ekranda kısa süreli pencereler açar. `derle.ps1` için ayrıca `pip install pyinstaller` gerekir. Programın sürümüyle aynı bir etiket (örneğin `v2.12.0`) gönderildiğinde GitHub Actions paketi derleyip yayımlar.
+Testler yalnızca geçici klasörlerde çalışır; arayüz testleri ekranda kısa süreli pencereler açar. `derle.ps1` için ayrıca `pip install pyinstaller` gerekir. Programın sürümüyle aynı bir etiket (örneğin `v2.13.0`) gönderildiğinde GitHub Actions paketi derleyip yayımlar.
 
 | Dosya | Görev |
 |---|---|

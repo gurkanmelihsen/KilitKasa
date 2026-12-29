@@ -24,7 +24,13 @@ jobs:
       - run: python -X utf8 -m unittest discover -s testler -t .
       - run: ./derle.ps1
         shell: pwsh
-      - run: gh release create "v$env:SURUM" dist/KilitKasa-Kur.exe dist/KilitKasa.zip --target $env:GITHUB_SHA --generate-notes
+      - name: Dosya özetleriyle yayımla
+        run: |
+          $dosyalar = 'KilitKasa-Kur.exe', 'KilitKasa.zip'
+          $ozetler = $dosyalar | ForEach-Object { "$((Get-FileHash "dist/$_" -Algorithm SHA256).Hash.ToLower())  $_" }
+          $ozetler | Set-Content dist/SHA256.txt
+          (@('SHA-256', '```') + $ozetler + '```') | Set-Content notlar.md
+          gh release create "v$env:SURUM" dist/KilitKasa-Kur.exe dist/KilitKasa.zip dist/SHA256.txt --target $env:GITHUB_SHA --generate-notes --notes-file notlar.md
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}

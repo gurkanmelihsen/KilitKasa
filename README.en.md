@@ -30,6 +30,12 @@ To update, just run the new `KilitKasa-Kur.exe`; your password, settings and vau
 
 To use it without installing, extract `KilitKasa.zip` to a permanent folder and run `KilitKasa.exe`. If you move the folder, turn the right-click menu on again.
 
+**To check the file you downloaded**, compare the hash from the command below with the SHA-256 value on the Releases page. If they match, the file is complete and was not changed on the way.
+
+```powershell
+Get-FileHash .\KilitKasa-Kur.exe
+```
+
 ### From source
 
 Requires Windows 10/11 and Python 3.12 or later.
@@ -102,7 +108,7 @@ python -X utf8 -m unittest discover -s testler -t . -v
 .\derle.ps1
 ```
 
-The tests work only in temporary folders; the interface tests open windows on the screen for a short time. `derle.ps1` also needs `pip install pyinstaller`. When a tag that matches the program's version (for example `v2.12.0`) is pushed, GitHub Actions builds and publishes the package.
+The tests work only in temporary folders; the interface tests open windows on the screen for a short time. `derle.ps1` also needs `pip install pyinstaller`. When a tag that matches the program's version (for example `v2.13.0`) is pushed, GitHub Actions builds and publishes the package.
 
 | File | Purpose |
 |---|---|
