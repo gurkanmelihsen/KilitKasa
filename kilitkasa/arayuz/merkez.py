@@ -94,8 +94,11 @@ class Merkez:
         return self.ayarlar.oku()["kosul_surumu"] < KOSUL_SURUMU and not self.kayit.mevcut()[1]
 
     def onaylandi(self):
-        """Onayı yazar; onay beklerken gelmiş istekler varsa onları açar ve True döner."""
-        self.ayarlar.yaz("kosul_surumu", KOSUL_SURUMU)
+        """Onayı yazar; ardından kılavuz, daha önce görmüş olana da yeniden gelir."""
+        self.ayarlar.guncelle(lambda veri: veri.update(kosul_surumu=KOSUL_SURUMU, kilavuz_surumu=0))
+
+    def bekleyenleri_ac(self):
+        """Onay beklerken gelmiş istekler varsa onları açar ve True döner."""
         bekleyenler, self._onay_bekleyenler = self._onay_bekleyenler, []
         for istek in bekleyenler:
             self.istek(*istek)

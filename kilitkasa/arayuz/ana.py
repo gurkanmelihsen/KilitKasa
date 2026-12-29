@@ -83,16 +83,17 @@ class AnaPencere(t.Pencere):
 
     def kilavuz_bitti(self):
         self.merkez.ayarlar.yaz("kilavuz_surumu", KILAVUZ_SURUMU)
-        self.sayfa_ac(self._acilis_sayfasi())
+        if self.merkez.bekleyenleri_ac():
+            self.destroy()
+        else:
+            self.sayfa_ac(self._acilis_sayfasi())
 
     def kosullari_goster(self):
         if self._sayfa != "kosullar":
             self.sayfa_ac("kosullar")
 
     def kosullar_kabul(self):
-        if self.merkez.onaylandi():
-            self.destroy()
-            return
+        self.merkez.onaylandi()
         self.surumu_denetle()
         self.sayfa_ac(self._acilis_sayfasi())
 

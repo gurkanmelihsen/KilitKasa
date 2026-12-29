@@ -70,9 +70,18 @@ class KosulTestleri(ArayuzOrtami):
         self.assertEqual(self.pencere._sayfa, "kosullar")
         self._isaretle()
         self.bas(KABUL)
+        self.gorunur("burası kullanım kılavuzu")
+        self.bas("Kılavuzu geç")
         self.gorunur("üç adım")
         self.ac(None)
         self.gorunur("üç adım")
+
+    def test_kilavuz_bitirilmeden_kapatilirsa_yeniden_gelir(self):
+        self.ac(None)
+        self._onayla()
+        self.gorunur("burası kullanım kılavuzu")
+        self.ac(None)
+        self.gorunur("burası kullanım kılavuzu")
 
     def test_kutu_metnin_sonunda_ve_ilk_bakista_gorunmez(self):
         self.ac(None)
@@ -102,6 +111,9 @@ class KosulTestleri(ArayuzOrtami):
         self.assertIs(self.pencere, self.merkez.ana_pencere)
         ana = self.pencere
         self._onayla()
+        self.gorunur("burası kullanım kılavuzu")
+        self.assertEqual(t.kok().pencereler(), [ana])
+        self.bas("Kılavuzu geç")
         self.assertFalse(ana.yasiyor_mu())
         self.pencere, = t.kok().pencereler()
         self.dondur()
@@ -114,6 +126,7 @@ class KosulTestleri(ArayuzOrtami):
         self.assertTrue(self.merkez.onay_gerekli_mi())
         self.ac(None)
         self._onayla()
+        self.bas("Kılavuzu geç")
         self.assertEqual(t.kok().pencereler(), [self.pencere])
 
     def test_acik_oge_varken_araya_girmez(self):
