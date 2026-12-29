@@ -108,7 +108,7 @@ python -X utf8 -m unittest discover -s testler -t . -v
 .\derle.ps1
 ```
 
-The tests work only in temporary folders; the interface tests open windows on the screen for a short time. `derle.ps1` also needs `pip install pyinstaller`. When a tag that matches the program's version (for example `v2.13.0`) is pushed, GitHub Actions builds and publishes the package.
+The tests work only in temporary folders; the interface tests open windows on the screen for a short time. `derle.ps1` also needs `pip install pyinstaller`. When a tag that matches the program's version (for example `v2.15.0`) is pushed, GitHub Actions builds and publishes the package.
 
 | File | Purpose |
 |---|---|
