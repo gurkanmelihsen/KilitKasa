@@ -9,7 +9,7 @@ KilitKasa does not send your password, files or usage information to the develop
 The app is developed by the owner of the gurkanmelihsen account on GitHub. This text was written with Türkiye's Personal Data Protection Law No. 6698 (KVKK) in mind, to explain which information is kept where.
 
 ## 2. What is stored on this computer?
-The %APPDATA%\KilitKasa folder of your Windows account holds your master key wrapped with your password, your settings, the paths of locked and open items, the real names of files whose names you hid and, if you set them up, the text of your security questions. If an error occurs, its type and place in the code are written, not file names. Your password, recovery key and answers themselves are not saved in this folder. If you choose to save the recovery key to a file, it is written to the place you pick.
+The %APPDATA%\KilitKasa folder of your Windows account holds your master key wrapped with your password, your settings, the paths of locked and open items, the times they were locked, the real names of files whose names you hid and, if you set them up, the text of your security questions. If an error occurs, its type and place in the code are written, not file names. Your password, recovery key and answers themselves are not saved in this folder. If you choose to save the recovery key to a file, it is written to the place you pick.
 
 ## 3. Why is it stored?
 Only so the app can work: to open and list your vaults, to lock items left open and to remember your settings. This information does not reach the developer.

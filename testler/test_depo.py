@@ -47,6 +47,23 @@ class DepoTestleri(GeciciOrtam):
         kayit.acigi_unut(hedef)
         self.assertEqual(kayit.mevcut(), ([], []))
 
+    def test_kilitlenme_zamani(self):
+        kayit = KasaKaydi()
+        hedef, kasa = (os.path.join(self.tmp, ad) for ad in ("a.txt", "a.txt.kilit"))
+        self.assertEqual(kayit.kilitlenme_zamanlari(), {})
+        with mock.patch.object(depo.time, "time", return_value=1903.7):
+            kayit.kilitlendi(hedef, kasa)
+        kayit.ekle([kasa])
+        self.assertEqual(kayit.kilitlenme_zamanlari(), {os.path.normcase(kasa): 1903})
+        kayit.kilitlendi(hedef, kasa, zamani_belli=False)
+        self.assertEqual(kayit.kilitlenme_zamanlari(), {})
+        for birak in (lambda: kayit.unut(kasa), lambda: kayit.acildi(kasa, hedef, kalici=True)):
+            kayit.kilitlendi(hedef, kasa)
+            birak()
+            self.assertEqual(kayit.oku()["zamanlar"], {})
+        kayit.guncelle(lambda veri: veri["zamanlar"].update({os.path.normcase(kasa): "bozuk"}))
+        self.assertEqual(kayit.kilitlenme_zamanlari(), {})
+
     def test_yasak_yerler(self):
         profil = os.environ["USERPROFILE"]
         for yol in ("C:\\", os.environ["SystemRoot"], os.path.join(os.environ["ProgramFiles"], "x"), profil,

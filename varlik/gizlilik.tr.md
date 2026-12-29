@@ -9,7 +9,7 @@ KilitKasa şifreni, dosyalarını ya da kullanım bilgini geliştiriciye gönder
 Programı GitHub'daki gurkanmelihsen hesabının sahibi geliştirir. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) göz önünde tutularak, hangi bilginin nerede durduğunu anlatmak için yazıldı.
 
 ## 2. Bu bilgisayarda ne saklanır?
-Windows hesabındaki %APPDATA%\KilitKasa klasöründe şifreyle sarılmış ana anahtarın, ayarların, kilitli ve açık öğelerin yolları, adını gizlediğin dosyaların gerçek adları ve kurduysan güvenlik sorularının metni durur. Hata olursa hatanın türü ve koddaki yeri yazılır, dosya adı yazılmaz. Şifrenin, kurtarma anahtarının ve cevaplarının kendisi bu klasöre kaydedilmez. Kurtarma anahtarını dosyaya kaydetmeyi seçersen dosya senin seçtiğin yere yazılır.
+Windows hesabındaki %APPDATA%\KilitKasa klasöründe şifreyle sarılmış ana anahtarın, ayarların, kilitli ve açık öğelerin yolları, kilitlenme zamanları, adını gizlediğin dosyaların gerçek adları ve kurduysan güvenlik sorularının metni durur. Hata olursa hatanın türü ve koddaki yeri yazılır, dosya adı yazılmaz. Şifrenin, kurtarma anahtarının ve cevaplarının kendisi bu klasöre kaydedilmez. Kurtarma anahtarını dosyaya kaydetmeyi seçersen dosya senin seçtiğin yere yazılır.
 
 ## 3. Neden saklanır?
 Yalnızca programın çalışması için: Kasalarını açmak, listelemek, açık kalanları kilitlemek ve ayarlarını hatırlamak. Bu bilgiler geliştiriciye ulaşmaz.

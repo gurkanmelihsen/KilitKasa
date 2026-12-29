@@ -3,7 +3,8 @@
 _ANA_PENCERE = {
     "bugün": "today",
     "dün": "yesterday",
-    "{gun} gün önce": "{gun} days ago",
+    "%H.%M": "%H:%M",
+    "Kilitlendi: {zaman}": "Locked: {zaman}",
     "%d.%m.%Y": "%d %b %Y",
     "Ayarlar": "Settings",
     "Geri": "Back",

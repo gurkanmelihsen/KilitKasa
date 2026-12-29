@@ -33,7 +33,7 @@ class Kilitleyici:
             self._kurtar(hedef if os.path.isdir(hedef) else os.path.dirname(hedef))
             acik_mi = ks.durum(hedef) == "acik" if os.path.isdir(hedef) else os.path.exists(hedef)
             if not acik_mi and os.path.exists(ks.kasa_yolu(hedef)):
-                self._kayit.kilitlendi(hedef, ks.kasa_yolu(hedef))
+                self._kayit.kilitlendi(hedef, ks.kasa_yolu(hedef), zamani_belli=False)
 
     @staticmethod
     def _kurtar(dizin):

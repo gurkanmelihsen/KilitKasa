@@ -7,6 +7,7 @@ import sys
 import threading
 import time
 import weakref
+from datetime import datetime, timedelta
 from unittest import mock
 
 from PIL import Image
@@ -289,6 +290,10 @@ class KilitlemeAcmaTestleri(ArayuzOrtami):
         self.assertNotIn("maaş", gizli)
         self.ac(None)
         self.gorunur("maaş.pdf")
+        self.gorunur("Kilitlendi: bugün")
+        self.merkez.kayit.guncelle(lambda veri: veri["zamanlar"].clear())
+        self.pencere._govde.izle()
+        self.assertNotIn("Kilitlendi:", self.metinler())
         self.ac("ac", gizli)
         self.gorunur("“maaş.pdf” açılacak")
         self.sifre_gir(ANA)
@@ -808,13 +813,14 @@ class AnaPencereTestleri(ArayuzOrtami):
     def test_metinler(self):
         self.assertEqual([ana_modulu.boyut_metni(b) for b in (0, 1500, 2_000_000, 240 * 1024 ** 2, 3 * 1024 ** 3)],
                          ["0 B", "1 KB", "1,9 MB", "240 MB", "3,0 GB"])
-        simdi = time.time()
-        self.assertEqual([ana_modulu.gun_metni(simdi - gun * 86400) for gun in (0, 1, 5)], ["bugün", "dün", "5 gün önce"])
+        anlar = [datetime.now().replace(hour=9, minute=5) - timedelta(gun) for gun in (0, 1, 5)]
+        self.assertEqual([ana_modulu.zaman_metni(an.timestamp()) for an in anlar],
+                         ["bugün 09.05", "dün 09.05", anlar[2].strftime("%d.%m.%Y 09.05")])
         self.assertEqual(ana_modulu.boyut_metni(1_600_000), "1,5 MB")
         self.assertEqual([islem.sure_metni(s) for s in (5, 90, 3700)], ["0:05", "1:30", "1 sa 1 dk"])
         dil.sec("en")
         self.addCleanup(dil.sec, "tr")
-        self.assertEqual([ana_modulu.gun_metni(simdi - gun * 86400) for gun in (0, 1, 5)], ["today", "yesterday", "5 days ago"])
+        self.assertEqual([ana_modulu.zaman_metni(an.timestamp()) for an in anlar[:2]], ["today 09:05", "yesterday 09:05"])
         self.assertEqual((ana_modulu.boyut_metni(1_600_000), islem.sure_metni(3900)), ("1.5 MB", "1 h 5 min"))
 
 

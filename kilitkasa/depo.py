@@ -1,6 +1,7 @@
 """Kullanıcı verileri: ayarlar ve kasa kaydı."""
 import json
 import os
+import time
 
 from . import ESKI_AD, windows as win
 
@@ -78,22 +79,30 @@ class Ayarlar(_JsonDeposu):
 
 
 class KasaKaydi(_JsonDeposu):
-    """Kilitli kasaların ve geçici olarak açılmış öğelerin yolları; adı gizlenen kasaların gerçek adları."""
+    """Kilitli kasaların ve açık öğelerin yolları; adı gizlenen kasaların gerçek adları, kasaların kilitlenme zamanları."""
 
     dosya_adi = "kasalar.json"
-    varsayilan = {"kilitli": [], "acik": [], "adlar": {}}
+    varsayilan = {"kilitli": [], "acik": [], "adlar": {}, "zamanlar": {}}
 
     @staticmethod
     def _cikar(liste, yol):
         aranan = os.path.normcase(yol)
         liste[:] = [y for y in liste if os.path.normcase(y) != aranan]
 
-    def kilitlendi(self, hedef, kasa):
+    @staticmethod
+    def _bilgisini_sil(veri, kasa):
+        for alan in ("adlar", "zamanlar"):
+            veri[alan].pop(os.path.normcase(kasa), None)
+
+    def kilitlendi(self, hedef, kasa, zamani_belli=True):
+        """`zamani_belli` değilse (yarım kalan iş sonradan tamamlandıysa) kilitlenme zamanı boş kalır."""
         def islev(veri):
             self._cikar(veri["acik"], hedef)
             self._cikar(veri["kilitli"], kasa)
             veri["kilitli"].append(kasa)
-            veri["adlar"].pop(os.path.normcase(kasa), None)
+            self._bilgisini_sil(veri, kasa)
+            if zamani_belli:
+                veri["zamanlar"][os.path.normcase(kasa)] = int(time.time())
             if not kasa.startswith(hedef):
                 veri["adlar"][os.path.normcase(kasa)] = os.path.basename(hedef)
         self.guncelle(islev)
@@ -103,10 +112,14 @@ class KasaKaydi(_JsonDeposu):
         ad = self.oku()["adlar"].get(os.path.normcase(kasa))
         return ad if isinstance(ad, str) else None
 
+    def kilitlenme_zamanlari(self):
+        """{normcase edilmiş kasa yolu: saniye}; zamanı bilinmeyen kasa yer almaz."""
+        return {kasa: zaman for kasa, zaman in self.oku()["zamanlar"].items() if type(zaman) is int and 0 < zaman < 2 ** 32}
+
     def acildi(self, kasa, hedef, kalici):
         def islev(veri):
             self._cikar(veri["kilitli"], kasa)
-            veri["adlar"].pop(os.path.normcase(kasa), None)
+            self._bilgisini_sil(veri, kasa)
             self._cikar(veri["acik"], hedef)
             if not kalici:
                 veri["acik"].append(hedef)
@@ -125,7 +138,7 @@ class KasaKaydi(_JsonDeposu):
     def unut(self, kasa):
         def islev(veri):
             self._cikar(veri["kilitli"], kasa)
-            veri["adlar"].pop(os.path.normcase(kasa), None)
+            self._bilgisini_sil(veri, kasa)
         self.guncelle(islev)
 
     def mevcut(self):

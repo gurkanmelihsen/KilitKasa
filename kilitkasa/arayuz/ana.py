@@ -1,6 +1,7 @@
 """Ana pencere: açık öğeler, bırakma alanı, kilitli kasalar ve ilk açılış."""
 import os
 import time
+from datetime import date, datetime
 from tkinter import filedialog
 
 import customtkinter as ctk
@@ -17,7 +18,6 @@ from .kosullar import KosullarSayfasi
 from .surukle import birakmayi_ac
 
 GORUNEN_SINIRI = 100
-_GUN = 86400
 _TAZELEME_MS, _KILITLENIRKEN_MS = 1000, 100
 
 
@@ -35,13 +35,10 @@ def boyut_metni(bayt):
         bayt /= 1024
 
 
-def gun_metni(zaman):
-    gun = int((time.time() - time.timezone) // _GUN - (zaman - time.timezone) // _GUN)
-    if gun <= 0:
-        return cevir("bugün")
-    if gun == 1:
-        return cevir("dün")
-    return cevir("{gun} gün önce", gun=gun) if gun < 30 else time.strftime(cevir("%d.%m.%Y"), time.localtime(zaman))
+def zaman_metni(zaman):
+    an = datetime.fromtimestamp(zaman)
+    gun = {0: cevir("bugün"), 1: cevir("dün")}.get((date.today() - an.date()).days) or an.strftime(cevir("%d.%m.%Y"))
+    return f"{gun} {an.strftime(cevir('%H.%M'))}"
 
 
 class AnaPencere(t.Pencere):
@@ -254,12 +251,14 @@ class KasalarSayfasi(ctk.CTkFrame):
                     kalan = cevir(" En geç {sure} sonra.", sure=sure_metni(oge.bitis - time.time()))
                 self._yaz(etiket, durum_metni(oge) + kalan)
                 self._yaz(dugme, cevir("%{oran}", oran=int(oge.oran * 100)) if oge.kilitleniyor else cevir("Şimdi kilitle"))
-        simdiki = (tuple(kilitli), tuple(self.m.kayit.ulasilamayan()), self._ara.get().strip().casefold())
+        self._zamanlar = self.m.kayit.kilitlenme_zamanlari()
+        simdiki = (tuple(kilitli), tuple(self.m.kayit.ulasilamayan()), self._ara.get().strip().casefold(),
+                   tuple(self._zamanlar.items()), date.today())
         if simdiki != self._gosterilen:
             if self._gosterilen and simdiki[0] != self._gosterilen[0]:
                 self.m.yuvalari_yay()
             self._gosterilen = simdiki
-            self._listeyi_ciz(*simdiki)
+            self._listeyi_ciz(*simdiki[:3])
 
     @staticmethod
     def _yaz(parca, metin):
@@ -399,17 +398,20 @@ class KasalarSayfasi(ctk.CTkFrame):
                     width=64).pack(side="right", padx=(0, 4))
         yazi = t.saydam(satir, side="left", expand=True)
         ctk.CTkLabel(yazi, text=kisalt(ad, 44), font=self.p.yazi.kalin, text_color=t.METIN, height=20).pack(anchor="w")
-        ctk.CTkLabel(yazi, text=self._ayrinti(kasa, yer, uzakta), font=self.p.yazi.kucuk, text_color=t.SOLUK, height=18).pack(anchor="w")
+        ctk.CTkLabel(yazi, text=self._ayrinti(kasa, yer, uzakta), font=self.p.yazi.kucuk, text_color=t.SOLUK, height=18,
+                     anchor="w").pack(fill="x")
 
-    @staticmethod
-    def _ayrinti(kasa, yer, uzakta):
+    def _ayrinti(self, kasa, yer, uzakta):
         if uzakta:
             return cevir("{disk} diski takılı değil", disk=os.path.splitdrive(kasa)[0])
         try:
-            st = os.stat(win.uzun_yol(kasa))
+            boy = os.path.getsize(win.uzun_yol(kasa))
         except OSError:
             return kisalt(yer)
-        return f"{kisalt(yer)}  ·  {boyut_metni(st.st_size)}  ·  {gun_metni(st.st_mtime)}"
+        parcalar, zaman = [boyut_metni(boy), kisalt(yer, 32)], self._zamanlar.get(os.path.normcase(kasa))
+        if zaman:
+            parcalar.insert(0, cevir("Kilitlendi: {zaman}", zaman=zaman_metni(zaman)))
+        return "  ·  ".join(parcalar)
 
     def _menu(self, kasa, uzakta):
         unut = (cevir("Listeden çıkar (kasa silinmez)"), lambda: self.m.kayit.unut(kasa))
