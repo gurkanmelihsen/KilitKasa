@@ -8,7 +8,6 @@ Geçici olarak açılan kasa silinmez, gizli `.kilit-sakla-…` adıyla kenarda 
 İçerik değişmeden kapanırsa yeniden şifrelemek yerine o kopya geri konur.
 """
 import base64
-import hashlib
 import io
 import json
 import os
@@ -25,8 +24,8 @@ from dataclasses import dataclass
 from . import windows as win
 from .dil import cevir, isaret
 from .hatalar import Degisti, KilitHatasi, Kullanimda, YanlisSifre
-from .sifreleme import (AnaAnahtar, PARCA, TUR_DOSYA, TUR_KLASOR, Baslik, CozenOkuyucu, EskiAnahtar, EskiBaslik,
-                        SifreliYazici, parcalari_coz)
+from .sifreleme import (AnaAnahtar, PARCA, TUR_DOSYA, TUR_KLASOR, ArkadaOzet, Baslik, CozenOkuyucu, EskiAnahtar,
+                        EskiBaslik, SifreliYazici, parcalari_coz)
 from .yasaklar import yasak_mi
 
 UZANTI = ".kilit"
@@ -172,12 +171,12 @@ def _anahtari_dogrula(baslik, anahtar):
 
 
 def _yazilani_dogrula(yol, anahtar, ozet, bildir):
-    h = hashlib.sha256()
-    with open(yol, "rb") as f:
+    with open(yol, "rb") as f, ArkadaOzet() as okunan:
         for parca in parcalari_coz(f, anahtar, Baslik.oku(f)):
-            h.update(parca)
+            okunan.ekle(parca)
             bildir(len(parca))
-    if h.digest() != ozet:
+        ayni_mi = okunan.sonuc() == ozet
+    if not ayni_mi:
         raise KilitHatasi("Yazılan kasa doğrulanamadı. Hiçbir şey silinmedi.")
 
 
@@ -379,10 +378,10 @@ class Kilitleme:
         _yer_kontrol(self.dizin, toplam)
         bildir = _Sayac(self.ilerleme, 2 * toplam)
         baslik = Baslik.yeni(TUR_KLASOR if self.klasor_mu else TUR_DOSYA, self.anahtar)
-        with open(gecici, "wb") as f:
+        with open(gecici, "wb") as f, SifreliYazici(f, self.anahtar, baslik) as yazici:
             win.gizle(gecici)
-            yazici = SifreliYazici(f, self.anahtar, baslik)
-            with tarfile.open(fileobj=yazici, mode="w|", format=tarfile.PAX_FORMAT, dereference=True) as t:
+            with tarfile.open(fileobj=yazici, mode="w", format=tarfile.PAX_FORMAT, dereference=True,
+                              copybufsize=PARCA) as t:
                 for oge, okuma in _onden_okuyarak(ogeler):
                     self._oge_ekle(t, oge, okuma, bildir)
                 self._meta_ekle(t, ogeler, kok_bilgi)
@@ -766,11 +765,11 @@ def yeniden_sifrele(kasa, eski, yeni, ilerleme=None):
                 win.gizle(gecici)
                 eski_baslik = Baslik.oku(kaynak)
                 _anahtari_dogrula(eski_baslik, eski)
-                yazici = SifreliYazici(f, yeni, Baslik.yeni(eski_baslik.tur, yeni))
-                for parca in parcalari_coz(kaynak, eski, eski_baslik):
-                    yazici.write(parca)
-                    bildir(len(parca))
-                ozet = yazici.bitir()
+                with SifreliYazici(f, yeni, Baslik.yeni(eski_baslik.tur, yeni)) as yazici:
+                    for parca in parcalari_coz(kaynak, eski, eski_baslik):
+                        yazici.write(parca)
+                        bildir(len(parca))
+                    ozet = yazici.bitir()
                 _diske_indir(f)
             _yazilani_dogrula(gecici, yeni, ozet, bildir)
             win.sabirla(os.replace, gecici, kasa)

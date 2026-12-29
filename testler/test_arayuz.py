@@ -22,6 +22,7 @@ from kilitkasa.hatalar import YanlisSifre
 from kilitkasa.hesap import SifreDeneyici
 from kilitkasa.ingilizce import METINLER
 from kilitkasa.kullanim import Kullanim
+from kilitkasa.kuyruk import SecimKuyrugu
 from kilitkasa.sifreleme import AnaAnahtar
 
 from .ortak import GeciciOrtam, icerik, oku, ornek, yaz
@@ -958,6 +959,25 @@ class YardimciTestler(GeciciOrtam):
         toplanan = [yol for c in ciktilar if c for yol in c.split("|")]
         self.assertEqual(sorted(toplanan), [f"yol{i}" for i in range(8)])
         self.assertLess(len([c for c in ciktilar if c]), 8)
+
+    @mock.patch.multiple("kilitkasa.kuyruk", SESSIZLIK_TEK=0.5, SESSIZLIK_COKLU=1.5)
+    def test_kuyruk_tek_ogede_az_coklu_secimde_uzun_bekler(self):
+        hazir, basladi = threading.Event(), time.monotonic()
+        self.assertEqual(SecimKuyrugu("dosya").topla("tek", hazir.set), ["tek"])
+        self.assertLess(time.monotonic() - basladi, 1.5)
+        self.assertTrue(hazir.is_set())
+
+        sonuclar, gecikmeler = [], {"bir": 0, "iki": 0.1, "uc": 1.1}
+
+        def gonder(yol):
+            time.sleep(gecikmeler[yol])
+            sonuclar.append(SecimKuyrugu("dosya").topla(yol))
+        kollar = [threading.Thread(target=gonder, args=(yol,)) for yol in gecikmeler]
+        for kol in kollar:
+            kol.start()
+        for kol in kollar:
+            kol.join()
+        self.assertEqual(sorted(sonuclar), [[], [], ["bir", "iki", "uc"]])
 
     def test_hata_kaydi_dosya_adi_sizdirmaz(self):
         gizli = os.path.join(self.tmp, "-".join(("cok", "gizli", "ad")))

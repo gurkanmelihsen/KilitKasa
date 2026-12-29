@@ -1,6 +1,7 @@
 """Komut satırı girişi: hangi pencerenin açılacağına karar verir."""
 import argparse
 import ctypes
+import importlib
 import os
 import queue
 import sys
@@ -56,10 +57,14 @@ def _calistir(secenek):
     if komut in YOL_KOMUTLARI:
         yollar = [os.path.abspath(yol.rstrip('"')) for yol in secenek.yollar]
         if len(yollar) == 1 and not secenek.dogrudan:
-            yollar = SecimKuyrugu(komut).topla(yollar[0])
+            yollar = SecimKuyrugu(komut).topla(yollar[0], beklerken=_arayuzu_yukle)
         if not yollar:
             return
     _arayuzu_calistir(komut, yollar)
+
+
+def _arayuzu_yukle():
+    importlib.import_module(".arayuz.merkez", __package__)
 
 
 def _acik_kalan_var_mi():

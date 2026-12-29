@@ -12,6 +12,7 @@ import hashlib
 import io
 import secrets
 import struct
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 
 from cryptography.exceptions import InvalidTag
@@ -296,33 +297,78 @@ class Baslik(_OrtakBaslik):
             esitle(f)
 
 
+class ArkadaOzet:
+    """SHA-256 özetini ayrı kolda hesaplar; çağıran bu sırada aynı veriyi şifreler ya da sıradakini çözer."""
+
+    def __init__(self):
+        self._ozet, self._kol, self._is = hashlib.sha256(), ThreadPoolExecutor(1), None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self._kol.shutdown()
+
+    def ekle(self, veri):
+        self.bekle()
+        self._is = self._kol.submit(self._ozet.update, veri)
+
+    def bekle(self):
+        """Verilen son parça işlenene kadar bekler; ondan önce parçanın belleği değiştirilemez."""
+        if self._is:
+            self._is.result()
+            self._is = None
+
+    def sonuc(self):
+        self.bekle()
+        return self._ozet.digest()
+
+
 class SifreliYazici:
-    """tarfile'ın yazabildiği, veriyi parça parça şifreleyen akış."""
+    """tarfile'ın yazabildiği, veriyi parça parça şifreleyen akış. `with` ile kullanılır."""
 
     def __init__(self, f, ana, baslik):
         self._f, self._aes, self._baslik = f, AESGCM(ana.icerik_anahtari(baslik)), baslik
-        self._sayac, self._tampon, self._ozet = 0, bytearray(), hashlib.sha256()
+        self._sayac, self._yazilan, self._ozet = 0, 0, ArkadaOzet()
+        self._tampon, self._dolu = memoryview(bytearray(PARCA)), 0
         f.write(baslik.ham + baslik.yuva_kaydi(1) * 2)
 
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *hata):
+        self._ozet.__exit__(*hata)
+
+    def tell(self):
+        return self._yazilan
+
     def write(self, veri):
-        self._tampon += veri
-        self._ozet.update(veri)
-        while len(self._tampon) > PARCA:
-            self._parca_yaz(bytes(self._tampon[:PARCA]), son=False)
-            del self._tampon[:PARCA]
+        veri = memoryview(veri)
+        kalan = veri
+        while kalan:
+            # Dolu parça ancak arkasından veri gelince yazılır; sonuncusu "son" işaretini bitir'de alır.
+            if self._dolu == PARCA:
+                self._parca_yaz(son=False)
+            n = min(PARCA - self._dolu, len(kalan))
+            self._tampon[self._dolu:self._dolu + n] = kalan[:n]
+            self._dolu, kalan = self._dolu + n, kalan[n:]
+        self._yazilan += len(veri)
         return len(veri)
 
     def bitir(self):
         """Son parçayı yazar ve düz içeriğin özetini döndürür."""
-        self._parca_yaz(bytes(self._tampon), son=True)
-        self._tampon.clear()
-        return self._ozet.digest()
+        self._parca_yaz(son=True)
+        return self._ozet.sonuc()
 
-    def _parca_yaz(self, veri, son):
+    def _parca_yaz(self, son):
+        veri = self._tampon[:self._dolu]
+        self._ozet.ekle(veri)
         sifreli = self._aes.encrypt(self._baslik.nonce(self._sayac), veri, self._baslik.ek_veri(son))
         self._f.write(struct.pack(">I", len(sifreli)))
         self._f.write(sifreli)
         self._sayac += 1
+        self._ozet.bekle()
+        self._dolu = 0
 
 
 def parcalari_coz(f, anahtar, baslik):

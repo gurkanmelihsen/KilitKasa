@@ -1,3 +1,5 @@
+import hashlib
+import io
 import os
 import shutil
 import tarfile
@@ -6,7 +8,7 @@ from unittest import mock
 
 from kilitkasa import kasa, windows as win
 from kilitkasa.hatalar import Degisti, Iptal, KilitHatasi, Kullanimda, YanlisSifre
-from kilitkasa.sifreleme import BASLIK_BOY, PARCA, AnaAnahtar
+from kilitkasa.sifreleme import BASLIK_BOY, ETIKET, PARCA, TUR_DOSYA, AnaAnahtar, Baslik, SifreliYazici, parcalari_coz
 
 from .ortak import SIFRE, GeciciOrtam, agac, icerik, oku, ornek, tarih_ver, yaz
 
@@ -277,6 +279,57 @@ class KesintiTestleri(GeciciOrtam):
                 kasa.kurtar(dizin)
             self.assertEqual(oku(kasa.kilidi_ac(kasa_yolu, self.k)), b"icerik")
         self._hepsini_dene(hazirla, lambda yol: kasa.gecici_ac(yol, self.k), kontrol)
+
+
+class SifreliAkisTestleri(GeciciOrtam):
+    def yazilan(self, veri, adim):
+        """(yazılan kasa, döndürülen özet)"""
+        f = io.BytesIO()
+        with SifreliYazici(f, self.k, Baslik.yeni(TUR_DOSYA, self.k)) as yazici:
+            for i in range(0, len(veri), adim):
+                yazici.write(veri[i:i + adim])
+            self.assertEqual(yazici.tell(), len(veri))
+            ozet = yazici.bitir()
+        return f.getvalue(), ozet
+
+    def test_parca_sinirlari_ve_ozet_yazma_boyundan_etkilenmez(self):
+        kaynak = os.urandom(2 * PARCA + 1)
+        for boy, parcalar in ((0, [0]), (PARCA - 1, [PARCA - 1]), (PARCA, [PARCA]), (PARCA + 1, [PARCA, 1]),
+                              (2 * PARCA, [PARCA] * 2), (2 * PARCA + 1, [PARCA, PARCA, 1])):
+            for adim in (4096 + 7, PARCA, 3 * PARCA):
+                with self.subTest(boy=boy, adim=adim):
+                    ham, ozet = self.yazilan(kaynak[:boy], adim)
+                    self.assertEqual(len(ham), BASLIK_BOY + sum(4 + n + ETIKET for n in parcalar))
+                    f = io.BytesIO(ham)
+                    cozulen = list(parcalari_coz(f, self.k, Baslik.oku(f)))
+                    self.assertEqual([len(p) for p in cozulen], parcalar)
+                    self.assertEqual(b"".join(cozulen), kaynak[:boy])
+                    self.assertEqual(ozet, hashlib.sha256(kaynak[:boy]).digest())
+
+    def test_diskteki_icerik_farkliysa_orijinal_silinmez(self):
+        y = yaz(os.path.join(self.tmp, "a.bin"), os.urandom(3 * PARCA))
+        once = oku(y)
+
+        def farkli_ozet(yazici):
+            asil_bitir(yazici)
+            return hashlib.sha256(b"baska").digest()
+        asil_bitir = SifreliYazici.bitir
+        with mock.patch.object(SifreliYazici, "bitir", farkli_ozet), self.assertRaisesRegex(KilitHatasi, "doğrulanamadı"):
+            kasa.kilitle(y, self.k)
+        self.assertEqual((os.listdir(self.tmp), oku(y)), (["a.bin"], once))
+
+    def test_diskte_bozulan_kasa_yerine_konmaz(self):
+        y = yaz(os.path.join(self.tmp, "a.bin"), os.urandom(3 * PARCA))
+        once, asil = oku(y), kasa._diske_indir
+
+        def bozarak(f):
+            asil(f)
+            with open(f.name, "r+b") as g:
+                g.seek(BASLIK_BOY + 2 * PARCA)
+                g.write(b"bozuk")
+        with mock.patch.object(kasa, "_diske_indir", bozarak), self.assertRaises(KilitHatasi):
+            kasa.kilitle(y, self.k)
+        self.assertEqual((os.listdir(self.tmp), oku(y)), (["a.bin"], once))
 
 
 class SaklananKopyaTestleri(GeciciOrtam):
