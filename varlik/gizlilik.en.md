@@ -1,6 +1,6 @@
 # Privacy notice
 
-Version 1, 29 December 2026
+Version 2, 29 December 2026
 
 ## In short
 KilitKasa does not send your password, files or usage information to the developer. There are no accounts, ads or usage tracking. It goes online only to look for a new version, and only if you leave that on.
@@ -18,7 +18,7 @@ Only so the app can work: to open and list your vaults, to lock items left open 
 If the automatic version check is on, the app asks GitHub for the latest version number at most once a day. GitHub then sees your IP address, the time of the request and that it came from KilitKasa. Your password, files and vault names are not sent. The check is optional; if you turn it off in Settings, the app never connects to the internet.
 
 ## 5. GitHub
-GitHub, Inc. is based in the USA, so your connection details may be processed abroad. GitHub's own privacy statement applies to the version check, to downloading the app and to opening its page. The developer does not see your IP address; GitHub shows only totals such as the number of downloads.
+GitHub, Inc. is based in the USA, so your connection details may be processed abroad. GitHub's own privacy statement applies to the version check, to downloading the app and to opening its page. The suggestion button in Settings only opens GitHub's form; what you submit there and your GitHub username are public. The developer does not see your IP address; GitHub shows only totals such as the number of downloads.
 
 ## 6. How long is it kept and how do I delete it?
 The information stays on this computer until you delete it. Uninstalling the app does not delete it, so that you can reach your vaults if you install it again. To delete everything, first remove the locks from your vaults, then delete the %APPDATA%\KilitKasa folder.

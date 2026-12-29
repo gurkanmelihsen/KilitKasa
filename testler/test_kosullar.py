@@ -152,6 +152,10 @@ class KosulTestleri(ArayuzOrtami):
         self.assertFalse(self.pencere._govde.onaylar)
         self.bas("Geri")
         self.assertEqual(self.pencere._sayfa, "ayarlar")
+        with mock.patch.object(ayarlar, "bildirimi_ac") as bildir:
+            self.pencere._govde.yenile()
+            self.bas("Yaz…")
+        bildir.assert_called_once()
         with mock.patch.object(ayarlar.os.path, "exists", return_value=True), mock.patch.object(ayarlar.os, "startfile") as ac:
             self.pencere._govde.yenile()
             self.bas("Lisanslar")

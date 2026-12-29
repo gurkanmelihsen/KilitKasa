@@ -1,0 +1,17 @@
+name: Öneri / Suggestion
+description: Programda olmasını istediğin bir şey / Something you would like the app to do
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bu form herkese açıktır. Şifreni, kurtarma anahtarını ya da özel dosyalarını ekleme.
+
+        This form is public. Do not include your password, recovery key or private files.
+  - type: textarea
+    id: oneri
+    attributes:
+      label: Önerin nedir? / What do you suggest?
+      description: Hangi işini kolaylaştıracağını da yaz. / Please say what it would make easier for you.
+    validations:
+      required: true

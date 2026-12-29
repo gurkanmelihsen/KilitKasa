@@ -132,6 +132,10 @@ The tests work only in temporary folders; the interface tests open windows on th
 | `kilitkasa/arayuz/` | Windows, settings, drag and drop |
 | `testler/test_guvenlik.py` | Security holes and data-loss paths that were found and closed |
 
+## Suggestions and problems
+
+**Settings → About → Send a suggestion or report a problem** in the app opens the [form](https://github.com/gurkanmelihsen/KilitKasa/issues/new/choose) on GitHub in your browser. It needs a GitHub account and what you write is public.
+
 ## Reporting a vulnerability
 
 Please do not post it publicly; [SECURITY.md](SECURITY.md) explains how to report it privately.

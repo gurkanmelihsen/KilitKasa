@@ -1,0 +1,24 @@
+name: Sorun / Problem
+description: Beklediğin gibi çalışmayan bir şey / Something that does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bu form herkese açıktır. Şifreni, kurtarma anahtarını ya da özel dosyalarını ekleme.
+
+        This form is public. Do not include your password, recovery key or private files.
+  - type: input
+    id: surum
+    attributes:
+      label: Sürüm / Version
+      description: Ayarlar'ın en altında yazar. / Shown at the bottom of Settings.
+    validations:
+      required: true
+  - type: textarea
+    id: sorun
+    attributes:
+      label: Ne oldu? / What happened?
+      description: Ne yaptığını, ne beklediğini ve ne gördüğünü yaz. / Say what you did, what you expected and what you saw.
+    validations:
+      required: true

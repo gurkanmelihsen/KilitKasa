@@ -7,6 +7,7 @@ import time
 from . import SURUM
 
 SAYFA = "https://github.com/gurkanmelihsen/KilitKasa/releases/latest"
+BILDIRIM = "https://github.com/gurkanmelihsen/KilitKasa/issues/new/choose"
 _ADRES = "https://api.github.com/repos/gurkanmelihsen/KilitKasa/releases/latest"
 _GUN = 86400
 _ZAMAN_ASIMI = 8
@@ -32,6 +33,11 @@ def _yayindaki_surum():
 def sayfayi_ac():
     """İndirme sayfasını tarayıcıda açar; adres sabittir, GitHub'ın yanıtından alınmaz."""
     os.startfile(SAYFA)
+
+
+def bildirimi_ac():
+    """Öneri ve sorun formunu tarayıcıda açar; programdan hiçbir bilgi eklenmez."""
+    os.startfile(BILDIRIM)
 
 
 class SurumDenetimi:

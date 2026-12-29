@@ -8,7 +8,7 @@ from .. import SURUM, dil
 from ..dil import cevir, isaret
 from ..kurulum import Kurulum
 from ..kabuk import AcilisHatirlatmasi, SagTikMenusu, kapanis_siniri
-from ..surum_denetimi import sayfayi_ac
+from ..surum_denetimi import bildirimi_ac, sayfayi_ac
 from . import tema as t
 from .islem import SURELER
 
@@ -88,6 +88,10 @@ class AyarlarSayfasi(t.Kayan):
         ])
         lisanslar = t.varlik("LISANSLAR.txt")
         self._bolum(cevir("Hakkında"), [
+            (cevir("Öneri ya da sorun bildir"),
+             cevir("GitHub'daki formu tarayıcında açar. GitHub hesabı gerekir ve yazdıkların herkese açık olur; şifreni ya da özel "
+                   "bilgini yazma."),
+             lambda ust: t.dugme(ust, cevir("Yaz…"), bildirimi_ac, "ikincil", self.p.yazi.govde)),
             (cevir("Koşullar ve gizlilik"), cevir("Kullanım koşulları, sorumluluk sınırı ve hangi bilginin nerede durduğu."),
              lambda ust: t.dugme(ust, cevir("Oku"), lambda: self.p.sayfa_ac("kosullar"), "ikincil", self.p.yazi.govde)),
             *([(cevir("Üçüncü taraf lisansları"), cevir("Programın içindeki açık kaynak bileşenlerin lisans metinleri."),

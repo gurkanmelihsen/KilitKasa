@@ -132,6 +132,10 @@ Testler yalnızca geçici klasörlerde çalışır; arayüz testleri ekranda kı
 | `kilitkasa/arayuz/` | Pencereler, ayarlar, sürükle bırak |
 | `testler/test_guvenlik.py` | Bulunup kapatılan açıklar ve veri kaybı yolları |
 
+## Öneri ve sorun bildirme
+
+Programda **Ayarlar → Hakkında → Öneri ya da sorun bildir**, GitHub'daki [formu](https://github.com/gurkanmelihsen/KilitKasa/issues/new/choose) tarayıcıda açar. GitHub hesabı gerekir ve yazdıkların herkese açıktır.
+
 ## Güvenlik açığı bildirme
 
 Bulduğun açığı herkese açık yazma; [SECURITY.md](SECURITY.md) nasıl gizlice bildireceğini anlatır.

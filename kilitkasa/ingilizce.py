@@ -195,6 +195,10 @@ _KOSULLAR = {
     "Kabul et ve devam et": "Accept and continue",
     "Kabul etmiyorum, çık": "I do not accept, exit",
     "Hakkında": "About",
+    "Öneri ya da sorun bildir": "Send a suggestion or report a problem",
+    "GitHub'daki formu tarayıcında açar. GitHub hesabı gerekir ve yazdıkların herkese açık olur; şifreni ya da özel bilgini yazma.":
+        "Opens the form on GitHub in your browser. It needs a GitHub account and what you write is public; do not include your password or private information.",
+    "Yaz…": "Write…",
     "Kullanım koşulları, sorumluluk sınırı ve hangi bilginin nerede durduğu.":
         "Terms of use, limit of liability and which information is kept where.",
     "Oku": "Read",
