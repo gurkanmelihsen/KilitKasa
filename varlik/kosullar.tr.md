@@ -1,9 +1,9 @@
 # Kullanım koşulları
 
-Sürüm 1, 29 Aralık 2026
+Sürüm 2, 29 Aralık 2026
 
 ## 1. Kabul
-KilitKasa'yı kullanmak için bu koşulları kabul etmen gerekir. Kabul etmezsen programı kullanma; istediğin zaman kaldırabilirsin.
+KilitKasa'yı kullanmak için bu koşulları kabul etmen gerekir. Metnin sonundaki kutuyu işaretleyip “Kabul et ve devam et” düğmesine basarak bu koşulları okuduğunu ve anladığını beyan eder, bunlara uymayı kabul ve taahhüt edersin. Kabul etmezsen programı kullanma; istediğin zaman kaldırabilirsin.
 
 ## 2. Program ne yapar?
 KilitKasa, seçtiğin dosya ve klasörleri bu bilgisayarda şifreler. Ücretsizdir ve MIT lisanslı açık kaynaktır. Bu metin, lisansın sana kaynak kod üzerinde verdiği hakları daraltmaz.

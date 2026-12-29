@@ -102,7 +102,7 @@ python -X utf8 -m unittest discover -s testler -t . -v
 .\derle.ps1
 ```
 
-The tests work only in temporary folders; the interface tests open windows on the screen for a short time. `derle.ps1` also needs `pip install pyinstaller`. When a tag that matches the program's version (for example `v2.11.0`) is pushed, GitHub Actions builds and publishes the package.
+The tests work only in temporary folders; the interface tests open windows on the screen for a short time. `derle.ps1` also needs `pip install pyinstaller`. When a tag that matches the program's version (for example `v2.12.0`) is pushed, GitHub Actions builds and publishes the package.
 
 | File | Purpose |
 |---|---|
@@ -128,4 +128,4 @@ The tests work only in temporary folders; the interface tests open windows on th
 
 ## License and terms
 
-The source code is under the [MIT](LICENSE) license. On first start the app asks you to accept the [terms of use](varlik/kosullar.en.md) and the [privacy notice](varlik/gizlilik.en.md); later you can read them under Settings → **About**. In the packaged app the licenses of third-party components are there too.
+The source code is under the [MIT](LICENSE) license. On first start the app asks you to accept the [terms of use](varlik/kosullar.en.md) and the [privacy notice](varlik/gizlilik.en.md), each with its checkbox at the end of the text; later you can read them under Settings → **About**. In the packaged app the licenses of third-party components are there too.

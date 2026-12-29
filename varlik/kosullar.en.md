@@ -1,9 +1,9 @@
 # Terms of use
 
-Version 1, 29 December 2026
+Version 2, 29 December 2026
 
 ## 1. Acceptance
-You need to accept these terms to use KilitKasa. If you do not accept them, do not use the app; you can uninstall it at any time.
+You need to accept these terms to use KilitKasa. By ticking the box at the end of the text and pressing “Accept and continue”, you declare that you have read and understood these terms, accept them and undertake to follow them. If you do not accept them, do not use the app; you can uninstall it at any time.
 
 ## 2. What does the app do?
 KilitKasa encrypts the files and folders you choose on this computer. It is free and open source under the MIT license. This text does not narrow the rights the license gives you over the source code.

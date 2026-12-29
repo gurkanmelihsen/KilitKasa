@@ -184,8 +184,13 @@ _KOSULLAR = {
     "Kullanım koşulları": "Terms of use",
     "Gizlilik": "Privacy",
     "Koşullar ve gizlilik": "Terms and privacy",
-    "KilitKasa'yı kullanmadan önce iki kısa metni oku.": "Read two short texts before using KilitKasa.",
-    "Kullanım koşullarını okudum ve kabul ediyorum.": "I have read and accept the terms of use.",
+    "KilitKasa'yı kullanmadan önce iki kısa metni sonuna kadar oku.": "Read two short texts to the end before using KilitKasa.",
+    "Kullanım koşullarını okudum, anladım; kabul ve taahhüt ediyorum.":
+        "I have read, understood and accept the terms and undertake to follow them.",
+    "Metnin sonuna in ve oradaki kutuyu işaretle.": "Go to the end of the text and tick the box there.",
+    "Sıradaki metne geç": "Go to the next text",
+    "Devam ederek kullanım koşullarına uymayı kabul ve taahhüt edersin.":
+        "By continuing you accept the terms of use and undertake to follow them.",
     "Gizlilik ve aydınlatma metnini okudum.": "I have read the privacy notice.",
     "Kabul et ve devam et": "Accept and continue",
     "Kabul etmiyorum, çık": "I do not accept, exit",

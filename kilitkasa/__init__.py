@@ -15,4 +15,4 @@ def uygun_surum(surum):
         parcalar[artan:] = [parcalar[artan] + 1] + [0] * (len(parcalar) - artan - 1)
 
 
-SURUM = uygun_surum("2.11.0")
+SURUM = uygun_surum("2.12.0")
