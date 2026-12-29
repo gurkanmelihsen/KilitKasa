@@ -23,7 +23,7 @@ _ANA_PENCERE = {
     "Kullanmaya başla": "Start using it",
     "Şimdilik geç": "Skip for now",
     "Kurtarma anahtarın yok. Şifreni unutursan hiçbir kasan açılmaz.":
-        "You have no recovery key. If you forget your password, none of your vaults can be opened.",
+        "No recovery key. If you forget your password, no vault can be opened.",
     "Oluştur…": "Create…",
     "{ad} açık": "{ad} is open",
     "Açık kalmış ve izlenmiyor; kendiliğinden kilitlenmez.":
