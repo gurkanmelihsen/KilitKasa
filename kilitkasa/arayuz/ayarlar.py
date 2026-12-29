@@ -51,9 +51,10 @@ class AyarlarSayfasi(t.Kayan):
         self._bolum(cevir("Şifre"), [
             (cevir("Ana şifre"), cevir("Kasaların hepsi yeni şifreye geçirilir."),
              self._dugme(cevir("Değiştir…"), "sifre-degistir")),
-            (cevir("Kurtarma anahtarı"), cevir("Var. Kaybettiysen yenisini üret.") if self.m.hesap.kurtarma_var_mi()
+            (cevir("Kurtarma anahtarı"), cevir("Var. Doğru sakladığını sına; kaybettiysen yenisini üret.") if self.m.hesap.kurtarma_var_mi()
              else cevir("Yok. Şifreni unutursan hiçbir kasan açılmaz."),
-             self._dugme(cevir("Yenisini üret…"), "kurtarma-yenile")),
+             self._kurtarma_dugmeleri if self.m.hesap.kurtarma_var_mi()
+             else self._dugme(cevir("Yenisini üret…"), "kurtarma-yenile")),
             (cevir("Güvenlik soruları"), cevir("Kurulu. Yalnızca bu bilgisayarda çalışır.") if sorular
              else cevir("İsteğe bağlı. Şifreni unutursan bu bilgisayarda işe yarar."),
              self._sorular_dugmeleri if sorular else self._dugme(cevir("Kur…"), "sorular")),
@@ -134,6 +135,10 @@ class AyarlarSayfasi(t.Kayan):
         t.dugme(kutu, *sag, "ikincil", self.p.yazi.govde).pack(side="right")
         t.dugme(kutu, *sol, "yalin", self.p.yazi.govde, width=60).pack(side="right", padx=(0, 6))
         return kutu
+
+    def _kurtarma_dugmeleri(self, ust):
+        return self._ikili(ust, (cevir("Sına…"), lambda: self.m.istek("kurtarma-sina", ust=self.p)),
+                           (cevir("Yenisini üret…"), lambda: self.m.istek("kurtarma-yenile", ust=self.p)))
 
     def _sorular_dugmeleri(self, ust):
         return self._ikili(ust, (cevir("Kaldır"), self._sorulari_kaldir),

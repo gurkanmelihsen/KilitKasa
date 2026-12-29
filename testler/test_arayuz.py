@@ -22,6 +22,7 @@ from kilitkasa.hatalar import YanlisSifre
 from kilitkasa.hesap import SifreDeneyici
 from kilitkasa.ingilizce import METINLER
 from kilitkasa.kullanim import Kullanim
+from kilitkasa.sifreleme import AnaAnahtar
 
 from .ortak import GeciciOrtam, icerik, oku, ornek, yaz
 
@@ -391,6 +392,34 @@ class SifreAkisiTestleri(ArayuzOrtami):
             if isinstance(w, sifre_modulu.ctk.CTkButton):
                 yield w
 
+    def test_kurtarma_anahtari_degistirmeden_sinanir(self):
+        kayit = oku(self.merkez.hesap.yol)
+        self.ac(None)
+        self.pencere.sayfa_ac("ayarlar")
+        self.bas("Sına…")
+        self.pencere = next(p for p in t.kok().pencereler() if p is not self.pencere)
+        baska = AnaAnahtar.uret(YENI).kurtarma_uret()[1]
+        for yanlis, mesaj in (("", "Eksik ya da fazla harf"), (self.metin[:-1] + ("A" if self.metin[-1] != "A" else "B"), "bir harf yanlış"),
+                              (baska, "uymuyor")):
+            self.pencere.akis.kutu.delete(0, "end")
+            self.pencere.akis.kutu.insert(0, yanlis)
+            self.bas("Devam")
+            self.dondur()
+            self.gorunur(mesaj)
+            self.assertEqual(self.pencere.akis.kutu.get(), yanlis)
+        self.pencere.akis.kutu.delete(0, "end")
+        self.pencere.akis.kutu.insert(0, self.metin.lower())
+        self.bas("Devam")
+        self.dondur()
+        self.gorunur("Kurtarma anahtarın doğru")
+        self.assertEqual(oku(self.merkez.hesap.yol), kayit)
+
+    def test_kurtarma_anahtari_yokken_sina_dugmesi_cikmaz(self):
+        with mock.patch.object(type(self.merkez.hesap), "kurtarma_var_mi", return_value=False):
+            self.ac(None)
+            self.pencere.sayfa_ac("ayarlar")
+            self.assertNotIn("Sına…", [w.cget("text") for w in self._dugmeler()])
+
     def test_kurtarma_anahtariyla_acma(self):
         self.unuttum()
         akis = self.pencere.akis
@@ -652,7 +681,7 @@ class AnaPencereTestleri(ArayuzOrtami):
         self.gorunur("foto.png")
         self.assertNotIn("vergi.pdf", self.metinler())
         self.pencere.sayfa_ac("ayarlar")
-        self.gorunur("Var. Kaybettiysen yenisini üret.")
+        self.gorunur("Var. Doğru sakladığını sına")
         self.assertNotIn("Kurtarma anahtarın yok", self.metinler())
 
     def test_ayarlar_windows_programlari_erken_sonlandiriyorsa_soyler(self):

@@ -173,8 +173,8 @@ _KILAVUZ = {
     "Ana şifren": "Your master password",
     "İstediğin zaman değiştirebilirsin. Unutursan kimse senin yerine sıfırlayamaz; kurtarma anahtarın ya da güvenlik soruların gerekir.":
         "You can change it at any time. If you forget it, nobody can reset it for you; you need your recovery key or your security questions.",
-    "Bir kez gösterilir. Kâğıda yaz ya da USB'ye kaydet, kasalarla aynı yerde tutma.":
-        "It is shown once. Keep it on paper or a USB drive, away from your vaults.",
+    "Bir kez gösterilir. Kâğıda yaz ya da USB'ye kaydet, kasalarla aynı yerde tutma. Doğru yazdığını Ayarlar'daki “Sına” ile denetle.":
+        "It is shown once. Keep it on paper or a USB drive, away from your vaults. Check that you wrote it correctly with “Test” in Settings.",
     "Kasa dosyaları": "Your vault files",
     "Bir .kilit dosyasını silersen içindekiler de gider. Önemli dosyalarının yedeğini tut.":
         "Deleting a .kilit file deletes what is inside. Keep a backup of important files.",
@@ -236,9 +236,16 @@ _AYARLAR = {
     "Kasaların hepsi yeni şifreye geçirilir.": "All your vaults move to the new password.",
     "Değiştir…": "Change…",
     "Kurtarma anahtarı": "Recovery key",
-    "Var. Kaybettiysen yenisini üret.": "You have one. If you lost it, create a new one.",
+    "Var. Doğru sakladığını sına; kaybettiysen yenisini üret.":
+        "You have one. Test that you saved it correctly; if you lost it, create a new one.",
     "Yok. Şifreni unutursan hiçbir kasan açılmaz.": "None. If you forget your password, no vault can be opened.",
     "Yenisini üret…": "Create new…",
+    "Sına…": "Test…",
+    "Kâğıda ya da dosyaya kaydettiğin anahtarı yaz; doğru olup olmadığına bakılır. Hiçbir şey değişmez.":
+        "Type the key you saved on paper or in a file to check that it is correct. Nothing is changed.",
+    "Kurtarma anahtarın doğru": "Your recovery key is correct",
+    "Şifreni unutursan bununla yeni şifre belirleyebilirsin. Güvenli yerinde sakla.":
+        "If you forget your password, you can set a new one with it. Keep it in its safe place.",
     "Kurulu. Yalnızca bu bilgisayarda çalışır.": "Set up. They only work on this computer.",
     "Kur…": "Set up…",
     "Kaldır": "Remove",

@@ -190,7 +190,7 @@ ADIMLAR = (
         (isaret("Ana şifren"),
          isaret("İstediğin zaman değiştirebilirsin. Unutursan kimse senin yerine sıfırlayamaz; kurtarma anahtarın ya da güvenlik soruların gerekir.")),
         (isaret("Kurtarma anahtarın"),
-         isaret("Bir kez gösterilir. Kâğıda yaz ya da USB'ye kaydet, kasalarla aynı yerde tutma.")),
+         isaret("Bir kez gösterilir. Kâğıda yaz ya da USB'ye kaydet, kasalarla aynı yerde tutma. Doğru yazdığını Ayarlar'daki “Sına” ile denetle.")),
         (isaret("Kasa dosyaları"), isaret("Bir .kilit dosyasını silersen içindekiler de gider. Önemli dosyalarının yedeğini tut.")))),
     (isaret("Güncelleme ve internet"), (t.Simge.YENILE, t.KILITLI, t.KILITLI_ZEMIN), (
         (isaret("Seçim senin"),

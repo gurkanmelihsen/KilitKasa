@@ -61,8 +61,8 @@ class Merkez:
     def istek(self, komut, yollar=(), ust=None):
         """Bir komutun penceresini açar; açılan pencereyi döndürür."""
         from .ana import AnaPencere
-        from .sifre import KurtarmaYenilemeAkisi, KurulumAkisi, SifreDegistirmeAkisi, SorularAkisi
-        akislar = {"sifre-degistir": SifreDegistirmeAkisi, "kurtarma-yenile": KurtarmaYenilemeAkisi,
+        from .sifre import KurtarmaSinamaAkisi, KurtarmaYenilemeAkisi, KurulumAkisi, SifreDegistirmeAkisi, SorularAkisi
+        akislar = {"sifre-degistir": SifreDegistirmeAkisi, "kurtarma-yenile": KurtarmaYenilemeAkisi, "kurtarma-sina": KurtarmaSinamaAkisi,
                    "sorular": SorularAkisi, "sifre-kur": KurulumAkisi}
         if komut != "programi-kaldir" and self.onay_gerekli_mi():
             if yollar or komut in akislar:

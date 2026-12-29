@@ -23,6 +23,7 @@ class _Akis:
         self.p, self.m = pencere, pencere.merkez
         self.hesap = self.m.hesap
         self.devam = devam or (lambda _ana: self.p.destroy())
+        self._yazilan = ""
 
     def _calistir(self, baslik, islev, tamam, yanlis=None):
         """İşlevi arka planda çalıştırır; YanlisSifre ve KilitHatasi `yanlis(metin)` ile aynı görünüme döner."""
@@ -32,6 +33,36 @@ class _Akis:
             else:
                 self.p.sonuc(cevir("İşlem yapılamadı"), sorunlar=[(cevir("Ana şifre"), hata_metni(e))])
         self.p.ilerleme(baslik, lambda _: islev(), tamam, hata, belirsiz=True)
+
+    def _anahtar_iste(self, aciklama, tamam, ikincil, hata=""):
+        g = self.p._yeni_gorunum(cevir("Kurtarma anahtarı"), aciklama)
+        self.kutu = self.p.giris_kutusu(g)
+        self.kutu.pack_configure(pady=(18, 0))
+        self.kutu.configure(font=self.p.yazi.kod, justify="center")
+        self.kutu.insert(0, self._yazilan if hata else "")
+        self.p.metin(g, hata, self.p.yazi.kucuk, t.HATA, pady=(8, 0)).configure(height=18)
+
+        def onayla():
+            self._yazilan = self.kutu.get()
+            tamam(self._yazilan)
+        self.p.dugmeler((cevir("Devam"), onayla, "birincil"), (*ikincil, "ikincil"))
+        self.p.sigdir()
+        self.p.odakla(self.kutu)
+        self.p.akis = self
+
+
+class KurtarmaSinamaAkisi(_Akis):
+    """Saklanan kurtarma anahtarının doğru yazıldığını, şifre unutulmadan önce gösterir. Hiçbir şeyi değiştirmez."""
+
+    def baslat(self, hata=""):
+        self._anahtar_iste(cevir("Kâğıda ya da dosyaya kaydettiğin anahtarı yaz; doğru olup olmadığına bakılır. Hiçbir şey değişmez."),
+                           self._sina, (cevir("Vazgeç"), self.p.destroy), hata)
+
+    def _sina(self, metin):
+        self._calistir(cevir("Anahtar deneniyor"), lambda: self.hesap.kurtarmayla_ac(metin), self._dogru, self.baslat)
+
+    def _dogru(self, _ana):
+        self.p.sonuc(cevir("Kurtarma anahtarın doğru"), cevir("Şifreni unutursan bununla yeni şifre belirleyebilirsin. Güvenli yerinde sakla."))
 
 
 class KurulumAkisi(_Akis):
@@ -192,16 +223,8 @@ class KurtarmaAkisi(_Akis):
         self.p.akis = self
 
     def _anahtar_sor(self, hata=""):
-        g = self.p._yeni_gorunum(cevir("Kurtarma anahtarı"),
-                                 cevir("5'li 5 gruptan oluşur. Tire ve büyük harf önemli değil."))
-        self.kutu = self.p.giris_kutusu(g)
-        self.kutu.pack_configure(pady=(18, 0))
-        self.kutu.configure(font=self.p.yazi.kod, justify="center")
-        self.p.metin(g, hata, self.p.yazi.kucuk, t.HATA, pady=(8, 0)).configure(height=18)
-        self.p.dugmeler((cevir("Devam"), lambda: self._anahtarla_ac(self.kutu.get()), "birincil"),
-                        (cevir("Geri"), self.baslat, "ikincil"))
-        self.p.sigdir()
-        self.p.odakla(self.kutu)
+        self._anahtar_iste(cevir("5'li 5 gruptan oluşur. Tire ve büyük harf önemli değil."), self._anahtarla_ac,
+                           (cevir("Geri"), self.baslat), hata)
 
     def _anahtarla_ac(self, metin):
         def is_():
