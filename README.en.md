@@ -132,6 +132,10 @@ The tests work only in temporary folders; the interface tests open windows on th
 | `kilitkasa/arayuz/` | Windows, settings, drag and drop |
 | `testler/test_guvenlik.py` | Security holes and data-loss paths that were found and closed |
 
+## Reporting a vulnerability
+
+Please do not post it publicly; [SECURITY.md](SECURITY.md) explains how to report it privately.
+
 ## License and terms
 
 The source code is under the [MIT](LICENSE) license. On first start the app asks you to accept the [terms of use](varlik/kosullar.en.md) and the [privacy notice](varlik/gizlilik.en.md), each with its checkbox at the end of the text; later you can read them under Settings → **About**. In the packaged app the licenses of third-party components are there too.

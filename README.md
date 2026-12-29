@@ -132,6 +132,10 @@ Testler yalnızca geçici klasörlerde çalışır; arayüz testleri ekranda kı
 | `kilitkasa/arayuz/` | Pencereler, ayarlar, sürükle bırak |
 | `testler/test_guvenlik.py` | Bulunup kapatılan açıklar ve veri kaybı yolları |
 
+## Güvenlik açığı bildirme
+
+Bulduğun açığı herkese açık yazma; [SECURITY.md](SECURITY.md) nasıl gizlice bildireceğini anlatır.
+
 ## Lisans ve koşullar
 
 Kaynak kod [MIT](LICENSE) lisanslıdır. Program ilk açılışta [kullanım koşullarını](varlik/kosullar.tr.md) ve [gizlilik ve aydınlatma metnini](varlik/gizlilik.tr.md) onaylatır, her metnin onay kutusu kendi sonundadır; sonra Ayarlar → **Hakkında** altından okunur. Hazır pakette üçüncü taraf bileşenlerin lisansları da oradadır.
