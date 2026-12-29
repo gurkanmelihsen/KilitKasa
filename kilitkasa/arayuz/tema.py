@@ -406,6 +406,14 @@ class Pencere(ctk.CTkToplevel):
             return None
         return super().iconbitmap(bitmap, default)
 
+    def destroy(self):
+        # CustomTkinter'ın gecikmeli işleri pencere kapanınca da bekler; aynı kimliği alan yeni bir işlevi yanlışlıkla çağırabilirler.
+        for is_ in self.tk.splitlist(self.tk.call("after", "info")):
+            betik = self.tk.splitlist(self.tk.call("after", "info", is_))[0]
+            if self.tk.splitlist(betik)[0] in (self._tclCommands or ()):
+                self.tk.call("after", "cancel", is_)
+        super().destroy()
+
     def odakla(self, parca):
         """İmleci bir yazı kutusuna koyar ve pencere öne gelirken orada tutar."""
         self._odak = parca

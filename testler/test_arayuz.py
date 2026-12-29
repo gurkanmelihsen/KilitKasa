@@ -491,6 +491,15 @@ class AnaPencereTestleri(ArayuzOrtami):
         self.ac(None)
         self.gorunur("buraya bırak")
 
+    def test_kapanan_pencereden_bekleyen_is_kalmaz(self):
+        tk = t.kok().tk
+        onceki = set(tk.splitlist(tk.call("after", "info")))
+        pencere = t.Pencere("deneme")
+        pencere.after(200, lambda: None)
+        self.assertTrue(set(tk.splitlist(tk.call("after", "info"))) - onceki)
+        pencere.destroy()
+        self.assertEqual(set(tk.splitlist(tk.call("after", "info"))) - onceki, set())
+
     def _kilavuzu_sifirla(self):
         self.merkez.ayarlar.yaz("kilavuz_surumu", 0)
         self.ac(None)
