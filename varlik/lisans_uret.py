@@ -1,9 +1,9 @@
 """Pakete giren üçüncü taraf bileşenlerin lisanslarını, kurulu sürümlerinden LISANSLAR.txt dosyasında toplar."""
-import glob
 import importlib.metadata
 import os
 import sys
 
+KLASOR = os.path.dirname(os.path.abspath(__file__))
 PAKETLER = ("cryptography", "cffi", "customtkinter", "darkdetect", "packaging", "Pillow", "pyinstaller")
 ACIKLAMA = """KilitKasa third-party licenses / üçüncü taraf lisansları
 
@@ -22,7 +22,8 @@ def _paket(ad):
 
 def _bilesenler():
     yield f"Python {sys.version.split()[0]}", [os.path.join(sys.base_prefix, "LICENSE.txt")]
-    yield "Tcl/Tk", glob.glob(os.path.join(sys.base_prefix, "tcl", "tk*", "license.terms"))
+    # Python'ın her kurulumunda bulunmadığı için depoda durur.
+    yield "Tcl/Tk", [os.path.join(KLASOR, "tcltk_lisans.txt")]
     yield from map(_paket, PAKETLER)
 
 
@@ -40,4 +41,4 @@ def uret(hedef):
 
 
 if __name__ == "__main__":
-    uret(os.path.join(os.path.dirname(os.path.abspath(__file__)), "LISANSLAR.txt"))
+    uret(os.path.join(KLASOR, "LISANSLAR.txt"))
