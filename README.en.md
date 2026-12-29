@@ -20,7 +20,7 @@ A small offline tool that encrypts files and folders from the Windows right-clic
 
 1. Download `KilitKasa-Kur.exe` from the Releases page and double-click it. You do not need to download anything else.
 2. Press **Install**. The app is added to the Start menu, the right-click menu and, if you want, the desktop. It installs for your account only and needs no administrator rights.
-3. Press **Open KilitKasa**. First you accept the terms of use and the privacy notice, then the user guide opens; it also covers safe use, common mistakes and risks. Then you set your master password and recovery key. The setup file moves to the Recycle Bin when the window closes; turn off the switch on the last screen to keep it. You can open the guide again later with the **Guide** button at the top of the window.
+3. Press **Open KilitKasa**. First you accept the terms of use and the privacy notice, then the user guide opens; it also covers safe use, common mistakes and risks. Then you set your master password and recovery key. The setup file stays where it is; if you like, the switch on the last screen moves it to the Recycle Bin. You can open the guide again later with the **Guide** button at the top of the window.
 
 The program is not digitally signed, so Windows SmartScreen may show "Windows protected your PC". If you downloaded the file from the Releases page of this repository, continue with **More info** → **Run anyway**.
 

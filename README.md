@@ -20,7 +20,7 @@ Windows'ta dosya ve klasörleri sağ tıkla şifreleyen, çevrimdışı çalış
 
 1. Sürümler (Releases) sayfasından `KilitKasa-Kur.exe` dosyasını indir ve çift tıkla. Başka bir şey indirmen gerekmez.
 2. **Kur**'a bas. Program Başlat menüsüne, sağ tık menüsüne ve istersen masaüstüne eklenir. Yalnızca senin hesabına kurulur, yönetici izni istemez.
-3. **KilitKasa'yı aç**'a bas. Önce kullanım koşullarını ve gizlilik metnini onaylarsın, ardından kullanım kılavuzu gelir; güvenli kullanımı, yanlış kullanımı ve riskleri de anlatır. Sonra ana şifreni ve kurtarma anahtarını kurarsın. Kurulum dosyası pencere kapanınca Geri Dönüşüm Kutusu'na taşınır; istemezsen son ekrandaki anahtarı kapat. Kılavuzu sonra pencerenin üstündeki **Kılavuz** düğmesinden yeniden açabilirsin.
+3. **KilitKasa'yı aç**'a bas. Önce kullanım koşullarını ve gizlilik metnini onaylarsın, ardından kullanım kılavuzu gelir; güvenli kullanımı, yanlış kullanımı ve riskleri de anlatır. Sonra ana şifreni ve kurtarma anahtarını kurarsın. Kurulum dosyası olduğu yerde kalır; istersen son ekrandaki anahtarla Geri Dönüşüm Kutusu'na taşıtırsın. Kılavuzu sonra pencerenin üstündeki **Kılavuz** düğmesinden yeniden açabilirsin.
 
 Program dijital olarak imzalı değildir, bu yüzden Windows SmartScreen "Windows kişisel bilgisayarınızı korudu" uyarısı gösterebilir. Dosyayı bu deponun Sürümler sayfasından indirdiysen **Ek bilgi** → **Yine de çalıştır** ile devam edersin.
 

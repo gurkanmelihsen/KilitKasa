@@ -630,8 +630,8 @@ _KURULUM = {
     "KilitKasa hazır": "KilitKasa is ready",
     "Kurulum bitti, programı şimdi açabilirsin.": "Setup is complete. You can open the app now.",
     "Kurulum dosyasını Geri Dönüşüm Kutusu'na taşı": "Move the setup file to the Recycle Bin",
-    "Artık gerekmiyor. Bu pencere kapanınca “{ad}” kutuya taşınır; istemezsen anahtarı kapat.":
-        "It is no longer needed. “{ad}” moves to the bin when this window closes; turn the switch off to keep it.",
+    "Açarsan “{ad}” bu pencere kapanınca kutuya taşınır. Kapalıyken olduğu yerde kalır.":
+        "If you turn this on, “{ad}” moves to the bin when this window closes. Otherwise it stays where it is.",
     "Yeni sürümleri otomatik denetle (günde bir, internetten)": "Check for new versions automatically (daily, online)",
     "KilitKasa'yı kaldır": "Uninstall KilitKasa",
     "Kilitli dosyaların aranıyor": "Looking for your locked files",

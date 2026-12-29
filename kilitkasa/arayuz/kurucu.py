@@ -22,7 +22,7 @@ class KurulumPenceresi(IslemPenceresi):
         self.paket, self.kurulum = paket, Kurulum()
         self.surum_denetimi = SurumDenetimi(Ayarlar())
         self.masaustu, self.hatirlat, self.denetle = True, True, self.surum_denetimi.onerilen()
-        self.dosyayi_at, self._atilacak = True, None
+        self.dosyayi_at, self._atilacak = False, None
         self.guncelleme = self.kurulum.kurulu_mu()
         self.title(cevir("KilitKasa kurulumu"))
         self._secenekler()
@@ -96,7 +96,7 @@ class KurulumPenceresi(IslemPenceresi):
             kutu.pack(fill="x", pady=(18, 0))
             t.saydam(kutu, pady=(6, 0)).configure(height=1)
             self._anahtarli_satir(kutu, "dosyayi_at", cevir("Kurulum dosyasını Geri Dönüşüm Kutusu'na taşı"))
-            self.metin(kutu, cevir("Artık gerekmiyor. Bu pencere kapanınca “{ad}” kutuya taşınır; istemezsen anahtarı kapat.",
+            self.metin(kutu, cevir("Açarsan “{ad}” bu pencere kapanınca kutuya taşınır. Kapalıyken olduğu yerde kalır.",
                                    ad=os.path.basename(self._atilacak)), self.yazi.kucuk, t.SOLUK, padx=16, pady=(0, 12))
         self._dugmeler(govde, (cevir("KilitKasa'yı aç"), self._ac), (cevir("Kapat"), self.destroy))
         self.geometry(f"{_GENISLIK}x{self._boy()}")

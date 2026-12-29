@@ -151,6 +151,7 @@ class KurulumTestleri(ArayuzOrtami):
                 self.bas("Güncelle" if self.pencere.guncelleme else "Kur")
                 self.dondur()
                 self.gorunur("KilitKasa-Kur.exe")
+                self.assertFalse(self.pencere.dosyayi_at)
                 tasi.assert_not_called()
                 self.pencere.dosyayi_at = istenen
                 self.bas("Kapat")
