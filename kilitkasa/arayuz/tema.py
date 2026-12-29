@@ -464,6 +464,14 @@ def saydam(ust, **pack):
     return cerceve
 
 
+def onay_kutusu(ust, metin, degisken, yazi, komut=None):
+    kutu = ctk.CTkCheckBox(ust, text=metin, variable=degisken, font=yazi, text_color=SOLUK, checkbox_width=18, checkbox_height=18,
+                           border_width=1, corner_radius=4, fg_color=KILITLI, hover_color=KILITLI_UZERI,
+                           checkmark_color=KILITLI_METIN, command=komut)
+    klavyeye_ac(kutu, kutu.toggle)
+    return kutu
+
+
 def ayirici(ust, **pack):
     ctk.CTkFrame(ust, height=1, corner_radius=0, fg_color=CIZGI, bg_color=CIZGI).pack(**{"fill": "x", **pack})
 

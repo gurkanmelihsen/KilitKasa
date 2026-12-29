@@ -14,6 +14,7 @@ from PIL import Image
 from kilitkasa import dil, kabuk, kasa, nobetci as nb
 from kilitkasa.arayuz import ana as ana_modulu, islem, merkez as mk, sifre as sifre_modulu, surukle, tema as t
 from kilitkasa.arayuz.kilavuz import KILAVUZ_SURUMU
+from kilitkasa.arayuz.kosullar import KOSUL_SURUMU
 from kilitkasa.arayuz.merkez import Merkez
 from kilitkasa.arayuz.sifre_gucu import sifre_gucu
 from kilitkasa.gunluk import hata_kaydet
@@ -63,6 +64,7 @@ class ArayuzOrtami(GeciciOrtam):
         yaz(os.path.join(self.x, "a.txt"), b"icerik")
         self.merkez, self.pencere = Merkez(), None
         self.merkez.ayarlar.yaz("kilavuz_surumu", KILAVUZ_SURUMU)
+        self.merkez.ayarlar.yaz("kosul_surumu", KOSUL_SURUMU)
         self.addCleanup(self._kapat)
 
     def _kapat(self):

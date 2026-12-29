@@ -180,6 +180,24 @@ _KILAVUZ = {
         "Deleting a .kilit file deletes what is inside. Keep a backup of important files.",
 }
 
+_KOSULLAR = {
+    "Kullanım koşulları": "Terms of use",
+    "Gizlilik": "Privacy",
+    "Koşullar ve gizlilik": "Terms and privacy",
+    "KilitKasa'yı kullanmadan önce iki kısa metni oku.": "Read two short texts before using KilitKasa.",
+    "Kullanım koşullarını okudum ve kabul ediyorum.": "I have read and accept the terms of use.",
+    "Gizlilik ve aydınlatma metnini okudum.": "I have read the privacy notice.",
+    "Kabul et ve devam et": "Accept and continue",
+    "Kabul etmiyorum, çık": "I do not accept, exit",
+    "Hakkında": "About",
+    "Kullanım koşulları, sorumluluk sınırı ve hangi bilginin nerede durduğu.":
+        "Terms of use, limit of liability and which information is kept where.",
+    "Oku": "Read",
+    "Üçüncü taraf lisansları": "Third-party licenses",
+    "Programın içindeki açık kaynak bileşenlerin lisans metinleri.": "License texts of the open source components in the app.",
+    "Lisanslar": "Licenses",
+}
+
 _AYARLAR = {
     "Sistem": "System",
     "Açık": "Light",
@@ -625,4 +643,4 @@ _KURULUM = {
     "Kurulum programıyla kurulan KilitKasa'yı kaldırır": "Uninstalls the KilitKasa installed by the setup program",
 }
 
-METINLER = {**_GUNCELLEME, **_KURULUM, **_ANA_PENCERE, **_KILAVUZ, **_AYARLAR, **_ISLEMLER, **_SIMGE, **_SIFRE, **_HATALAR, **_EXPLORER_VE_KOMUTLAR}
+METINLER = {**_GUNCELLEME, **_KURULUM, **_ANA_PENCERE, **_KILAVUZ, **_KOSULLAR, **_AYARLAR, **_ISLEMLER, **_SIMGE, **_SIFRE, **_HATALAR, **_EXPLORER_VE_KOMUTLAR}

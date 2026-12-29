@@ -13,6 +13,7 @@ from . import tema as t
 from .ayarlar import AyarlarSayfasi
 from .islem import durum_metni, sure_metni
 from .kilavuz import KILAVUZ_SURUMU, KilavuzSayfasi
+from .kosullar import KosullarSayfasi
 from .surukle import birakmayi_ac
 
 GORUNEN_SINIRI = 100
@@ -62,7 +63,7 @@ class AnaPencere(t.Pencere):
         def goster(_=None):
             self.yeni_surum = denetim.yeni_surum()
         goster()
-        if denetim.zamani_mi():
+        if denetim.zamani_mi() and not self.merkez.onay_gerekli_mi():
             self.arkada(denetim.denetle, goster, hata_kaydet)
 
     def _yeni_kullanici_mi(self):
@@ -70,6 +71,8 @@ class AnaPencere(t.Pencere):
 
     def _acilis_sayfasi(self):
         """Açık kalmış öğe varken kılavuz araya girmez; pencere o öğeyi göstermek için açılmış olabilir."""
+        if self.merkez.onay_gerekli_mi():
+            return "kosullar"
         if self.merkez.ayarlar.oku()["kilavuz_surumu"] < KILAVUZ_SURUMU and not self.merkez.kayit.mevcut()[1]:
             return "kilavuz"
         return "karsilama" if self._yeni_kullanici_mi() else "kasalar"
@@ -82,6 +85,21 @@ class AnaPencere(t.Pencere):
         self.merkez.ayarlar.yaz("kilavuz_surumu", KILAVUZ_SURUMU)
         self.sayfa_ac(self._acilis_sayfasi())
 
+    def kosullari_goster(self):
+        if self._sayfa != "kosullar":
+            self.sayfa_ac("kosullar")
+
+    def kosullar_kabul(self):
+        if self.merkez.onaylandi():
+            self.destroy()
+            return
+        self.surumu_denetle()
+        self.sayfa_ac(self._acilis_sayfasi())
+
+    def destroy(self):
+        self.merkez.onaylanmadi()
+        super().destroy()
+
     def _ust_bolum(self):
         ust = t.saydam(self, padx=28, pady=(22, 14))
         ctk.CTkLabel(ust, text="", image=t.kilit_simgesi(28)).pack(side="left")
@@ -93,26 +111,29 @@ class AnaPencere(t.Pencere):
     def _ayar_degistir(self):
         self.sayfa_ac(self._acilis_sayfasi() if self._sayfa == "ayarlar" else "ayarlar")
 
+    def _geri_var_mi(self):
+        return self._sayfa == "ayarlar" or self._sayfa == "kosullar" and not self.merkez.onay_gerekli_mi()
+
     def sayfa_ac(self, ad):
         if self._govde:
             self._govde.destroy()
         self._sayfa = ad
         self.basligi_yaz()
         self._govde = {"kasalar": KasalarSayfasi, "ayarlar": AyarlarSayfasi, "karsilama": KarsilamaSayfasi,
-                       "kilavuz": KilavuzSayfasi}[ad](self)
+                       "kilavuz": KilavuzSayfasi, "kosullar": KosullarSayfasi}[ad](self)
         self._govde.pack(fill="both", expand=True, padx=28, pady=(0, 22))
 
     def basligi_yaz(self):
         """Başlık hangi sayfada olunduğunu söyler; tanıtım ve kurulumda programın kendi düğmeleri görünmez."""
-        baslik = {"kilavuz": cevir("Kullanım kılavuzu"), "karsilama": cevir("Kurulum"),
+        baslik = {"kilavuz": cevir("Kullanım kılavuzu"), "kosullar": cevir("Koşullar ve gizlilik"), "karsilama": cevir("Kurulum"),
                   "ayarlar": cevir("Ayarlar")}.get(self._sayfa, "KilitKasa")
         self._baslik.configure(text=baslik)
         self.title("KilitKasa" if baslik == "KilitKasa" else f"{baslik} - KilitKasa")
-        self._ayar_dugmesi.configure(text=cevir("Geri") if self._sayfa == "ayarlar" else cevir("Ayarlar"))
+        self._ayar_dugmesi.configure(text=cevir("Geri") if self._geri_var_mi() else cevir("Ayarlar"))
         self._kilavuz_dugmesi.configure(text=cevir("Kılavuz"))
         self._ayar_dugmesi.pack_forget()
         self._kilavuz_dugmesi.pack_forget()
-        if self._sayfa in ("kasalar", "ayarlar"):
+        if self._sayfa == "kasalar" or self._geri_var_mi():
             self._ayar_dugmesi.pack(side="right")
         if self._sayfa == "kasalar":
             self._kilavuz_dugmesi.pack(side="right", padx=(0, 6))

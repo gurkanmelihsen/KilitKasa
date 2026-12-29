@@ -197,12 +197,7 @@ class IslemPenceresi(t.Pencere):
         self.sifre_kutulari, self.onayla, self.ek_secim = kutular, onayla, ek
 
     def _onay_kutusu(self, ust, metin, degisken, komut=None):
-        kutu = ctk.CTkCheckBox(ust, text=metin, variable=degisken, font=self.yazi.kucuk, text_color=t.SOLUK,
-                               checkbox_width=18, checkbox_height=18, border_width=1, corner_radius=4,
-                               fg_color=t.KILITLI, hover_color=t.KILITLI_UZERI, checkmark_color=t.KILITLI_METIN,
-                               command=komut)
-        t.klavyeye_ac(kutu, kutu.toggle)
-        return kutu
+        return t.onay_kutusu(ust, metin, degisken, self.yazi.kucuk, komut)
 
     @staticmethod
     def _caps_lock_uyarisi(kutular, etiket):

@@ -20,7 +20,7 @@ Windows'ta dosya ve klasörleri sağ tıkla şifreleyen, çevrimdışı çalış
 
 1. Sürümler (Releases) sayfasından `KilitKasa-Kur.exe` dosyasını indir ve çift tıkla. Başka bir şey indirmen gerekmez.
 2. **Kur**'a bas. Program Başlat menüsüne, sağ tık menüsüne ve istersen masaüstüne eklenir. Yalnızca senin hesabına kurulur, yönetici izni istemez.
-3. **KilitKasa'yı aç**'a bas. Önce kullanım kılavuzu gelir; güvenli kullanımı, yanlış kullanımı ve riskleri de anlatır. Ardından ana şifreni ve kurtarma anahtarını kurarsın. Kurulum dosyası pencere kapanınca Geri Dönüşüm Kutusu'na taşınır; istemezsen son ekrandaki anahtarı kapat. Kılavuzu sonra pencerenin üstündeki **Kılavuz** düğmesinden yeniden açabilirsin.
+3. **KilitKasa'yı aç**'a bas. Önce kullanım koşullarını ve gizlilik metnini onaylarsın, ardından kullanım kılavuzu gelir; güvenli kullanımı, yanlış kullanımı ve riskleri de anlatır. Sonra ana şifreni ve kurtarma anahtarını kurarsın. Kurulum dosyası pencere kapanınca Geri Dönüşüm Kutusu'na taşınır; istemezsen son ekrandaki anahtarı kapat. Kılavuzu sonra pencerenin üstündeki **Kılavuz** düğmesinden yeniden açabilirsin.
 
 Program dijital olarak imzalı değildir, bu yüzden Windows SmartScreen "Windows kişisel bilgisayarınızı korudu" uyarısı gösterebilir. Dosyayı bu deponun Sürümler sayfasından indirdiysen **Ek bilgi** → **Yine de çalıştır** ile devam edersin.
 
@@ -102,7 +102,7 @@ python -X utf8 -m unittest discover -s testler -t . -v
 .\derle.ps1
 ```
 
-Testler yalnızca geçici klasörlerde çalışır; arayüz testleri ekranda kısa süreli pencereler açar. `derle.ps1` için ayrıca `pip install pyinstaller` gerekir. Programın sürümüyle aynı bir etiket (örneğin `v2.10.0`) gönderildiğinde GitHub Actions paketi derleyip yayımlar.
+Testler yalnızca geçici klasörlerde çalışır; arayüz testleri ekranda kısa süreli pencereler açar. `derle.ps1` için ayrıca `pip install pyinstaller` gerekir. Programın sürümüyle aynı bir etiket (örneğin `v2.11.0`) gönderildiğinde GitHub Actions paketi derleyip yayımlar.
 
 | Dosya | Görev |
 |---|---|
@@ -121,10 +121,11 @@ Testler yalnızca geçici klasörlerde çalışır; arayüz testleri ekranda kı
 | `kilitkasa/dil.py`, `ingilizce.py` | Dil seçimi ve İngilizce metinler |
 | `kilitkasa/arayuz/merkez.py` | İstekleri pencerelere dağıtan merkez |
 | `kilitkasa/arayuz/kilavuz.py` | İlk açılışta gelen kullanım kılavuzu |
+| `kilitkasa/arayuz/kosullar.py`, `varlik/*.md` | Kullanım koşulları ve gizlilik metni |
 | `kilitkasa/arayuz/tepsi.py` | Saat yanındaki simge, ekran kilidi ve kapanış bildirimleri |
 | `kilitkasa/arayuz/` | Pencereler, ayarlar, sürükle bırak |
 | `testler/test_guvenlik.py` | Bulunup kapatılan açıklar ve veri kaybı yolları |
 
-## Lisans
+## Lisans ve koşullar
 
-[MIT](LICENSE)
+Kaynak kod [MIT](LICENSE) lisanslıdır. Program ilk açılışta [kullanım koşullarını](varlik/kosullar.tr.md) ve [gizlilik ve aydınlatma metnini](varlik/gizlilik.tr.md) onaylatır; sonra Ayarlar → **Hakkında** altından okunur. Hazır pakette üçüncü taraf bileşenlerin lisansları da oradadır.

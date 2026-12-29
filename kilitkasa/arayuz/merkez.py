@@ -12,6 +12,7 @@ from ..kilitleme import Kilitleyici
 from ..nobetci import Nobetci
 from ..surum_denetimi import SurumDenetimi
 from . import tema as t
+from .kosullar import KOSUL_SURUMU
 from .islem import IslemPenceresi, hedefi_goster, islem_penceresi, kasa_gorunen_adi, sifresiz_kalanlar
 from .tepsi import Tepsi
 
@@ -47,7 +48,7 @@ class Merkez:
         self.surum_denetimi = SurumDenetimi(self.ayarlar)
         self.oturum = Oturum(self.hesap, self.ayarlar)
         self.nobetci = Nobetci(self.hesap, self.kayit, self.ayarlar, lambda *olay: self.kok.arayuzde(self._olay, *olay))
-        self.ana_pencere = None
+        self.ana_pencere, self._onay_bekleyenler = None, []
         self._kopya, self._gelenler, self._tepsi = kopya, gelenler, None
 
     def calis(self, komut, yollar):
@@ -63,6 +64,12 @@ class Merkez:
         from .sifre import KurtarmaYenilemeAkisi, KurulumAkisi, SifreDegistirmeAkisi, SorularAkisi
         akislar = {"sifre-degistir": SifreDegistirmeAkisi, "kurtarma-yenile": KurtarmaYenilemeAkisi,
                    "sorular": SorularAkisi, "sifre-kur": KurulumAkisi}
+        if komut != "programi-kaldir" and self.onay_gerekli_mi():
+            if yollar or komut in akislar:
+                self._onay_bekleyenler.append((komut, yollar))
+            pencere = self._ana_pencereyi_ac(AnaPencere)
+            pencere.kosullari_goster()
+            return pencere
         if komut in akislar:
             pencere = IslemPenceresi(self, ust)
             akislar[komut](pencere).baslat()
@@ -74,10 +81,28 @@ class Merkez:
             return pencere
         if yollar:
             return islem_penceresi(self, komut, list(yollar), ust)
+        return self._ana_pencereyi_ac(AnaPencere)
+
+    def _ana_pencereyi_ac(self, sinif):
         if not (self.ana_pencere and self.ana_pencere.yasiyor_mu()):
-            self.ana_pencere = AnaPencere(self)
+            self.ana_pencere = sinif(self)
         self.ana_pencere.goster()
         return self.ana_pencere
+
+    def onay_gerekli_mi(self):
+        """Açık kalmış öğe varken metinler araya girmez; önce o öğe kilitlenebilmelidir."""
+        return self.ayarlar.oku()["kosul_surumu"] < KOSUL_SURUMU and not self.kayit.mevcut()[1]
+
+    def onaylandi(self):
+        """Onayı yazar; onay beklerken gelmiş istekler varsa onları açar ve True döner."""
+        self.ayarlar.yaz("kosul_surumu", KOSUL_SURUMU)
+        bekleyenler, self._onay_bekleyenler = self._onay_bekleyenler, []
+        for istek in bekleyenler:
+            self.istek(*istek)
+        return bool(bekleyenler)
+
+    def onaylanmadi(self):
+        self._onay_bekleyenler = []
 
     def ad(self, kasa):
         """Kasanın kullanıcıya gösterilecek adı; gizlenmişse gerçek adı."""

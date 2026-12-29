@@ -85,6 +85,14 @@ class AyarlarSayfasi(t.Kayan):
              cevir("İndirme sayfasını tarayıcında açar. Sendeki sürüm: {surum}.", surum=SURUM),
              lambda ust: t.dugme(ust, cevir("Sayfayı aç"), sayfayi_ac, "ikincil", self.p.yazi.govde)),
         ])
+        lisanslar = t.varlik("LISANSLAR.txt")
+        self._bolum(cevir("Hakkında"), [
+            (cevir("Koşullar ve gizlilik"), cevir("Kullanım koşulları, sorumluluk sınırı ve hangi bilginin nerede durduğu."),
+             lambda ust: t.dugme(ust, cevir("Oku"), lambda: self.p.sayfa_ac("kosullar"), "ikincil", self.p.yazi.govde)),
+            *([(cevir("Üçüncü taraf lisansları"), cevir("Programın içindeki açık kaynak bileşenlerin lisans metinleri."),
+                lambda ust: t.dugme(ust, cevir("Lisanslar"), lambda: os.startfile(lisanslar), "ikincil", self.p.yazi.govde))]
+              if os.path.exists(lisanslar) else []),
+        ])
         ctk.CTkLabel(self._icerik, text=cevir("Sürüm {surum}. Şifren ve dosyaların bu bilgisayardan çıkmaz.", surum=SURUM),
                      font=self.p.yazi.kucuk, text_color=t.SOLUK).pack(anchor="w", pady=(2, 8))
 

@@ -6,3 +6,4 @@ dist/
 *.kilit
 !testler/ornekler/*.kilit
 *.spec
+varlik/LISANSLAR.txt

@@ -20,7 +20,7 @@ A small offline tool that encrypts files and folders from the Windows right-clic
 
 1. Download `KilitKasa-Kur.exe` from the Releases page and double-click it. You do not need to download anything else.
 2. Press **Install**. The app is added to the Start menu, the right-click menu and, if you want, the desktop. It installs for your account only and needs no administrator rights.
-3. Press **Open KilitKasa**. The user guide comes first; it also covers safe use, common mistakes and risks. Then you set your master password and recovery key. The setup file moves to the Recycle Bin when the window closes; turn off the switch on the last screen to keep it. You can open the guide again later with the **Guide** button at the top of the window.
+3. Press **Open KilitKasa**. First you accept the terms of use and the privacy notice, then the user guide opens; it also covers safe use, common mistakes and risks. Then you set your master password and recovery key. The setup file moves to the Recycle Bin when the window closes; turn off the switch on the last screen to keep it. You can open the guide again later with the **Guide** button at the top of the window.
 
 The program is not digitally signed, so Windows SmartScreen may show "Windows protected your PC". If you downloaded the file from the Releases page of this repository, continue with **More info** → **Run anyway**.
 
@@ -102,7 +102,7 @@ python -X utf8 -m unittest discover -s testler -t . -v
 .\derle.ps1
 ```
 
-The tests work only in temporary folders; the interface tests open windows on the screen for a short time. `derle.ps1` also needs `pip install pyinstaller`. When a tag that matches the program's version (for example `v2.10.0`) is pushed, GitHub Actions builds and publishes the package.
+The tests work only in temporary folders; the interface tests open windows on the screen for a short time. `derle.ps1` also needs `pip install pyinstaller`. When a tag that matches the program's version (for example `v2.11.0`) is pushed, GitHub Actions builds and publishes the package.
 
 | File | Purpose |
 |---|---|
@@ -121,10 +121,11 @@ The tests work only in temporary folders; the interface tests open windows on th
 | `kilitkasa/dil.py`, `ingilizce.py` | Language choice and the English texts |
 | `kilitkasa/arayuz/merkez.py` | Hub that passes requests to windows |
 | `kilitkasa/arayuz/kilavuz.py` | Guide shown on the first start |
+| `kilitkasa/arayuz/kosullar.py`, `varlik/*.md` | Terms of use and privacy notice |
 | `kilitkasa/arayuz/tepsi.py` | Icon next to the clock, screen lock and shutdown notifications |
 | `kilitkasa/arayuz/` | Windows, settings, drag and drop |
 | `testler/test_guvenlik.py` | Security holes and data-loss paths that were found and closed |
 
-## License
+## License and terms
 
-[MIT](LICENSE)
+The source code is under the [MIT](LICENSE) license. On first start the app asks you to accept the [terms of use](varlik/kosullar.en.md) and the [privacy notice](varlik/gizlilik.en.md); later you can read them under Settings → **About**. In the packaged app the licenses of third-party components are there too.
