@@ -162,8 +162,8 @@ _KILAVUZ = {
     "Birkaç saniye sonra kendiliğinden kilitlenir. Kapandığı anlaşılamazsa Ayarlar'daki süreyi bekler.":
         "It locks itself after a few seconds. If closing cannot be detected, it waits for the time set in Settings.",
     "Şifreyi tamamen kaldır": "Remove the password for good",
-    "Listede “Kilidi kaldır”a bas. Dosya eski haline döner ve bir daha şifre sormaz.":
-        "Press “Remove lock” in the list. The file goes back to normal and never asks for a password again.",
+    "Listede “Kilidi kaldır”a bas. Dosya eski haline döner, kendiliğinden açılmaz ve bir daha şifre sormaz.":
+        "Press “Remove lock” in the list. The file goes back to normal, does not open by itself and never asks for a password again.",
     "rapor.docx": "report.docx",
     "kilitli": "locked",
     "açık": "open",

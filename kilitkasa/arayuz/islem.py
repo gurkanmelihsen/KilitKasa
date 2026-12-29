@@ -298,7 +298,7 @@ class IslemPenceresi(t.Pencere):
             self._iptal.set()
             self._ayrinti.configure(text=cevir("Durduruluyor…"))
 
-    def sonuc(self, baslik, aciklama="", sorunlar=(), acik=False, tekrar=None, kapaninca=None):
+    def sonuc(self, baslik, aciklama="", sorunlar=(), acik=False, tekrar=None, kapaninca=None, gosterilen=None):
         g = self._yeni_gorunum(baslik, aciklama, acik, t.HATA if sorunlar else None)
         if sorunlar:
             kutu = ctk.CTkTextbox(g, height=min(56 + 42 * len(sorunlar), 220), font=self.yazi.kucuk, wrap="word",
@@ -310,6 +310,8 @@ class IslemPenceresi(t.Pencere):
         kapat = kapaninca or self.destroy
         tanimlar = [(cevir("Tekrar dene"), tekrar, "birincil"), (cevir("Kapat"), kapat, "ikincil")] if tekrar else \
             [(cevir("Tamam"), kapat, "birincil")]
+        if gosterilen:
+            tanimlar.append((cevir("Göster"), lambda: (hedefi_goster(gosterilen), kapat()), "ikincil"))
         self.dugmeler(*tanimlar)
         self.kapanirken = kapat
         self.sigdir()
@@ -520,8 +522,9 @@ class AcmaAkisi(_KasaAkisi):
 
     def _bitir(self):
         adlar = [os.path.basename(h) for h in self.acilanlar]
-        if len(adlar) == 1:
-            hedefi_goster(self.acilanlar[0])
+        tek = self.acilanlar[0] if len(adlar) == 1 else None
+        if tek and not self.kalici:
+            hedefi_goster(tek)
         devam = AcikGorunumu(self.p, self.acilanlar).goster if adlar and not self.kalici else None
         if self.sorunlar:
             self.p.sonuc(cevir("Bazı öğeler açılmadı"), cevir("{adet} öğe açıldı.", adet=len(adlar)) if adlar else "",
@@ -529,7 +532,8 @@ class AcmaAkisi(_KasaAkisi):
         elif devam:
             devam()
         elif adlar:
-            self.p.sonuc(cevir("{ad} artık şifresiz", ad=ozet_ad(adlar)), cevir("İçerik eski yerinde."), acik=True)
+            self.p.sonuc(cevir("{ad} artık şifresiz", ad=ozet_ad(adlar)), cevir("İçerik eski yerinde."), acik=True,
+                         gosterilen=tek)
         else:
             self.p.destroy()
 

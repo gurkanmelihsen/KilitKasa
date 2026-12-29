@@ -185,7 +185,7 @@ ADIMLAR = (
         (isaret("İşin bitince kapat"),
          isaret("Birkaç saniye sonra kendiliğinden kilitlenir. Kapandığı anlaşılamazsa Ayarlar'daki süreyi bekler.")),
         (isaret("Şifreyi tamamen kaldır"),
-         isaret("Listede “Kilidi kaldır”a bas. Dosya eski haline döner ve bir daha şifre sormaz.")))),
+         isaret("Listede “Kilidi kaldır”a bas. Dosya eski haline döner, kendiliğinden açılmaz ve bir daha şifre sormaz.")))),
     (isaret("Neyi kaybetmemelisin?"), KilavuzSayfasi.anahtar_cizimi, (
         (isaret("Ana şifren"),
          isaret("İstediğin zaman değiştirebilirsin. Unutursan kimse senin yerine sıfırlayamaz; kurtarma anahtarın ya da güvenlik soruların gerekir.")),

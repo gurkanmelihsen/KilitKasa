@@ -54,7 +54,7 @@ python kilit.pyw
 | Lock a file | Right-click the file → **Encrypt**; you can select more than one |
 | Open temporarily | Double-click `KİLİTLİ.kilit` in the folder, or the `.kilit` file (“kilitli” means locked; the name is the same in both languages) |
 | Lock again | Close the file or the folder window; it locks itself a few seconds later |
-| Remove the lock for good | **Remove lock** next to the item in the main window, or right-click the `.kilit` file → **Remove lock** |
+| Remove the lock for good | **Remove lock** next to the item in the main window, or right-click the `.kilit` file → **Remove lock**; the content goes back to its place and does not open by itself |
 | Forgot the password | **I forgot my password** in the password window |
 
 On Windows 11 the menu is under **Show more options** (Shift+F10). While an item is open, an icon stays next to the clock; open items are also locked when you lock the screen (Win+L) or shut down the computer. Settings also has a backup folder, hiding file names, and remembering the password for a short time. All three are off by default.

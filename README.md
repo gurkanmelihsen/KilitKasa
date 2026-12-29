@@ -54,7 +54,7 @@ python kilit.pyw
 | Dosya kilitle | Dosyaya sağ tık → **Şifrele** (birden fazla seçilebilir) |
 | Geçici aç | Klasördeki `KİLİTLİ.kilit` ya da `.kilit` dosyasına çift tık |
 | Yeniden kilitle | Dosyayı ya da klasör penceresini kapat; birkaç saniye sonra kendiliğinden kilitlenir |
-| Kilidi kalıcı kaldır | Ana pencerede öğenin yanındaki **Kilidi kaldır** ya da `.kilit` dosyasına sağ tık → **Kilidi kaldır** |
+| Kilidi kalıcı kaldır | Ana pencerede öğenin yanındaki **Kilidi kaldır** ya da `.kilit` dosyasına sağ tık → **Kilidi kaldır**; içerik yerine döner, kendiliğinden açılmaz |
 | Şifremi unuttum | Şifre penceresinde **Şifremi unuttum** |
 
 Windows 11'de menü **Diğer seçenekleri göster** altındadır (Shift+F10). Öğe açıkken saat yanında bir simge durur; ekranı kilitlediğinde (Win+L) ya da bilgisayarı kapattığında açık öğeler de kilitlenir. Ayarlar'da ayrıca yedek klasörü, dosya adını gizleme ve şifreyi kısa süre hatırlama vardır; üçü de kapalı gelir.

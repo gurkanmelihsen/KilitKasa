@@ -180,6 +180,31 @@ class KilitlemeAcmaTestleri(ArayuzOrtami):
         self.assertEqual(self.merkez.kayit.mevcut(), ([], []))
         self.assertEqual(self.merkez.nobetci.ogeler(), [])
 
+    def test_kilit_kaldirilinca_icerik_kendiliginden_acilmaz(self):
+        self.hesap_kur()
+        dosya = yaz(os.path.join(self.tmp, "belge.txt"), b"icerik")
+        self.kilitle(self.x)
+        self.kilitle(dosya)
+        self.ac("kaldir", dosya + kasa.UZANTI)
+        self.sifre_gir(ANA)
+        self.gorunur("artık şifresiz")
+        self.ac("klasor", self.x)
+        self.bas("Kilidi kaldır")
+        self.dondur()
+        self.sifre_gir(ANA)
+        self.gorunur("artık şifresiz")
+        islem.hedefi_goster.assert_not_called()
+        self.bas("Göster")
+        islem.hedefi_goster.assert_called_once_with(self.x)
+        self.assertFalse(self.pencere.yasiyor_mu())
+
+    def test_gecici_acilan_icerik_gosterilir(self):
+        self.hesap_kur()
+        self.kilitle(self.x)
+        self.ac("ac", self.kasasi(self.x))
+        self.sifre_gir(ANA)
+        islem.hedefi_goster.assert_called_once_with(self.x)
+
     def test_kapaninca_pencere_ve_kilit_kendiliginden_kapanir(self):
         self.hesap_kur()
         self.kilitle(self.x)
