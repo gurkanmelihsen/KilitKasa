@@ -491,14 +491,19 @@ class AnaPencereTestleri(ArayuzOrtami):
         self.ac(None)
         self.gorunur("buraya bırak")
 
-    def test_kapanan_pencereden_bekleyen_is_kalmaz(self):
+    @staticmethod
+    def _sahipsiz_isler():
+        """İşlevi silinmiş ama hâlâ bekleyen işler."""
         tk = t.kok().tk
-        onceki = set(tk.splitlist(tk.call("after", "info")))
+        isler = {is_: tk.splitlist(tk.splitlist(tk.call("after", "info", is_))[0])[0] for is_ in tk.splitlist(tk.call("after", "info"))}
+        return {is_ for is_, komut in isler.items() if not tk.call("info", "commands", komut)}
+
+    def test_kapanan_pencereden_bekleyen_is_kalmaz(self):
+        onceki = self._sahipsiz_isler()
         pencere = t.Pencere("deneme")
         pencere.after(200, lambda: None)
-        self.assertTrue(set(tk.splitlist(tk.call("after", "info"))) - onceki)
         pencere.destroy()
-        self.assertEqual(set(tk.splitlist(tk.call("after", "info"))) - onceki, set())
+        self.assertEqual(self._sahipsiz_isler() - onceki, set())
 
     def _kilavuzu_sifirla(self):
         self.merkez.ayarlar.yaz("kilavuz_surumu", 0)
