@@ -73,7 +73,7 @@ class NobetciTestleri(GeciciOrtam):
         self.assertEqual(kasa.durum(self.x), "acik")
 
     def test_suresi_dolunca_kilitler_ve_mesgulse_yeniden_dener(self):
-        with mock.patch.object(nb, "YENIDEN_DENEME", 0.2):
+        with mock.patch.dict(nb.TUTULURKEN_BEKLEME, {True: 0.2}):
             with open(os.path.join(self.x, "a.txt"), "rb"):
                 self.nobetci.ekle(self.x, self.ana)
                 self.nobetci.oge(self.x).bitis = time.time() - 1
@@ -81,6 +81,42 @@ class NobetciTestleri(GeciciOrtam):
                 self.assertEqual(kasa.durum(self.x), "acik")
             self.olay_bekle("kilitlendi")
         self.assertEqual(kasa.durum(self.x), "kilitli")
+
+    def _mesgul_dosya(self):
+        y = yaz(os.path.join(self.tmp, "b.txt"))
+        self.kayit.acildi("yok", y, kalici=False)
+        f = open(y, "rb")
+        self.addCleanup(f.close)
+        self.nobetci.ekle(y, self.ana)
+        self.nobetci.kilitle([y])
+        self.assertIn("açık", self.olay_bekle("kilitlenemedi")[2])
+        return y, f
+
+    def test_elle_istenen_mesgul_dosya_bosalinca_kilitlenir(self):
+        y, f = self._mesgul_dosya()
+        time.sleep(0.3)
+        self.assertTrue(os.path.exists(y))
+        f.close()
+        self.olay_bekle("kilitlendi")
+        self.assertTrue(os.path.exists(y + kasa.UZANTI))
+
+    def test_kaydederken_bir_an_birakilan_dosya_kilitlenmez(self):
+        with mock.patch.dict(nb.KAPANMA_BEKLEMESI, {False: 0.6}):
+            y, f = self._mesgul_dosya()
+            f.close()
+            time.sleep(0.2)
+            with open(y, "rb"):
+                time.sleep(0.6)
+                self.assertTrue(os.path.exists(y))
+                self.assertFalse(self.nobetci.oge(y).kilitleniyor)
+            self.olay_bekle("kilitlendi")
+
+    def test_sure_uzatilinca_bekleyen_istek_dusur(self):
+        y, f = self._mesgul_dosya()
+        self.nobetci.sure_ver(y, 30)
+        f.close()
+        time.sleep(0.5)
+        self.assertTrue(os.path.exists(y))
 
     def test_kapanista_dosyayi_birakan_program_beklenir(self):
         y = yaz(os.path.join(self.tmp, "b.txt"))

@@ -318,7 +318,8 @@ _ISLEMLER = {
     "Kilitlendi, ancak yedeği alınamadı. {neden}": "Locked, but the backup failed. {neden}",
     "Şu şifresiz kopyalar hâlâ duruyor:\n": "These unencrypted copies are still there:\n",
     "\nve {sayi} tane daha": "\nand {sayi} more",
-    "Bir dakika sonra yeniden denenecek.": "Will try again in one minute.",
+    "Açık olduğu programı kapatınca kilitlenir. Başka bir sorun varsa bir dakika sonra yeniden denenecek.":
+        "It locks once you close the app it is open in. Any other problem is tried again in a minute.",
     "Kasa hazırlanıyor": "Preparing the vault",
     "Kasa bulunamadı ya da okunamıyor.": "The vault is missing or cannot be read.",
     "Bunlar farklı bir şifreyle kilitlenmiş; o şifreyi gir.":
@@ -347,6 +348,7 @@ _ISLEMLER = {
     "En geç": "Lock at the latest after",
     "Kilitleniyor…": "Locking…",
     "Kilitlenemedi, {sure} sonra yeniden denenecek.": "Could not lock, will try again in {sure}.",
+    "Başka bir programda açık. Orada kapatınca kilitlenecek.": "Open in another app. It will lock once you close it there.",
     "Kapatınca kendiliğinden kilitlenir.": "Locks itself when you close it.",
     "Kapatıldı, birazdan kilitlenecek.": "Closed, will be locked shortly.",
     "Bu programda kapanış anlaşılamıyor; süre dolunca kilitlenir.":

@@ -199,6 +199,8 @@ class Merkez:
             self.nobetci.bitene_kadar_kilitle()
 
     def _olay(self, olay, hedef, ayrinti):
+        if self.ana_pencere and self.ana_pencere.yasiyor_mu():
+            self.ana_pencere.tazele()
         ad = os.path.basename(hedef)
         if olay == "kilitlendi" and ayrinti:
             pencere = IslemPenceresi(self)

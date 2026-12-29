@@ -276,7 +276,7 @@ class KilitlemeAcmaTestleri(ArayuzOrtami):
             self.gorunur("Bazı öğeler kilitlenmedi")
             self.assertEqual(kasa.durum(self.x), "acik")
         self.pencere.kapanirken()
-        self.gorunur("yeniden denenecek")
+        self.gorunur("Orada kapatınca kilitlenecek")
         self.ac("klasor", self.x)
         self.assertEqual(kasa.durum(self.x), "kilitli")
 

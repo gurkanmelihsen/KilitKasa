@@ -29,6 +29,7 @@ from .sifreleme import (AnaAnahtar, PARCA, TUR_DOSYA, TUR_KLASOR, ArkadaOzet, Ba
 from .yasaklar import yasak_mi
 
 UZANTI = ".kilit"
+_MESGUL_DENEMESI = 5
 KASA_ADI = "KİLİTLİ.kilit"
 META_ADI = "kilit-meta.json"
 ICERIK = "icerik/"
@@ -305,6 +306,7 @@ class Kilitleme:
             kok_bilgi = win.bilgi_al(os.stat(self.hedef)) if self.klasor_mu else None
             ust_adlar = _ust_duzey(self.hedef) if self.klasor_mu else [os.path.basename(self.hedef)]
             ogeler = self._listele(self.dizin, ust_adlar)
+            self._mesgulse_dur(ogeler)
             baglar = _disaridaki_baglar(ogeler)
             gecici = os.path.join(self.dizin, _gecici_ad("yaz", self.ek))
             saklananlar = _saklananlar(self.dizin, self.ek)
@@ -368,6 +370,17 @@ class Kilitleme:
         if os.path.exists(kasa_yolu(self.hedef)):
             raise KilitHatasi(isaret("Bu klasör zaten kilitli.") if self.klasor_mu
                               else isaret("Bu dosyanın yanında zaten kilitli bir kopyası var."))
+
+    @staticmethod
+    def _mesgulse_dur(ogeler):
+        """Açık dosya sonunda taşınamaz; bu, bütün içerik şifrelendikten sonra değil baştan anlaşılsın."""
+        try:
+            for oge in ogeler:
+                if not oge.klasor_mu:
+                    win.sabirla(win.tutan_yoksa_gec, oge.yol, deneme=_MESGUL_DENEMESI)
+        except OSError:
+            raise Kullanimda("Bir dosya başka bir programda açık. Kapatıp tekrar dene. "
+                             "Hiçbir şey silinmedi.") from None
 
     @staticmethod
     def _listele(dizin, ust_adlar):

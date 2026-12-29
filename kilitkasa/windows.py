@@ -16,6 +16,8 @@ _TAM_PAYLASIM, _YAZMA_HARIC_PAYLASIM = 7, 5
 _OPEN_EXISTING = 3
 _BACKUP_SEMANTICS = 0x02000000
 _SONSUZ = 0xFFFFFFFF
+_SILME_ERISIMI = 0x10000
+_PAYLASIM_IHLALI = 32
 _YOL_BOYU = 32768
 _AG_DISKI = 4
 _GECERSIZ = ctypes.c_void_p(-1).value
@@ -124,6 +126,15 @@ def yazan_yoksa_gec(yol):
     if tutamac in (None, _GECERSIZ):
         raise ctypes.WinError(ctypes.get_last_error())
     _k32.CloseHandle(tutamac)
+
+
+def tutan_yoksa_gec(yol):
+    """Taşınmasını engelleyecek biçimde dosyayı açık tutan bir program varsa paylaşım hatası (OSError) fırlatır."""
+    tutamac = _k32.CreateFileW(yol, _SILME_ERISIMI, _TAM_PAYLASIM, None, _OPEN_EXISTING, _BACKUP_SEMANTICS, None)
+    if tutamac not in (None, _GECERSIZ):
+        _k32.CloseHandle(tutamac)
+    elif ctypes.get_last_error() == _PAYLASIM_IHLALI:
+        raise ctypes.WinError(_PAYLASIM_IHLALI)
 
 
 class _TemelBilgi(ctypes.Structure):

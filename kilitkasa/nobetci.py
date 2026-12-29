@@ -4,10 +4,10 @@ import threading
 import time
 from dataclasses import dataclass, field
 
-from . import kasa as ks
+from . import kasa as ks, windows as win
 from .dil import cevir
 from .gunluk import hata_kaydet
-from .hatalar import KilitHatasi
+from .hatalar import KilitHatasi, Kullanimda
 from .kilitleme import Kilitleyici
 from .kullanim import Kullanim, KullanimIzleyici
 from .sifreleme import AnaAnahtar
@@ -15,6 +15,7 @@ from .sifreleme import AnaAnahtar
 KAPANMA_BEKLEMESI = {False: 5, True: 10}
 KAYBOLMA_BEKLEMESI = 3
 YENIDEN_DENEME = 60
+TUTULURKEN_BEKLEME = {False: 1, True: 10}
 KAPANIS_DENEMESI, KAPANIS_ARASI = 3, 1.0
 SAYILACAK_DOSYA = 2000
 _ADIM = 1.0
@@ -35,6 +36,9 @@ class AcikOge:
     baslangic: float = field(default_factory=time.time)
     oran: float | None = None
     uyari: str = ""
+    tutuluyor: bool = False
+    istendi: bool = False
+    bosalma: float | None = None
 
     @property
     def ad(self):
@@ -102,11 +106,13 @@ class Nobetci:
         oge = self.oge(hedef)
         if oge:
             oge.bitis = time.time() + dakika * 60 if dakika else None
+            oge.istendi = False
 
     def kilitle(self, hedefler=None):
-        """Verilen (yoksa bütün) öğeleri hemen, arka planda kilitler."""
+        """Verilen (yoksa bütün) öğeleri hemen, arka planda kilitler; şu an olmuyorsa olana kadar yeniden denenir."""
         for oge in self.ogeler():
             if hedefler is None or oge.hedef in hedefler:
+                oge.istendi, oge.uyari = True, ""
                 self._baslat(oge)
 
     def bitene_kadar_kilitle(self):
@@ -161,8 +167,23 @@ class Nobetci:
         oge.kapanma = (oge.kapanma or simdi) if kapandi else None
         if simdi < oge.bekle:
             return
-        if (kapandi and simdi - oge.kapanma >= KAPANMA_BEKLEMESI[oge.klasor_mu]) or (oge.bitis and simdi >= oge.bitis):
+        zamani = (kapandi and simdi - oge.kapanma >= KAPANMA_BEKLEMESI[oge.klasor_mu]) or (oge.bitis and simdi >= oge.bitis)
+        istek = oge.istendi and oge.kullanim is not Kullanim.KULLANIMDA
+        if (zamani or istek) and not self._hala_tutuluyor(oge):
             self._baslat(oge)
+
+    @staticmethod
+    def _hala_tutuluyor(oge):
+        """Programlar kaydederken dosyayı bir an bırakır; meşgul bulunan dosyanın bir süre boş kalması beklenir."""
+        if not oge.tutuluyor or oge.klasor_mu:
+            return False
+        try:
+            win.tutan_yoksa_gec(oge.hedef)
+        except OSError:
+            oge.bosalma = None
+            return True
+        oge.bosalma = oge.bosalma or time.time()
+        return time.time() - oge.bosalma < KAPANMA_BEKLEMESI[False]
 
     def _kaybolana_bak(self, oge):
         """Programlar kaydederken dosyayı bir an yok edebilir; ancak yokluğu sürerse izleme bırakılır."""
@@ -204,10 +225,12 @@ class Nobetci:
         except Exception as hata:
             if not isinstance(hata, KilitHatasi):
                 hata_kaydet(hata)
-            oge.uyari = str(hata) if isinstance(hata, KilitHatasi) else cevir("Beklenmedik hata: {hata}", hata=hata)
-            oge.bekle = time.time() + YENIDEN_DENEME
+            onceki, oge.uyari = oge.uyari, str(hata) if isinstance(hata, KilitHatasi) else cevir("Beklenmedik hata: {hata}", hata=hata)
+            oge.tutuluyor, oge.bosalma = isinstance(hata, Kullanimda), None
+            oge.bekle = time.time() + (TUTULURKEN_BEKLEME[oge.klasor_mu] if oge.tutuluyor else YENIDEN_DENEME)
             oge.oran = None
-            self._bildir("kilitlenemedi", oge.hedef, oge.uyari)
+            if oge.uyari != onceki:
+                self._bildir("kilitlenemedi", oge.hedef, oge.uyari)
             return
         self.birak(oge.hedef)
         self._bildir("kilitlendi", oge.hedef, kalan)

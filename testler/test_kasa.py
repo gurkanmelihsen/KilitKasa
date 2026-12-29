@@ -131,6 +131,15 @@ class KilitlerkenDegisme(GeciciOrtam):
             kasa.kilidi_ac(self.kasasi(x), self.k, mock.Mock(side_effect=Iptal))
         self.assertEqual(kasa.durum(x), "kilitli")
 
+    def test_mesgul_dosya_icerik_sifrelenmeden_anlasilir(self):
+        x = self.ornek_klasor()
+        once = agac(x)
+        with open(os.path.join(x, "alt klasör", "not ğüşıöç.txt"), "rb"), mock.patch.object(win.time, "sleep"), \
+                mock.patch.object(kasa.Kilitleme, "_yaz") as yaz_, self.assertRaises(Kullanimda):
+            kasa.kilitle(x, self.k)
+        yaz_.assert_not_called()
+        self.assertEqual(agac(x), once)
+
     def test_kasa_yerine_konamazsa_geri_alinir(self):
         x = self.ornek_klasor()
         once, gercek = agac(x), os.rename

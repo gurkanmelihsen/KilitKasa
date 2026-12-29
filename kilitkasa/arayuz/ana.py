@@ -18,6 +18,7 @@ from .surukle import birakmayi_ac
 
 GORUNEN_SINIRI = 100
 _GUN = 86400
+_TAZELEME_MS, _KILITLENIRKEN_MS = 1000, 100
 
 
 def kisalt(yol, sinir=52):
@@ -147,6 +148,10 @@ class AnaPencere(t.Pencere):
         if self.yasiyor_mu() and hasattr(self._govde, "yenile"):
             self.after_idle(lambda: self.yasiyor_mu() and self._govde.yenile())
 
+    def tazele(self):
+        if hasattr(self._govde, "izle"):
+            self._govde.izle()
+
     def _birakildi(self, yollar):
         if self.yasiyor_mu() and yollar:
             self.islem("dosya", *map(os.path.normpath, yollar))
@@ -214,17 +219,24 @@ class KasalarSayfasi(ctk.CTkFrame):
         self._acik_yeri = t.saydam(self)
         self._birakma_alani()
         self._liste_basi()
-        self._liste = None
-        self._izle()
+        self._liste, self._siradaki = None, None
+        self.izle()
 
     def yenile(self):
         self._gosterilen = self._acik_imza = None
         self._guncelle()
 
-    def _izle(self):
-        if self.winfo_exists():
-            self._guncelle()
-            self.after(1000, self._izle)
+    def izle(self):
+        """Listeyi hemen yeniler ve sonraki bakışı kurar; bir öğe kilitlenirken daha sık bakar."""
+        if self._siradaki:
+            self.after_cancel(self._siradaki)
+        self._guncelle()
+        kilitleniyor = any(oge.kilitleniyor for oge in self.m.nobetci.ogeler())
+        self._siradaki = self.after(_KILITLENIRKEN_MS if kilitleniyor else _TAZELEME_MS, self.izle)
+
+    def destroy(self):
+        self.after_cancel(self._siradaki)
+        super().destroy()
 
     def _guncelle(self):
         kilitli, acik = self.m.kayit.mevcut()
@@ -305,6 +317,7 @@ class KasalarSayfasi(ctk.CTkFrame):
     def _acigi_kilitle(self, yol):
         if self.m.nobetci.oge(yol):
             self.m.nobetci.kilitle([yol])
+            self.izle()
         else:
             self.p.islem("klasor" if os.path.isdir(yol) else "dosya", yol)
 

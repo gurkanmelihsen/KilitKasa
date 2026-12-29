@@ -79,6 +79,8 @@ def durum_metni(oge):
     """Açık öğenin şu anki durumunu ve ne zaman kilitleneceğini anlatan tek cümle."""
     if oge.kilitleniyor:
         return cevir("Kilitleniyor…")
+    if oge.uyari and oge.tutuluyor:
+        return cevir("Başka bir programda açık. Orada kapatınca kilitlenecek.")
     if oge.uyari and time.time() < oge.bekle:
         return cevir("Kilitlenemedi, {sure} sonra yeniden denenecek.", sure=sure_metni(oge.bekle - time.time()))
     kapanma = {Kullanim.KULLANIMDA: cevir("Kapatınca kendiliğinden kilitlenir."),
@@ -633,7 +635,7 @@ class AcikGorunumu:
 
     def _bitti(self, sorunlar):
         if sorunlar:
-            self.p.sonuc(cevir("Bazı öğeler kilitlenmedi"), cevir("Bir dakika sonra yeniden denenecek."), sorunlar,
+            self.p.sonuc(cevir("Bazı öğeler kilitlenmedi"), cevir("Açık olduğu programı kapatınca kilitlenir. Başka bir sorun varsa bir dakika sonra yeniden denenecek."), sorunlar,
                          tekrar=self.kilitle, kapaninca=self.goster)
         else:
             self.p.destroy()
