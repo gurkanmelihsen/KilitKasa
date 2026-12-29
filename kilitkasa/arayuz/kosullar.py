@@ -5,7 +5,7 @@ from ..dil import cevir, isaret, secili
 from . import tema as t
 
 # Metinlerde önemli bir değişiklik olunca artırılır; herkesten yeniden onay istenir.
-KOSUL_SURUMU = 2
+KOSUL_SURUMU = 3
 METINLER = {isaret("Kullanım koşulları"): "kosullar", isaret("Gizlilik"): "gizlilik"}
 ONAYLAR = {"kosullar": isaret("Kullanım koşullarını okudum, anladım; kabul ve taahhüt ediyorum."),
            "gizlilik": isaret("Gizlilik ve aydınlatma metnini okudum.")}
